@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   LayoutDashboard, Car, Building2, Users, Zap, MessageSquare,
-  Star, AlertTriangle, BarChart3, Megaphone, Settings, X, Gem, Activity, ImageDown, Share2, CloudUpload
+  Star, AlertTriangle, BarChart3, Megaphone, Settings, X, Gem, Activity, ImageDown, Share2, CloudUpload, FileText
 } from 'lucide-react';
 
 const navItems = [
@@ -18,6 +18,7 @@ const navItems = [
   { key: 'messages', label: 'Чаты', icon: MessageSquare },
   { key: 'models', label: 'Обзоры моделей', icon: Star },
   { key: 'reports', label: 'Жалобы', icon: AlertTriangle },
+  { key: 'invoices', label: 'Счета', icon: FileText },
   { key: 'articles', label: 'Маркетинг', icon: Megaphone },
   { key: 'ads', label: 'Реклама', icon: ImageDown },
   { key: 'importrequests', label: 'Импорт', icon: CloudUpload },

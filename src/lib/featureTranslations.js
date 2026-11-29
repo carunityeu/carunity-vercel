@@ -168,3 +168,17 @@ export const MAP_TEXTS = {
   'carPage.map_show': ['Показать карту', 'Show map', 'Näita kaarti', 'Rādīt karti', 'Rodyti žemėlapį'],
   'carPage.map_open': ['Открыть в Google Maps', 'Open in Google Maps', 'Ava Google Mapsis', 'Atvērt Google Maps', 'Atidaryti Google Maps'],
 };
+
+// Texts of the 30 November list
+export const NOV30_TEXTS = {
+  'listing.required_hint': ['— обязательно для публикации', '— required to publish', '— avaldamiseks kohustuslik', '— obligāts publicēšanai', '— privaloma paskelbti'],
+  'account.language_title': ['Язык', 'Language', 'Keel', 'Valoda', 'Kalba'],
+  'account.language_desc': ['На этом языке открывается сайт и приходят письма.', 'The site opens and e-mails arrive in this language.', 'Selles keeles avaneb sait ja saabuvad kirjad.', 'Šajā valodā atveras vietne un pienāk e-pasti.', 'Šia kalba atsidaro svetainė ir ateina laiškai.'],
+  'home.top_catalog_title': ['Топ объявления', 'Top listings', 'Top kuulutused', 'Top sludinājumi', 'Top skelbimai'],
+  'priceRef.promoMoved': ['Boost, Top Spot и реклама в соцсетях —', 'Boost, Top Spot and social media ads are', 'Boost, Top Spot ja reklaam sotsiaalmeedias on', 'Boost, Top Spot un reklāma sociālajos tīklos ir', 'Boost, Top Spot ir reklama socialiniuose tinkluose yra'],
+  'priceRef.promoMovedLink': ['в разделе «Реклама»', 'in the Advertising section', 'jaotises „Reklaam“', 'sadaļā “Reklāma”', 'skyriuje „Reklama“'],
+  'priceRef.topBadge': ['ГЛАВНАЯ · ТОП-КАТАЛОГ', 'HOME PAGE · TOP CATALOG', 'AVALEHT · TOP-KATALOOG', 'SĀKUMLAPA · TOP KATALOGS', 'PRADŽIA · TOP KATALOGAS'],
+  'priceRef.topText': ['Top Spot показывает вашу машину в ленте «Топ объявления» на главной странице — её видит каждый, кто заходит на сайт. Кнопка «Все» у этой ленты открывает Топ-каталог: там собраны все машины с Top Spot.', 'Top Spot shows your car in the “Top listings” row on the home page, seen by everyone who visits the site. The “All” button of that row opens the Top catalog with every car that has Top Spot.', 'Top Spot näitab sinu autot avalehe reas „Top kuulutused“ — seda näeb iga külastaja. Selle rea nupp „Kõik“ avab Top-kataloogi, kus on kõik Top Spotiga autod.', 'Top Spot rāda jūsu auto sākumlapas rindā “Top sludinājumi” — to redz katrs apmeklētājs. Šīs rindas poga “Visi” atver Top katalogu ar visiem Top Spot auto.', 'Top Spot rodo jūsų automobilį pradžios puslapio juostoje „Top skelbimai“ — jį mato kiekvienas lankytojas. Šios juostos mygtukas „Visi“ atveria Top katalogą su visais Top Spot automobiliais.'],
+  'priceRef.topFeatures': [['Место в ленте «Топ объявления» на главной', 'Попадание в Топ-каталог по кнопке «Все»'], ['A place in the “Top listings” row on the home page', 'Listed in the Top catalog behind the “All” button'], ['Koht avalehe reas „Top kuulutused“', 'Nähtav Top-kataloogis nupu „Kõik“ all'], ['Vieta sākumlapas rindā “Top sludinājumi”', 'Redzams Top katalogā pēc pogas “Visi”'], ['Vieta pradžios juostoje „Top skelbimai“', 'Rodomas Top kataloge paspaudus „Visi“']],
+  'advertising_info.tile_promotion_title': ['Продвижение объявлений', 'Listing promotion', 'Kuulutuste esiletõstmine', 'Sludinājumu reklamēšana', 'Skelbimų reklamavimas'],
+};

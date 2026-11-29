@@ -13,13 +13,14 @@ export default function ListingContactSection({ form, updateForm, dealerId, t })
 
   return <div className="lc-fields">
     <SelectField
+      required
       label={t('listing.wizard_country')}
       value={form.country}
       onChange={v => { updateForm('country', v); updateForm('location', ''); }}
       placeholder={t('listing.select_country', 'Выберите страну')}
       options={options}
     />
-    <Field label={t('listing.wizard_location')}>
+    <Field required label={t('listing.wizard_location')}>
       <CityAutocomplete
         value={form.location}
         country={form.country}
@@ -28,6 +29,6 @@ export default function ListingContactSection({ form, updateForm, dealerId, t })
         className="lc-city-input"
       />
     </Field>
-    <TextField label={t('listing.wizard_phone')} type="tel" value={form.seller_phone} onChange={v => updateForm('seller_phone', v)} />
+    <TextField required={!dealerId} label={t('listing.wizard_phone')} type="tel" value={form.seller_phone} onChange={v => updateForm('seller_phone', v)} />
   </div>;
 }

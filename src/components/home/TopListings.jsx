@@ -73,7 +73,8 @@ export default function TopListings() {
             </PopoverContent>
           </Popover>
         </div>
-        <Link to={createPageUrl('Catalog')} className="flex-shrink-0 text-sm font-medium text-brand-text">{t('home.see_all', 'Все')}</Link>
+        {/* Top Spot = this row on the home page; "All" = the Top catalog: every car with a paid top placement */}
+        <Link to={createPageUrl('Catalog') + '?premium=1'} className="flex-shrink-0 text-sm font-medium text-brand-text">{t('home.see_all', 'Все')}</Link>
       </div>
 
       <div className="relative">

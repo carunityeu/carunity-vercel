@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { checkIfPremiumCar } from '@/utils/premiumCarMatcher';
 import { grantMainBonus } from '@/lib/referralUtils';
-import { ensureShortId } from '@/lib/shortIdUtils';
 import { startCheckout } from '@/lib/stripeCheckout';
 import StepCard from '@/components/listings/create/StepCard';
 import StepBasicInfo from '@/components/listings/create/StepBasicInfo';
@@ -17,6 +16,7 @@ import StepModelDetails from '@/components/listings/create/StepModelDetails';
 import StepEcology from '@/components/listings/create/StepEcology';
 import StepAdditional from '@/components/listings/create/StepAdditional';
 import StepPhotosDescription from '@/components/listings/create/StepPhotosDescription';
+import PaymentConsent from '@/components/PaymentConsent';
 import StepPlan from '@/components/listings/create/StepPlan';
 import ListingVehicleBar from '@/components/listings/create/ListingVehicleBar';
 import ListingEntryMode from '@/components/listings/create/ListingEntryMode';
@@ -27,7 +27,7 @@ const LISTING_SECTIONS = ['vehicle', 'equipment', 'details', 'contact', 'plan'];
 import ListingContactSection from '@/components/listings/create/ListingContactSection';
 import ListingColorInterior from '@/components/listings/create/ListingColorInterior';
 import ListingEquipment from '@/components/listings/create/ListingEquipment';
-import { TextField } from '@/components/listings/create/fields';
+import { TextField, RequiredMark } from '@/components/listings/create/fields';
 import { LISTING_PLANS, TOP_SPOT_PRICE } from '@/components/listings/create/constants';
 import useListingDraft from '@/components/listings/create/useListingDraft';
 
@@ -283,14 +283,17 @@ export default function CreateListing() {
           {activeSection === 'equipment' && <StepCard title={t('listing.wizard_equipment')}><ListingColorInterior form={form} updateForm={updateForm} t={t} /><ListingEquipment form={form} updateForm={updateForm} t={t} /></StepCard>}
           {activeSection === 'details' && <StepCard title={t('listing.wizard_details')}>
             <StepPhotosDescription form={form} updateForm={updateForm} setDescTranslations={setDescTranslations} t={t} />
-            <div className="mt-8"><TextField label={t('listing.wizard_price')} type="number" suffix="€" value={form.price} onChange={v => updateForm('price', v)} /></div>
+            <div className="mt-8"><TextField required label={t('listing.wizard_price')} type="number" suffix="€" value={form.price} onChange={v => updateForm('price', v)} /></div>
           </StepCard>}
           {activeSection === 'contact' && <StepCard title={t('listing.wizard_contact')}><ListingContactSection form={form} updateForm={updateForm} dealerId={dealerId} t={t} /></StepCard>}
           {activeSection === 'plan' && <>
             <StepCard title={t('listing.cr_plan')}><StepPlan selectedBoost={selectedBoost} setSelectedBoost={setSelectedBoost} addTopSpot={addTopSpot} setAddTopSpot={setAddTopSpot} isDamaged={form.is_damaged} onDamagedChange={value => updateForm('is_damaged', value)}
-              listingPlan={listingPlan} setListingPlan={setListingPlan} total={Number(planTotal)} consent={payConsent} setConsent={(v) => { setPayConsent(v); setConsentHighlight(false); }} consentHighlight={consentHighlight} t={t} /></StepCard>
+              listingPlan={listingPlan} setListingPlan={setListingPlan} t={t} /></StepCard>
             <ListingNotice action={<Link to="/FAQ" target="_blank" rel="noopener noreferrer" onClick={saveDraft}>{t('listing.cr_open_faq')}</Link>}>{t('listing.cr_faq_hint')}</ListingNotice>
+            {/* Last step before paying: the consent sits right above the pay button */}
+            {Number(planTotal) > 0 && <PaymentConsent className="mt-4" checked={payConsent} onChange={(v) => { setPayConsent(v); setConsentHighlight(false); }} highlight={consentHighlight} />}
           </>}
+          {activeSection && activeSection !== 'plan' && <p className="mt-4 text-xs text-ink-3"><RequiredMark /> {t('listing.required_hint', '— обязательно для публикации')}</p>}
           <div className="lc-actions">
             <button type="button" className="lc-next lc-next-ghost" disabled={isSubmitting} onClick={previousSection}>← {t('listing.wizard_back')}</button>
             {activeSection === 'plan' && <button type="button" className="lc-next" disabled={isSubmitting} onClick={handleSubmit}>

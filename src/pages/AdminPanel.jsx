@@ -10,21 +10,18 @@ import { Button } from '@/components/ui/button';
 import ListPagination from '@/components/ui/ListPagination';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Textarea } from '@/components/ui/textarea';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle,
-} from '@/components/ui/dialog';
+
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
-  Car, Building2, Users, CheckCircle, XCircle, Edit2, Trash2,
-  Eye, Loader2, Search, AlertTriangle, Clock, BookOpen, Plus, MessageSquare, Zap, Wrench, Gem,
-  Menu, Bell, Mail, Star, MoreVertical, UserCog, DollarSign, ExternalLink, FileText
+  Car, Building2, CheckCircle, Edit2, Trash2,
+  Eye, Loader2, Search, AlertTriangle, BookOpen, Plus, Zap, Wrench,
+  Menu, Bell, Mail, MoreVertical, UserCog, DollarSign, ExternalLink, FileText
 } from 'lucide-react';
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator,
@@ -47,6 +44,7 @@ import AdminAds from '@/components/admin/AdminAds';
 import AdminMetaAds from '@/components/admin/AdminMetaAds';
 import AdminImportRequests from '@/components/admin/AdminImportRequests';
 import AdminUsers from '@/components/admin/AdminUsers';
+import AdminInvoices from '@/components/admin/AdminInvoices';
 import DealerApplicationsPanel from '@/components/admin/DealerApplicationsPanel';
 import DealerApplicationReview from '@/components/admin/DealerApplicationReview';
 import { useTranslation } from 'react-i18next';
@@ -114,7 +112,7 @@ export default function AdminPanel() {
 
   const { data: reports = [] } = useQuery({
     queryKey: ['adminReports'],
-    queryFn: () => entities.Report.filter({ status: 'pending' }, '-created_date'),
+    queryFn: () => entities.Report.list('-created_date', 300),
     enabled: isAdmin
   });
 
@@ -176,6 +174,17 @@ export default function AdminPanel() {
   const deleteCar = useMutation({
     mutationFn: (id) => entities.Car.delete(id),
     onSuccess: () => { queryClient.invalidateQueries(['adminCars']); toast.success('Объявление удалено'); }
+  });
+
+  const updateReport = useMutation({
+    mutationFn: ({ id, data }) => entities.Report.update(id, data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['adminReports'] }),
+    onError: (e) => toast.error(e.message),
+  });
+  const deleteReport = useMutation({
+    mutationFn: (id) => entities.Report.delete(id),
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['adminReports'] }); toast.success('Жалоба удалена'); },
+    onError: (e) => toast.error(e.message),
   });
 
   const updateDealer = useMutation({
@@ -487,6 +496,12 @@ export default function AdminPanel() {
                             <SelectItem value="premium">Premium</SelectItem>
                           </SelectContent>
                         </Select>
+                        <label className="flex items-center gap-1.5 text-xs text-slate-400" title="Подписка активна до">
+                          до
+                          <Input type="date" value={dealer.subscription_until ? dealer.subscription_until.slice(0, 10) : ''}
+                            onChange={(e) => updateDealer.mutate({ id: dealer.id, data: { subscription_until: e.target.value ? new Date(e.target.value + 'T23:59:59').toISOString() : null } })}
+                            className="h-8 w-[140px] bg-[#292a32] border-[#292a32] text-white text-xs" />
+                        </label>
                         <Button size="sm" variant="outline" onClick={() => updateDealer.mutate({ id: dealer.id, data: { is_verified: !dealer.is_verified } })} className="border-[#292a32] text-slate-300 text-xs">
                           {dealer.is_verified ? 'Снять' : 'Верифицировать'}
                         </Button>
@@ -678,25 +693,40 @@ export default function AdminPanel() {
           {/* Reports */}
           {activeTab === 'reports' && (
             <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-6">
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-400" /> Жалобы ({reports.length})</h3>
+              <h3 className="text-white font-semibold mb-4 flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-400" /> Жалобы ({reports.filter(r => r.status !== 'resolved').length} новых · {reports.length} всего)</h3>
               {reports.length === 0 ? (
-                <div className="text-center py-12 text-slate-500">Новых жалоб нет</div>
+                <div className="text-center py-12 text-slate-500">Жалоб нет</div>
               ) : (
                 <div className="space-y-3">
-                  {reports.map(r => (
-                    <div key={r.id} className="p-4 rounded-xl bg-[#101014] border border-[#292a32]">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <Badge className="bg-red-500/20 text-red-400">{r.reason}</Badge>
-                        <Badge className="bg-[#292a32] text-slate-400">{r.target_type}</Badge>
+                  {[...reports].sort((a, b) => (a.status === 'resolved') - (b.status === 'resolved')).map(r => (
+                    <div key={r.id} className={cn('p-4 rounded-xl bg-[#101014] border border-[#292a32] flex flex-col sm:flex-row sm:items-start gap-3', r.status === 'resolved' && 'opacity-60')}>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <Badge className="bg-red-500/20 text-red-400">{r.reason}</Badge>
+                          <Badge className="bg-[#292a32] text-slate-400">{r.target_type}</Badge>
+                          {r.status === 'resolved' && <Badge className="bg-emerald-500/15 text-emerald-400">решено</Badge>}
+                          <span className="text-xs text-slate-500">{new Date(r.created_date).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                        </div>
+                        <p className="text-slate-300 text-sm">{r.description || 'Без описания'}</p>
+                        <p className="text-slate-600 text-xs mt-1">от: {r.reporter_email}</p>
                       </div>
-                      <p className="text-slate-300 text-sm">{r.description || 'Без описания'}</p>
-                      <p className="text-slate-600 text-xs mt-1">от: {r.reporter_email}</p>
+                      <div className="flex flex-shrink-0 gap-2">
+                        {r.target_type === 'car' && r.target_id && (
+                          <Link to={`/CarDetails?id=${r.target_id}`} target="_blank" className="inline-flex h-8 items-center gap-1 rounded-md border border-[#292a32] px-2.5 text-xs text-slate-300"><ExternalLink className="w-3.5 h-3.5" /> Объявление</Link>
+                        )}
+                        {r.status !== 'resolved' && (
+                          <Button size="sm" variant="outline" className="h-8 border-[#292a32] text-emerald-400 text-xs" onClick={() => updateReport.mutate({ id: r.id, data: { status: 'resolved' } })}>Решено</Button>
+                        )}
+                        <Button size="sm" variant="outline" className="h-8 border-red-500/30 text-red-300 text-xs" onClick={() => { if (window.confirm('Удалить жалобу?')) deleteReport.mutate(r.id); }}><Trash2 className="w-3.5 h-3.5" /></Button>
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
             </div>
           )}
+
+          {activeTab === 'invoices' && <AdminInvoices />}
 
           {/* Analytics */}
           {activeTab === 'analytics' && (

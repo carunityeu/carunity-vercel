@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BarChart3, Crown, Eye, Heart, Lock, MessageSquare, Tag } from 'lucide-react';
-import { createPageUrl } from '@/utils';
 import { formatNumber, formatPrice } from '@/utils/format';
 import { getCarDetailsPath } from '@/lib/shortIdUtils';
 import { rateCars } from '@/lib/priceRating';
@@ -47,7 +46,7 @@ export default function Analytics({ data }) {
     <div className="flex items-center gap-3 rounded-xl bg-raised px-4 py-3 text-sm text-ink-2">
       <Lock className="h-4 w-4 flex-shrink-0 text-ink-3" />
       <span className="flex-1">{text}</span>
-      <Link to={createPageUrl('DealerPricing')} className="inline-flex items-center gap-1 font-semibold text-brand-text"><Crown className="h-4 w-4" />{t('dp.plans', 'Тарифы')}</Link>
+      <Link to={'/DealershipPricing'} className="inline-flex items-center gap-1 font-semibold text-brand-text"><Crown className="h-4 w-4" />{t('dp.plans', 'Тарифы')}</Link>
     </div>
   );
 

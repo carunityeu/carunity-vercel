@@ -12,17 +12,17 @@ export default function StepBasicInfo({ form, updateForm, t }) {
 
   return (
     <div className="lc-fields">
-      <SelectField label={t('listing.cr_make')} placeholder={t('listing.cr_any_make')} value={form.brand} onChange={v => { updateForm('brand', v); updateForm('model', ''); setCustomModel(false); }} options={carBrands.map(b => ({ value: b, label: b }))} />
+      <SelectField required label={t('listing.cr_make')} placeholder={t('listing.cr_any_make')} value={form.brand} onChange={v => { updateForm('brand', v); updateForm('model', ''); setCustomModel(false); }} options={carBrands.map(b => ({ value: b, label: b }))} />
 
       {models.length > 0 ? (
-        <SelectField label={t('listing.cr_model')} placeholder={t('listing.cr_any_model')} value={showCustom ? '__custom__' : form.model} onChange={v => { if (v === '__custom__') { setCustomModel(true); updateForm('model', ''); } else { setCustomModel(false); updateForm('model', v); } }} options={modelOptions} />
+        <SelectField required label={t('listing.cr_model')} placeholder={t('listing.cr_any_model')} value={showCustom ? '__custom__' : form.model} onChange={v => { if (v === '__custom__') { setCustomModel(true); updateForm('model', ''); } else { setCustomModel(false); updateForm('model', v); } }} options={modelOptions} />
       ) : (
-        <Field label={t('listing.cr_model')}>
+        <Field required label={t('listing.cr_model')}>
           <Input aria-label={t('listing.cr_model')} value={form.model} onChange={e => updateForm('model', e.target.value)} placeholder={t('listing.cr_any_model')} className={inputCls} />
         </Field>
       )}
 
-      <SelectField label={t('listing.cr_year')} placeholder={t('listing.cr_any_year')} value={form.year} onChange={v => updateForm('year', v)} options={years.map(y => ({ value: String(y), label: String(y) }))} />
+      <SelectField required label={t('listing.cr_year')} placeholder={t('listing.cr_any_year')} value={form.year} onChange={v => updateForm('year', v)} options={years.map(y => ({ value: String(y), label: String(y) }))} />
       <SelectField label={t('listing.cr_month')} placeholder={t('listing.cr_any_month')} value={form.month_of_manufacture?.toString()} onChange={v => updateForm('month_of_manufacture', v)} options={months} />
 
       {models.length > 0 && showCustom && (
@@ -31,7 +31,7 @@ export default function StepBasicInfo({ form, updateForm, t }) {
         </Field>
       )}
 
-      <TextField label={t('listing.cr_mileage')} type="number" placeholder={'0 ' + t('listing.cr_km')} value={form.mileage} onChange={v => updateForm('mileage', v)} />
+      <TextField required label={t('listing.cr_mileage')} type="number" placeholder={'0 ' + t('listing.cr_km')} value={form.mileage} onChange={v => updateForm('mileage', v)} />
     </div>
   );
 }

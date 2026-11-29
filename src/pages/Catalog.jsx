@@ -6,13 +6,8 @@ import { entities } from '@/api/entities';
 import useSearchSaveToggle from '@/hooks/useSearchSaveToggle';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+
+
 import {
   Sheet,
   SheetContent,
@@ -21,12 +16,10 @@ import {
 } from "@/components/ui/sheet";
 import {
   SlidersHorizontal,
-  ArrowUpDown,
   X,
   Loader2,
   Bookmark,
-  BookmarkCheck,
-  ChevronLeft
+  BookmarkCheck
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -214,7 +207,7 @@ export default function Catalog() {
 
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-6">
         <CatalogHeader
-          title={t('catalog.all_cars', 'Все автомобили')}
+          title={filters.isPremium ? t('home.top_catalog_title', 'Топ объявления') : t('catalog.all_cars', 'Все автомобили')}
           count={totalCount}
           countLabel={t('catalog.cars', 'автомобилей')}
           sortBy={sortBy}

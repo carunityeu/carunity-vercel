@@ -173,6 +173,9 @@ export default function AdminActivityFeed(props) {
   var categoryFilter = useState('all');
   var searchQuery = useState('');
   var dateFilter = useState('all');
+  var dateFrom = useState('');
+  var dateTo = useState('');
+  var shown = useState(30); // short list first, more on demand
   var expandedUsers = useState({});
 
   // ─── Additional queries ──────────────────────────────────────────────
@@ -276,7 +279,11 @@ export default function AdminActivityFeed(props) {
   var filteredActivities = useMemo(function() {
     var filtered = allActivities;
 
-    if (dateFilter[0] !== 'all') {
+    if (dateFilter[0] === 'custom') {
+      var from = dateFrom[0] ? new Date(dateFrom[0] + 'T00:00:00') : null;
+      var to = dateTo[0] ? new Date(dateTo[0] + 'T23:59:59') : null;
+      filtered = filtered.filter(function(a) { var d = new Date(a.created_date); return (!from || d >= from) && (!to || d <= to); });
+    } else if (dateFilter[0] !== 'all') {
       var now = new Date();
       var days = dateFilter[0] === 'today' ? 1 : dateFilter[0] === 'week' ? 7 : dateFilter[0] === 'month' ? 30 : 90;
       var cutoff = new Date(now.getTime() - days * 86400000);
@@ -297,7 +304,7 @@ export default function AdminActivityFeed(props) {
     }
 
     return filtered;
-  }, [allActivities, dateFilter, categoryFilter, searchQuery]);
+  }, [allActivities, dateFilter[0], dateFrom[0], dateTo[0], categoryFilter, searchQuery]);
 
   // ─── Group by user ─────────────────────────────────────────────────
   var groupedByUser = useMemo(function() {
@@ -421,7 +428,7 @@ export default function AdminActivityFeed(props) {
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-sm text-slate-500 whitespace-nowrap">Всего: <span className="text-white font-bold">{filteredActivities.length}</span></span>
-              <Select value={dateFilter[0]} onValueChange={dateFilter[1]}>
+              <Select value={dateFilter[0]} onValueChange={function(v) { dateFilter[1](v); shown[1](30); }}>
                 <SelectTrigger className="w-[130px] h-9 text-xs bg-[#101014] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-[#292a32] border-[#292a32]">
                   <SelectItem value="all">Всё время</SelectItem>
@@ -429,8 +436,16 @@ export default function AdminActivityFeed(props) {
                   <SelectItem value="week">За неделю</SelectItem>
                   <SelectItem value="month">За месяц</SelectItem>
                   <SelectItem value="quarter">За 3 месяца</SelectItem>
+                  <SelectItem value="custom">Свой период</SelectItem>
                 </SelectContent>
               </Select>
+              {dateFilter[0] === 'custom' && (
+                <span className="flex items-center gap-1.5">
+                  <Input type="date" aria-label="С" value={dateFrom[0]} onChange={function(e) { dateFrom[1](e.target.value); shown[1](30); }} className="h-9 w-[140px] bg-[#101014] border-[#292a32] text-white text-xs" />
+                  <span className="text-slate-500">—</span>
+                  <Input type="date" aria-label="По" value={dateTo[0]} onChange={function(e) { dateTo[1](e.target.value); shown[1](30); }} className="h-9 w-[140px] bg-[#101014] border-[#292a32] text-white text-xs" />
+                </span>
+              )}
             </div>
           </div>
 
@@ -458,7 +473,7 @@ export default function AdminActivityFeed(props) {
                 <p>Событий не найдено</p>
               </div>
             ) : (
-              filteredActivities.slice(0, 500).map(function(a) {
+              filteredActivities.slice(0, shown[0]).map(function(a) {
                 return (
                   <div key={a.id} className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 hover:bg-[#101014] transition-colors">
                     <div className="flex-shrink-0">
@@ -476,8 +491,12 @@ export default function AdminActivityFeed(props) {
                 );
               })
             )}
-            {filteredActivities.length > 500 && (
-              <div className="p-3 text-center text-xs text-slate-500">Показано 500 из {filteredActivities.length}. Уточните фильтр.</div>
+            {filteredActivities.length > shown[0] && (
+              <div className="p-3 text-center">
+                <button type="button" onClick={function() { shown[1](shown[0] + 30); }} className="h-9 rounded-lg bg-[#292a32] px-4 text-sm text-slate-200">
+                  Показать ещё ({filteredActivities.length - shown[0]})
+                </button>
+              </div>
             )}
           </div>
         )}

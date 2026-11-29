@@ -1,10 +1,9 @@
 import React from 'react';
 import { BOOST_OPTIONS, LISTING_PLANS, TOP_SPOT_PRICE } from '@/components/listings/create/constants';
-import PaymentConsent from '@/components/PaymentConsent';
 import ListingPlanOption from '@/components/listings/create/ListingPlanOption';
 import ListingNotice from '@/components/listings/create/ListingNotice';
 
-export default function StepPlan({ selectedBoost, setSelectedBoost, addTopSpot, setAddTopSpot, isDamaged, onDamagedChange, listingPlan, setListingPlan, total, consent, setConsent, consentHighlight, t }) {
+export default function StepPlan({ selectedBoost, setSelectedBoost, addTopSpot, setAddTopSpot, isDamaged, onDamagedChange, listingPlan, setListingPlan, t }) {
   const period = (price, days) => t('listing.cr_period', { price: price.toFixed(2), days: t('listing.cr_days', { count: days }) });
   return <div className="lc-plans">
     <ListingPlanOption className="lc-boost" active title={isDamaged ? `${t('listing.cr_basic_plan')} ( ${period(0, 30)} )` : t('listing.cr_basic_plan')} description={t('listing.cr_plan_desc')}
@@ -20,6 +19,5 @@ export default function StepPlan({ selectedBoost, setSelectedBoost, addTopSpot, 
         <div>{t('listing.cr_days', { count: opt.days })}</div><strong>{opt.price.toFixed(2)} €</strong>
       </button>)}</div>
     </ListingPlanOption>
-    {total > 0 && <PaymentConsent checked={consent} onChange={setConsent} highlight={consentHighlight} />}
   </div>;
 }

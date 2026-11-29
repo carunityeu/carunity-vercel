@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Textarea } from '@/components/ui/textarea';
-import { Plus, X, Loader2, ImageIcon, Sparkles, Languages } from 'lucide-react';
+import { Plus, X, Loader2, Sparkles, Languages } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { toast } from 'sonner';
 import ImageCropModal from '@/components/listings/ImageCropModal';
 import { listingDescriptionPrompt } from '@/lib/listingDescriptionPrompt';
+import { RequiredMark } from '@/components/listings/create/fields';
 
 const LANGS = ['ru', 'en', 'et', 'lv', 'lt'];
 
@@ -61,7 +62,7 @@ export default function StepPhotosDescription({ form, updateForm, setDescTransla
       {/* Photos section */}
       <div className="lc-photo-section">
         <div className="lc-photo-head">
-          <h4>{t('listing.cr_photos')}</h4>
+          <h4>{t('listing.cr_photos')}<RequiredMark /></h4>
           <span className="lc-photo-counter">{photoCount}/20</span>
         </div>
 
@@ -100,7 +101,7 @@ export default function StepPhotosDescription({ form, updateForm, setDescTransla
       {/* Description section */}
       <div className="lc-desc-section">
         <div className="lc-description-head">
-          <label htmlFor="listing-description">{t('listing.cr_description')}</label>
+          <label htmlFor="listing-description">{t('listing.cr_description')}<RequiredMark /></label>
           <div className="lc-description-tools">
             <button type="button" className="lc-description-action" disabled={!form.description?.trim() || isTranslating} onClick={translateDesc}>
               {isTranslating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Languages className="w-3.5 h-3.5" />}{t('listing.auto_translate')}

@@ -53,7 +53,7 @@ export default function DealerSubscriptionPlans() {
       <h3>{name}</h3><p className="pr-plan-description">{descriptions[i]}</p>
       <p className="pr-price"><span className="pr-price-value">{(yearly ? annual : monthly).toFixed(2)}€</span><small>/ {t('priceRef.month')} <span>{t('priceRef.vat')}</span></small></p>
       <p className="pr-plan-saving">{yearly && <><s>{monthly.toFixed(2)}€</s> {t('priceRef.discount')} + {t('priceRef.trial')}</>}</p>
-      <p className="pr-limit">{limits[i]}</p>{i === 2 && <p className="pr-purple-note">{t('priceRef.priority')}</p>}
+      <p className="pr-limit">{limits[i]}</p>
       <button type="button" disabled={!!busyPlan} onClick={() => choosePlan(PLAN_IDS[i])} className={`pr-button ${i !== 1 ? 'pr-button-neutral' : ''}`}>
         {busyPlan === PLAN_IDS[i] ? t('payment.redirecting') : `${t('priceRef.choose')} ${name}`}
       </button>

@@ -75,7 +75,7 @@ export default function Footer() {
           ]} />
           <LinkColumn title={t('footer.for_dealers')} links={[
             [createPageUrl('DealerRegister'), t('footer.dealer_register')],
-            [createPageUrl('DealerPricing'), t('footer.pricing')],
+            ['/DealershipPricing', t('footer.pricing')],
             ['/Advertising', t('footer.advertising')],
           ]} />
 

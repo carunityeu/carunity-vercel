@@ -203,7 +203,7 @@ export default function ContextSearchBar({ className }) {
                 setQuery(s);
                 handleSearch(s);
               }}
-              className="w-full text-left px-3 py-2.5 text-sm text-ink-2 hover:bg-raised flex items-center gap-2 transition-colors"
+              className="w-full text-left px-3 py-2.5 text-sm text-ink-2 hover:bg-brand/15 hover:text-ink flex items-center gap-2 transition-colors"
             >
               <Search className="w-3.5 h-3.5 text-ink-3" />
               {s}

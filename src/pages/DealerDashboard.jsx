@@ -138,7 +138,7 @@ export default function DealerDashboard() {
                   <Button variant="secondary" onClick={() => { setPickerPreselected([]); setPickerOpen(true); }}><Rocket />{t('view_decline.manual_promote', 'Продвинуть')}</Button>
                 )}
                 <Button asChild disabled={loadingCars}>
-                  <Link to={canAdd ? createPageUrl('CreateListing') + `?dealer_id=${dealer.id}` : createPageUrl('DealerPricing')}><Plus />{t('dealer.add_car', 'Добавить авто')}</Link>
+                  <Link to={canAdd ? createPageUrl('CreateListing') + `?dealer_id=${dealer.id}` : '/DealershipPricing'}><Plus />{t('dealer.add_car', 'Добавить авто')}</Link>
                 </Button>
               </div>
             )}
@@ -148,7 +148,7 @@ export default function DealerDashboard() {
 
           {!loadingCars && plan.maxListings !== Infinity && remaining <= 2 && (
             <Notice tone={remaining === 0 ? 'danger' : 'warn'} icon={remaining === 0 ? Lock : AlertTriangle}
-              action={<Link to={createPageUrl('DealerPricing')} className="inline-flex items-center gap-1 font-semibold"><Crown className="h-4 w-4" />{t('dealer.upgrade_plan', 'Улучшить тариф')}</Link>}>
+              action={<Link to={'/DealershipPricing'} className="inline-flex items-center gap-1 font-semibold"><Crown className="h-4 w-4" />{t('dealer.upgrade_plan', 'Улучшить тариф')}</Link>}>
               {remaining === 0
                 ? t('dp.limit_reached', 'Достигнут лимит тарифа: {{n}} объявлений.', { n: plan.maxListings })
                 : t('dp.limit_near', 'Осталось мест для объявлений: {{n}} из {{max}}.', { n: remaining, max: plan.maxListings })}
@@ -159,7 +159,7 @@ export default function DealerDashboard() {
           {tab === 'cars' && <Listings key={view} dealer={dealer} data={data} initialStatus={view} onPromote={(car) => setPromoteCars([car])} />}
           {tab === 'leads' && (plan.hasLeads
             ? <DealerLeads dealerId={dealer.id} dealerIds={dealerIds} cars={cars} dealerEmail={ownerEmail} />
-            : <Notice icon={Lock} action={<Link to={createPageUrl('DealerPricing')} className="font-semibold">{t('dp.plans', 'Тарифы')}</Link>}>{t('dp.leads_locked', 'Лиды доступны на тарифе Premium.')}</Notice>)}
+            : <Notice icon={Lock} action={<Link to={'/DealershipPricing'} className="font-semibold">{t('dp.plans', 'Тарифы')}</Link>}>{t('dp.leads_locked', 'Лиды доступны на тарифе Premium.')}</Notice>)}
           {tab === 'sourcing' && <Sourcing key={view} dealer={dealer} user={user} plan={plan} initialView={view} />}
           {tab === 'analytics' && <Analytics data={data} />}
           {tab === 'profile' && <SalonSettings dealer={dealer} cars={cars} onSaved={setDealer} />}

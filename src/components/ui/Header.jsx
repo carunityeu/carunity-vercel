@@ -89,7 +89,7 @@ export default function Header() {
 
   return (
     <header className="relative w-full border-b border-line bg-surface">
-      <Container className="flex items-center gap-2 sm:gap-3" style={{ height: 'var(--cu-header-row)' }}>
+      <Container className="flex items-center gap-3 sm:gap-5 lg:gap-8" style={{ height: 'var(--cu-header-row)' }}>
         <Link to="/" className="flex-shrink-0" aria-label="CarUnity">
           <img src={LOGO_URL} alt="CarUnity" className="h-7 w-auto sm:h-8" />
         </Link>
@@ -99,13 +99,13 @@ export default function Header() {
           <ContextSearchBar className="w-full" />
         </div>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-2 lg:flex">
           {NAV.map((item) => (
             <Link key={item.to} to={item.to} className={navLinkClass}>{t(item.labelKey)}</Link>
           ))}
         </nav>
 
-        <div className="ml-auto flex flex-shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="ml-auto flex flex-shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden lg:block">
             <LanguageSwitcherDropdown placement="bottom" />
           </div>

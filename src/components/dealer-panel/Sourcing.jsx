@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Crown, Lock } from 'lucide-react';
-import { createPageUrl } from '@/utils';
 import FastSaleCars from '@/components/dealer/FastSaleCars';
 import DealerGetOffers from '@/components/get-offers/DealerGetOffers';
 import DealerFavorites from '@/components/dealer/DealerFavorites';
@@ -35,7 +34,7 @@ export default function Sourcing({ dealer, user, plan, initialView }) {
       {!current.allowed ? (
         <Card>
           <EmptyState icon={Lock} title={t('dp.src_locked', 'Доступно на тарифе {{plan}}', { plan: current.need })}
-            action={<Link to={createPageUrl('DealerPricing')} className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white"><Crown className="h-4 w-4" />{t('dp.plans', 'Тарифы')}</Link>} />
+            action={<Link to={'/DealershipPricing'} className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white"><Crown className="h-4 w-4" />{t('dp.plans', 'Тарифы')}</Link>} />
         </Card>
       ) : view === 'buy' ? <FastSaleCars dealer={dealer} />
         : view === 'commission' ? <DealerGetOffers dealer={dealer} />

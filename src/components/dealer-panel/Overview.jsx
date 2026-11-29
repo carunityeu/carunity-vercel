@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Camera, Car, ChevronRight, Clock, Crown, Eye, Heart, MessageSquare, Tag, Target, XCircle } from 'lucide-react';
-import { createPageUrl } from '@/utils';
 import { formatNumber, formatPrice } from '@/utils/format';
 import { getCarDetailsPath } from '@/lib/shortIdUtils';
 import { Card, Stat, StatusBadge, EmptyState, Bar } from './ui';
@@ -30,7 +29,7 @@ function todo({ t, cars, leads, dealer, go }) {
 
   if (rejected.length) items.push({ tone: 'danger', icon: XCircle, text: t('dp.todo_rejected', 'Отклонено модерацией: {{n}}. Исправьте и отправьте снова.', { n: rejected.length }), onClick: () => go('cars', 'rejected') });
   if (newLeads.length) items.push({ tone: 'brand', icon: Target, text: t('dp.todo_leads', 'Новые лиды: {{n}}. Свяжитесь, пока интерес горячий.', { n: newLeads.length }), onClick: () => go('leads') });
-  if (daysLeft !== null && daysLeft <= 14) items.push({ tone: daysLeft < 0 ? 'danger' : 'warn', icon: Crown, text: daysLeft < 0 ? t('dp.todo_plan_over', 'Тариф закончился. Объявления скоро снимут с публикации.') : t('dp.todo_plan_soon', 'Тариф заканчивается через {{n}} дн.', { n: daysLeft }), to: createPageUrl('DealerPricing') });
+  if (daysLeft !== null && daysLeft <= 14) items.push({ tone: daysLeft < 0 ? 'danger' : 'warn', icon: Crown, text: daysLeft < 0 ? t('dp.todo_plan_over', 'Тариф закончился. Объявления скоро снимут с публикации.') : t('dp.todo_plan_soon', 'Тариф заканчивается через {{n}} дн.', { n: daysLeft }), to: '/DealershipPricing' });
   if (pending.length) items.push({ tone: 'warn', icon: Clock, text: t('dp.todo_pending', 'На модерации: {{n}}. Обычно проверка занимает до суток.', { n: pending.length }), onClick: () => go('cars', 'pending') });
   if (fewPhotos.length) items.push({ tone: 'info', icon: Camera, text: t('dp.todo_photos', 'Мало фото (меньше 4): {{n}}. Добавьте салон, двигатель, багажник и детали.', { n: fewPhotos.length }), onClick: () => go('cars', 'active') });
   return items;
@@ -156,7 +155,7 @@ export default function Overview({ dealer, data, go }) {
                 ? t('dp.plan_unlimited', 'Объявлений без ограничений')
                 : t('dp.plan_slots', 'Объявлений: {{used}} из {{max}}', { used: active.length, max: plan.maxListings })}</p>
             </div>
-            <Link to={createPageUrl('DealerPricing')} className="flex h-10 flex-shrink-0 items-center gap-1.5 rounded-xl bg-raised px-4 text-sm font-semibold text-ink">
+            <Link to={'/DealershipPricing'} className="flex h-10 flex-shrink-0 items-center gap-1.5 rounded-xl bg-raised px-4 text-sm font-semibold text-ink">
               {t('dp.plan_manage', 'Тарифы')}<ChevronRight className="h-4 w-4" />
             </Link>
           </div>

@@ -87,6 +87,8 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
         model: car.model || '',
         year: car.year || '',
         price: car.price || '',
+        original_price: car.original_price || '',
+        promotion_until: car.promotion_until ? car.promotion_until.slice(0, 10) : '',
         mileage: car.mileage || '',
         fuel_type: car.fuel_type || '',
         transmission: car.transmission || '',
@@ -176,6 +178,9 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
     setIsSaving(true);
     const data = { ...form };
     // Convert numeric fields, remove empty strings
+    // Top Spot end date: whole day; empty = no promotion
+    data.promotion_until = data.promotion_until ? new Date(data.promotion_until + 'T23:59:59').toISOString() : null;
+    data.original_price = data.original_price === '' ? null : Number(data.original_price); // empty clears the discount
     ['year', 'price', 'mileage', 'engine_volume', 'engine_power',
      'engine_volume_cc', 'length_mm', 'width_mm', 'height_mm', 'wheelbase_mm',
      'clearance_mm', 'weight_empty_kg', 'weight_max_kg', 'max_speed_kmh',
@@ -239,6 +244,9 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
               <Field label="Цена (€)">
                 <Input type="number" value={form.price} onChange={e => set('price', e.target.value)} />
               </Field>
+              <Field label="Старая цена (€) — для скидки">
+                <Input type="number" value={form.original_price} onChange={e => set('original_price', e.target.value)} placeholder="пусто = без скидки" />
+              </Field>
               <Field label="Пробег (км)">
                 <Input type="number" value={form.mileage} onChange={e => set('mileage', e.target.value)} />
               </Field>
@@ -265,6 +273,9 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
               </Field>
               <Field label="Техосмотр до">
                 <Input type="date" value={form.technical_inspection_until} onChange={e => set('technical_inspection_until', e.target.value)} />
+              </Field>
+              <Field label="Top Spot до">
+                <Input type="date" value={form.promotion_until} onChange={e => set('promotion_until', e.target.value)} />
               </Field>
               <Field label="Премиум размещение">
                 <div className="flex items-center gap-3 h-10">

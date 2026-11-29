@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { translateCountry } from '@/utils/locationUtils';
 import { COUNTRIES } from '@/lib/countries';
+import { LANGUAGES } from '@/components/ui/LanguageSwitcherMenu';
 
 const CARD = 'bg-[#1b1b22] border border-[#292a32]';
 const OUTLINE_BTN = 'w-full sm:w-auto h-8 flex-shrink-0 bg-transparent border-[#3a3b45] text-slate-200 hover:bg-[#292a32]';
@@ -26,6 +27,33 @@ function Section({ title, children }) {
       <h2 className="text-base font-semibold text-white mb-1">{title}</h2>
       <div>{children}</div>
     </section>
+  );
+}
+
+/** Site language for this account: one tap saves it (used for e-mails and ads too). */
+function LanguageSetting({ user, onUserUpdate }) {
+  const { t, i18n } = useTranslation();
+  const [value, setValue] = useState(user?.preferred_language || (i18n.language || 'ru').slice(0, 2));
+  const choose = async (code) => {
+    if (code === value) return;
+    const prev = value;
+    setValue(code);
+    i18n.changeLanguage(code);
+    try { await auth.updateMe({ preferred_language: code }); onUserUpdate?.({ preferred_language: code }); toast.success(t('dashboard.profile_saved')); }
+    catch (e) { setValue(prev); toast.error(e.message); }
+  };
+  return (
+    <Section title={t('account.language_title', 'Язык')}>
+      <p className="mt-1 text-sm text-slate-400">{t('account.language_desc', 'На этом языке открывается сайт и приходят письма.')}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {LANGUAGES.map((l) => (
+          <button key={l.code} type="button" onClick={() => choose(l.code)} aria-pressed={value === l.code}
+            className={cn('flex h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-medium', value === l.code ? 'bg-emerald-500 text-white' : 'bg-[#292a32] text-slate-300')}>
+            <span>{l.flag}</span>{l.label.split(' — ')[1] || l.label}
+          </button>
+        ))}
+      </div>
+    </Section>
   );
 }
 
@@ -244,6 +272,8 @@ export default function AccountSettingsPanel({ user, onUserUpdate, locale }) {
         <h1 className="text-xl sm:text-2xl font-bold text-white">{t('account.title')}</h1>
         <p className="text-sm text-slate-500 mt-1">{t('account.subtitle')}</p>
       </div>
+
+      <LanguageSetting user={user} onUserUpdate={onUserUpdate} />
 
       <Section title={t('account.login_data')}>
         <Row label={t('account.email_label')}>

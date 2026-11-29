@@ -17,7 +17,9 @@ import { Button } from '@/components/ui/button';
 import { fieldClass } from '@/components/ds';
 import { VEHICLE_TYPES, MAIN_TYPES, TYPE_CONFIG, ALWAYS_VISIBLE, MOTO_BRANDS } from './vehicleSearchConfig';
 
-const selectTrigger = `${fieldClass} flex items-center justify-between text-left`;
+// Fields of the home search light up with a green outline under the pointer
+const HOVER = 'hover:ring-1 hover:ring-brand/60';
+const selectTrigger = `${fieldClass} ${HOVER} flex items-center justify-between text-left`;
 
 const BODY_TYPES = ['sedan', 'suv', 'hatchback', 'wagon', 'coupe'];
 const COLORS = ['white', 'black', 'gray', 'silver', 'blue', 'red', 'green', 'brown', 'beige', 'gold', 'orange', 'yellow', 'purple'];
@@ -65,13 +67,16 @@ function buildSearchUrl(f, generations) {
   return createPageUrl('Catalog') + (query ? `?${query}` : '');
 }
 
+// Options light up in the brand green under the pointer / keyboard
+const ITEM = 'cursor-pointer focus:bg-brand/15 focus:text-ink data-[highlighted]:bg-brand/15';
+
 function SelectField({ value, onChange, placeholder, anyLabel, options, disabled }) {
   return (
     <Select value={value} onValueChange={onChange} disabled={disabled}>
-      <SelectTrigger className={fieldClass}><SelectValue placeholder={placeholder} /></SelectTrigger>
+      <SelectTrigger className={`${fieldClass} ${HOVER}`}><SelectValue placeholder={placeholder} /></SelectTrigger>
       <SelectContent>
-        <SelectItem value="any">{anyLabel}</SelectItem>
-        {options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+        <SelectItem value="any" className={ITEM}>{anyLabel}</SelectItem>
+        {options.map((o) => <SelectItem key={o.value} value={o.value} className={ITEM}>{o.label}</SelectItem>)}
       </SelectContent>
     </Select>
   );
@@ -95,7 +100,7 @@ function RangeBox({ from, to, onFrom, onTo, maxLength, label }) {
   const { t } = useTranslation();
   const input = 'h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-ink outline-none placeholder:text-ink-3';
   return (
-    <div className="flex h-10 items-center rounded-xl bg-raised focus-within:ring-1 focus-within:ring-brand">
+    <div className={`flex h-10 items-center rounded-xl bg-raised focus-within:ring-1 focus-within:ring-brand ${HOVER}`}>
       <input inputMode="numeric" maxLength={maxLength} aria-label={`${label}: ${t('home.price_from', 'От')}`} placeholder={t('home.price_from', 'От')}
         value={from} onChange={(e) => onFrom(digits(e.target.value))} className={input} />
       <span className="h-5 w-px flex-shrink-0 bg-ink-3/40" />
@@ -121,7 +126,7 @@ function Toggle({ value, onChange, options, label }) {
           <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(on ? '' : o.value)}
             className={cn('relative truncate px-2 text-sm',
               i === 0 && 'rounded-l-xl', i === options.length - 1 && 'rounded-r-xl',
-              on ? 'z-10 bg-brand/15 font-medium text-ink ring-1 ring-inset ring-brand' : 'text-ink-3')}>
+              on ? 'z-10 bg-brand/15 font-medium text-ink ring-1 ring-inset ring-brand' : 'text-ink-3 hover:bg-brand/10 hover:text-ink')}>
             {o.label}
           </button>
         );
