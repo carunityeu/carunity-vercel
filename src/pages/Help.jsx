@@ -62,7 +62,7 @@ const CONTENT = {
       { q: 'Как проверить историю автомобиля?', a: 'На странице объявления доступна история обслуживания, если продавец её указал. Также рекомендуем запросить VIN-проверку.' }],
 
       selling: [
-      { q: 'Как разместить объявление?', a: 'Нажмите «Разместить объявление», выберите тип транспорта, заполните форму и загрузите фотографии. Объявление появится после проверки.' },
+      { q: 'Как разместить объявление?', a: 'Нажмите «Разместить объявление», выберите тип транспорта, заполните форму и загрузите фотографии. Объявление появится в каталоге сразу после публикации.', link: ['«Разместить объявление»', '/CreateListing'] },
       { q: 'Сколько стоит размещение?', a: 'Базовое размещение: 1 объявление на 30 дней — 9.99€. Дополнительную информацию о тарифах вы можете найти на сайте в разделе «Тарифы».' },
       { q: 'Как редактировать объявление?', a: 'Зайдите в «Мои объявления» в личном кабинете и нажмите «Редактировать» рядом с нужным.' },
       { q: 'Как пометить автомобиль как проданный?', a: 'В личном кабинете откройте объявление и нажмите «Отметить как проданное».' }],
@@ -118,7 +118,7 @@ const CONTENT = {
       { q: 'How do I check a car\'s history?', a: 'Service history is available on the listing page if provided by the seller. We also recommend requesting a VIN check.' }],
 
       selling: [
-      { q: 'How do I post a listing?', a: 'Click "Post a listing", choose the vehicle type, fill in the form and upload photos. The listing will appear after review.' },
+      { q: 'How do I post a listing?', a: 'Click "Post a listing", choose the vehicle type, fill in the form and upload photos. The listing appears in the catalog right after you publish it.', link: ['"Post a listing"', '/CreateListing'] },
       { q: 'How much does listing cost?', a: 'Basic listing: 1 ad for 30 days — 9.99€. You can find more information about pricing on the website under "Pricing".' },
       { q: 'How do I edit my listing?', a: 'Go to "My Listings" in your dashboard and click "Edit" next to the desired listing.' },
       { q: 'How do I mark a car as sold?', a: 'In your dashboard, open the listing and click "Mark as Sold".' }],
@@ -174,7 +174,7 @@ const CONTENT = {
       { q: 'Kuidas kontrollida auto ajalugu?', a: 'Kuulutuse lehel on hooldusajalugu saadaval, kui müüja selle on lisanud. Soovitame ka VIN-kontrolli.' }],
 
       selling: [
-      { q: 'Kuidas kuulutust lisada?', a: 'Klõpsa "Lisa kuulutus", vali sõiduki tüüp, täida vorm ja laadi üles fotod. Kuulutus ilmub pärast kontrollimist.' },
+      { q: 'Kuidas kuulutust lisada?', a: 'Klõpsa "Lisa kuulutus", vali sõiduki tüüp, täida vorm ja laadi üles fotod. Kuulutus ilmub kataloogi kohe pärast avaldamist.', link: ['"Lisa kuulutus"', '/CreateListing'] },
       { q: 'Kui palju maksab kuulutus?', a: 'Põhikuulutus: 1 kuulutus 30 päevaks — 9.99€. Lisateavet hindade kohta leiad veebisaidilt jaotisest "Hinnakirjad".' },
       { q: 'Kuidas kuulutust muuta?', a: 'Mine "Minu kuulutused" ja klõpsa "Muuda".' },
       { q: 'Kuidas märkida auto müüduks?', a: 'Ava kuulutus ja klõpsa "Märgi müüduks".' }],
@@ -230,7 +230,7 @@ const CONTENT = {
       { q: 'Kā pārbaudīt automašīnas vēsturi?', a: 'Apkopes vēsture ir pieejama sludinājuma lapā, ja pārdevējs to ir norādījis. Iesakām arī VIN pārbaudi.' }],
 
       selling: [
-      { q: 'Kā ievietot sludinājumu?', a: 'Noklikšķiniet "Ievietot sludinājumu", izvēlieties transportlīdzekļa veidu, aizpildiet veidlapu un augšupielādējiet fotoattēlus.' },
+      { q: 'Kā ievietot sludinājumu?', a: 'Noklikšķiniet "Ievietot sludinājumu", izvēlieties transportlīdzekļa veidu, aizpildiet veidlapu un augšupielādējiet fotoattēlus.', link: ['"Ievietot sludinājumu"', '/CreateListing'] },
       { q: 'Cik maksā sludinājums?', a: 'Pamata izvietojums: 1 sludinājums uz 30 dienām — 9.99€. Papildinformāciju par tarifiem varat atrast vietnē sadaļā "Tarifi".' },
       { q: 'Kā rediģēt sludinājumu?', a: 'Dodieties uz "Mani sludinājumi" un noklikšķiniet "Rediģēt".' },
       { q: 'Kā atzīmēt automašīnu kā pārdotu?', a: 'Atveriet sludinājumu un noklikšķiniet "Atzīmēt kā pārdotu".' }],
@@ -286,7 +286,7 @@ const CONTENT = {
       { q: 'Kaip patikrinti automobilio istoriją?', a: 'Techninės priežiūros istorija prieinama skelbimo puslapyje, jei pardavėjas ją nurodė. Rekomenduojame ir VIN patikrinimą.' }],
 
       selling: [
-      { q: 'Kaip įdėti skelbimą?', a: 'Paspauskite "Įdėti skelbimą", pasirinkite transporto priemonės tipą, užpildykite formą ir įkelkite nuotraukas.' },
+      { q: 'Kaip įdėti skelbimą?', a: 'Paspauskite "Įdėti skelbimą", pasirinkite transporto priemonės tipą, užpildykite formą ir įkelkite nuotraukas.', link: ['"Įdėti skelbimą"', '/CreateListing'] },
       { q: 'Kiek kainuoja skelbimas?', a: 'Pagrindinis patalpinimas: 1 skelbimas 30 dienų — 9.99€. Daugiau informacijos apie tarifus rasite svetainėje skyriuje "Tarifai".' },
       { q: 'Kaip redaguoti skelbimą?', a: 'Eikite į "Mano skelbimai" ir paspauskite "Redaguoti".' },
       { q: 'Kaip pažymėti automobilį kaip parduotą?', a: 'Atidarykite skelbimą ir paspauskite "Pažymėti kaip parduotą".' }],
@@ -321,6 +321,15 @@ function getContent(lang) {
   if (lang && CONTENT[lang]) return CONTENT[lang];
   if (lang && lang.length > 2 && CONTENT[lang.slice(0, 2)]) return CONTENT[lang.slice(0, 2)];
   return CONTENT.ru;
+}
+
+
+/** Answer text; the quoted button name (item.link = [text, url]) becomes a link to that page. */
+function FaqAnswer({ item }) {
+  const [label, to] = item.link || [];
+  const at = label ? item.a.indexOf(label) : -1;
+  if (at < 0) return item.a;
+  return <>{item.a.slice(0, at)}<Link to={to} className="font-medium text-brand-text underline underline-offset-2 hover:no-underline">{label}</Link>{item.a.slice(at + label.length)}</>;
 }
 
 export default function Help() {
@@ -487,7 +496,7 @@ export default function Help() {
                     <span className="font-medium text-sm md:text-base text-slate-900 dark:text-white pr-2">{item.q}</span>
                   </AccordionTrigger>
                   <AccordionContent className="text-slate-600 dark:text-slate-400 pb-4 text-sm md:text-base leading-relaxed">
-                    {item.a}
+                    <FaqAnswer item={item} />
                   </AccordionContent>
                 </AccordionItem>
             )}

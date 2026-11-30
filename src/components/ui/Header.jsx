@@ -130,7 +130,7 @@ export default function Header() {
               referralEnabled={false}
               className="inline-flex" />
           ) : (
-            <Button variant="ghost" onClick={login}>{t('nav.login')}</Button>
+            <Button variant="ghost" onClick={login} className="bg-raised text-ink hover:bg-ink/10">{t('nav.login')}</Button>
           )}
         </div>
       </Container>
