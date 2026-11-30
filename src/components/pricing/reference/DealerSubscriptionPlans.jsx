@@ -15,8 +15,8 @@ export default function DealerSubscriptionPlans() {
   const [busyPlan, setBusyPlan] = useState(null);
   const descriptions = t('priceRef.planDescriptions', { returnObjects: true });
   const limits = t('priceRef.carLimits', { returnObjects: true });
-  // [name, monthly price, yearly price per month (rounded to whole euros), yearly discount %]
-  const plans = [['STARTER', 59, 53, 10], ['PRO', 119, 101, 15], ['PREMIUM', 159, 127, 20]];
+  // [name, monthly price, yearly price per month (exact, with cents), yearly discount %]
+  const plans = [['STARTER', 59, 53.10, 10], ['PRO', 119, 101.15, 15], ['PREMIUM', 159, 127.20, 20]];
 
   const choosePlan = async (planId) => {
     if (busyPlan) return;
