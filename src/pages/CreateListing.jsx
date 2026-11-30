@@ -41,7 +41,8 @@ export default function CreateListing() {
   const [descTranslations, setDescTranslations] = useState({});
   const [selectedBoost, setSelectedBoost] = useState(null);
   const [addTopSpot, setAddTopSpot] = useState(false);
-  const [listingPlan, setListingPlan] = useState(LISTING_PLANS[0]);
+  // ?plan=listing_90 from the pricing page preselects the term
+  const [listingPlan, setListingPlan] = useState(() => LISTING_PLANS.find((p) => p.id === new URLSearchParams(window.location.search).get('plan')) || LISTING_PLANS[0]);
   const [payConsent, setPayConsent] = useState(false);
   const [consentHighlight, setConsentHighlight] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

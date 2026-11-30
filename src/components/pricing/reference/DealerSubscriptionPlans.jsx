@@ -48,8 +48,9 @@ export default function DealerSubscriptionPlans() {
     <div className="pr-plan-grid">{plans.map(([name, monthly, annual], i) => <article key={name} className={`pr-plan ${i === 1 ? 'pr-popular' : ''}`}>
       {i === 1 && <span className="pr-popular-label">{t('priceRef.best')}</span>}
       <h3>{name}</h3><p className="pr-plan-description">{descriptions[i]}</p>
-      <p className="pr-price"><span className="pr-price-value">{(yearly ? annual : monthly).toFixed(2)}€</span><small>/ {t('priceRef.month')} <span>{t('priceRef.vat')}</span></small></p>
+      <p className="pr-price"><span className="pr-price-value">{(yearly ? annual : monthly).toFixed(2)}€</span><small>/ {t('priceRef.month')} <span>{t('priceRef.plus_vat', '+ НДС')}</span></small></p>
       <p className="pr-plan-saving">{yearly && <><s>{monthly.toFixed(2)}€</s> {t('priceRef.discount')} + {t('priceRef.trial')}</>}</p>
+      <p className="pr-payment-type">{t(yearly ? 'priceRef.recurring_year' : 'priceRef.recurring_month')}</p>
       <p className="pr-limit">{limits[i]}</p>
       <button type="button" disabled={!!busyPlan} onClick={() => choosePlan(PLAN_IDS[i])} className={`pr-button ${i !== 1 ? 'pr-button-neutral' : ''}`}>
         {busyPlan === PLAN_IDS[i] ? t('payment.redirecting') : `${t('priceRef.choose')} ${name}`}
