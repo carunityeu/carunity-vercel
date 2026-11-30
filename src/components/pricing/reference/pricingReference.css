@@ -167,3 +167,9 @@
 .pr-header { text-align:center; }
 .pr-header p { margin-inline:auto; }
 .pr-stage > h2, .pr-stage > .pr-hint { text-align:center; margin-inline:auto; }
+/* Private / dealership switch under the page title */
+.pr-audience { margin:22px auto 0 !important; }
+.pr-audience a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border-radius:10px; padding:9px 20px; color:hsl(var(--muted-foreground)); font-size:14px; font-weight:500; }
+.pr-audience a[aria-pressed=true] { background:var(--pricing-accent); color:var(--pricing-on-accent); }
+.pr-audience a:focus-visible { outline:2px solid var(--pricing-accent); outline-offset:4px; }
+@media (max-width:639px) { .pr-audience a { flex:1; padding:9px; font-size:13px; } }

@@ -212,3 +212,10 @@ export const MESSENGER_TEXTS = {
   'messages.report_error': ['Не удалось отправить жалобу', 'Could not send the report', 'Teavituse saatmine ebaõnnestus', 'Neizdevās nosūtīt ziņojumu', 'Nepavyko išsiųsti pranešimo'],
   'messages.open_chat': ['Открыть чат', 'Open chat', 'Ava vestlus', 'Atvērt saraksti', 'Atidaryti pokalbį'],
 };
+
+// 1 December: footer "Services", pricing audience switch
+export const DEC1_TEXTS = {
+  'footer.services': ['Услуги', 'Services', 'Teenused', 'Pakalpojumi', 'Paslaugos'],
+  'priceRef.for_private': ['Частным лицам', 'Private sellers', 'Eraisikutele', 'Privātpersonām', 'Privatiems asmenims'],
+  'priceRef.for_dealers': ['Автосалонам', 'Dealerships', 'Autoesindustele', 'Autosaloniem', 'Automobilių salonams'],
+};

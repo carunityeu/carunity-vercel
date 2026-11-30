@@ -73,9 +73,9 @@ export default function Footer() {
             [createPageUrl('CreateListing'), t('footer.post_listing', 'Разместить объявление')],
             [createPageUrl('Help'), t('footer.help_center')],
           ]} />
-          <LinkColumn title={t('footer.for_dealers')} links={[
+          <LinkColumn title={t('footer.services', 'Услуги')} links={[
             [createPageUrl('DealerRegister'), t('footer.dealer_register')],
-            ['/DealershipPricing', t('footer.pricing')],
+            ['/PrivatePricing', t('footer.pricing')],
             ['/Advertising', t('footer.advertising')],
           ]} />
 
