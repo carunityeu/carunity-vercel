@@ -163,13 +163,36 @@
  .pr-billing button { gap:4px; font-size:12px; padding:8px 6px; }
 }:root:not(.dark) .pr-billing span { color: var(--pricing-accent); background: #ffffff; }
 
-/* Centered page title, plan title, hint and the monthly / yearly switch */
-.pr-header { text-align:center; }
-.pr-header p { margin-inline:auto; }
 .pr-stage > h2, .pr-stage > .pr-hint { text-align:center; margin-inline:auto; }
-/* Private / dealership switch under the page title */
-.pr-audience { margin:22px auto 0 !important; }
-.pr-audience a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border-radius:10px; padding:9px 20px; color:hsl(var(--muted-foreground)); font-size:14px; font-weight:500; }
-.pr-audience a[aria-pressed=true] { background:var(--pricing-accent); color:var(--pricing-on-accent); }
-.pr-audience a:focus-visible { outline:2px solid var(--pricing-accent); outline-offset:4px; }
-@media (max-width:639px) { .pr-audience a { flex:1; padding:9px; font-size:13px; } }
+
+/* Page header: one centred card with the title, intro and the audience tabs */
+.pr-header { text-align:center; padding:44px 24px 30px; border-radius:28px; border:1px solid hsl(var(--border));
+  background:radial-gradient(90% 120% at 50% -10%, var(--pricing-tint) 0%, transparent 65%), hsl(var(--card)); }
+.pr-header h1 { font-size:40px; font-weight:600; }
+.pr-header p { max-width:620px; margin:12px auto 0; font-size:15px; line-height:1.55; }
+.pr-audience { display:inline-flex; gap:4px; margin-top:26px; padding:4px; border-radius:999px; background:hsl(var(--background)); border:1px solid hsl(var(--border)); }
+.pr-audience a { display:inline-flex; align-items:center; min-height:40px; padding:8px 22px; border-radius:999px; font-size:14px; font-weight:500; color:hsl(var(--muted-foreground)); transition:background .15s,color .15s; }
+.pr-audience a:hover { color:hsl(var(--foreground)); }
+.pr-audience a[aria-selected=true] { background:var(--pricing-accent); color:var(--pricing-on-accent); box-shadow:0 1px 3px rgb(0 0 0 / .15); }
+.pr-audience a:focus-visible { outline:2px solid var(--pricing-accent); outline-offset:3px; }
+
+/* Plan section: smaller centred heading, then the period switch right above the cards */
+.pr-stage { margin-top:52px; }
+.pr-stage > h2 { font-size:26px; font-weight:600; text-align:center; }
+.pr-stage > .pr-hint { text-align:center; margin:6px auto 22px; }
+.pr-period { display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto 28px; }
+.pr-period > button:not(.pr-period-switch) { font-size:14px; font-weight:500; color:hsl(var(--muted-foreground)); transition:color .15s; }
+.pr-period > button.is-on { color:hsl(var(--foreground)); font-weight:600; }
+.pr-period-switch { position:relative; width:48px; height:28px; border-radius:999px; background:hsl(var(--border)); transition:background .2s; flex-shrink:0; }
+.pr-period-switch[aria-checked=true] { background:var(--pricing-accent); }
+.pr-period-switch span { position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / .25); transition:transform .2s; }
+.pr-period-switch[aria-checked=true] span { transform:translateX(20px); }
+.pr-period-switch:focus-visible, .pr-period > button:focus-visible { outline:2px solid var(--pricing-accent); outline-offset:3px; }
+.pr-period-badge { padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600; background:var(--pricing-tint); color:var(--pricing-accent); }
+@media (max-width:639px) {
+  .pr-header { padding:32px 16px 22px; border-radius:22px; }
+  .pr-header h1 { font-size:30px; }
+  .pr-audience { display:flex; }
+  .pr-audience a { flex:1; justify-content:center; padding:8px 10px; font-size:13px; }
+  .pr-stage > h2 { font-size:22px; }
+}

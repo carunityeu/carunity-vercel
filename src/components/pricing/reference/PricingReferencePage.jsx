@@ -9,12 +9,15 @@ export default function PricingReferencePage({ dealer = false }) {
   const { t } = useTranslation();
   return <div className="pr-page"><div className="pr-shell">
     <nav className="pr-breadcrumb" aria-label={t('pricing.page_title')}><Link to="/">{t('breadcrumb.home')}</Link><span>›</span><Link to="/DealerPricing">{t('pricing.page_title')}</Link></nav>
-    <header className="pr-header"><h1>{t('pricing.page_title')}</h1><p>{t(dealer ? 'priceRef.dealerIntro' : 'priceRef.privateIntro')}</p></header>
-    {/* Private sellers / dealerships: both price lists are one click apart */}
-    <div className="pr-billing pr-audience" role="tablist" aria-label={t('pricing.page_title')}>
-      <Link to="/PrivatePricing" role="tab" aria-selected={!dealer} aria-pressed={!dealer}>{t('priceRef.for_private', 'Частным лицам')}</Link>
-      <Link to="/DealershipPricing" role="tab" aria-selected={dealer} aria-pressed={dealer}>{t('priceRef.for_dealers', 'Автосалонам')}</Link>
-    </div>
+    <header className="pr-header">
+      <h1>{t('pricing.page_title')}</h1>
+      <p>{t(dealer ? 'priceRef.dealerIntro' : 'priceRef.privateIntro')}</p>
+      {/* Private sellers / dealerships: both price lists are one click apart */}
+      <div className="pr-audience" role="tablist" aria-label={t('pricing.page_title')}>
+        <Link to="/PrivatePricing" role="tab" aria-selected={!dealer}>{t('priceRef.for_private', 'Частным лицам')}</Link>
+        <Link to="/DealershipPricing" role="tab" aria-selected={dealer}>{t('priceRef.for_dealers', 'Автосалонам')}</Link>
+      </div>
+    </header>
     <PricingStage id="pricing-plans" title={t(dealer ? 'priceRef.dealerPlan' : 'priceRef.placement')} hint={t(dealer ? 'priceRef.dealerPlanHint' : 'priceRef.placementHint')}>
       {dealer ? <DealerSubscriptionPlans /> : <PrivateListingPlan />}
     </PricingStage>

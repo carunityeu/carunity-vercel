@@ -38,7 +38,13 @@ export default function DealerSubscriptionPlans() {
   };
 
   return <>
-    <div className="pr-billing" aria-label={t('priceRef.dealerPlan')}><button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>{t('priceRef.monthly')}</button><button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>{t('priceRef.yearly')} <span>{t('priceRef.saving')}</span></button></div>
+    {/* Billing period: a switch, so it does not look like the audience tabs above */}
+    <div className="pr-period" aria-label={t('priceRef.dealerPlan')}>
+      <button type="button" className={!yearly ? 'is-on' : ''} onClick={() => setYearly(false)}>{t('priceRef.monthly')}</button>
+      <button type="button" role="switch" aria-checked={yearly} aria-label={t('priceRef.yearly')} className="pr-period-switch" onClick={() => setYearly((v) => !v)}><span /></button>
+      <button type="button" className={yearly ? 'is-on' : ''} onClick={() => setYearly(true)}>{t('priceRef.yearly')}</button>
+      <span className="pr-period-badge">{t('priceRef.saving')}</span>
+    </div>
     <div className="pr-plan-grid">{plans.map(([name, monthly, annual], i) => <article key={name} className={`pr-plan ${i === 1 ? 'pr-popular' : ''}`}>
       {i === 1 && <span className="pr-popular-label">{t('priceRef.best')}</span>}
       <h3>{name}</h3><p className="pr-plan-description">{descriptions[i]}</p>
