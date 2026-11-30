@@ -12,6 +12,7 @@ import { readViewAs } from '@/lib/adminViewAs';
 import { LANGUAGES } from '@/components/ui/LanguageSwitcherMenu';
 import { QUICK_NAV } from '@/components/ui/QuickNavBar';
 import AdminViewAsDialog from '@/components/account/AdminViewAsDialog';
+import ThemeSwitch from '@/components/ThemeSwitch';
 
 /*
  * Phone & tablet menu (below lg), opened from the account icon in the header.
@@ -213,6 +214,11 @@ export default function MobileMenu({ user, unreadMessages = 0, unreadNotificatio
                 <div className={cn(GROUP, 'divide-y divide-line')}>
                   {SECTIONS.map((it) => <Row key={it.to} to={it.to} icon={it.icon} label={t(it.labelKey)} current={isCurrent(it.to)} />)}
                 </div>
+              </section>
+
+              <section>
+                <GroupTitle>{t('theme.title', 'Тема')}</GroupTitle>
+                <ThemeSwitch className="rounded-2xl border border-line bg-surface" />
               </section>
 
               <section>

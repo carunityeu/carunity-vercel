@@ -240,7 +240,7 @@ export default function CarDetails() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-page">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
       </div>
     );
@@ -248,10 +248,10 @@ export default function CarDetails() {
 
   if (!car) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-page">
         <div className="text-center">
-          <h1 className="mb-2 text-2xl font-bold text-white">{t('car.not_found_title')}</h1>
-          <p className="mb-6 text-slate-400">{t('car.not_found_desc')}</p>
+          <h1 className="mb-2 text-2xl font-bold text-ink">{t('car.not_found_title')}</h1>
+          <p className="mb-6 text-ink-3">{t('car.not_found_desc')}</p>
           <Link to={createPageUrl('Catalog')}><Button>{t('car.back_to_catalog')}</Button></Link>
         </div>
       </div>
@@ -268,9 +268,9 @@ export default function CarDetails() {
   };
 
   return (
-    <div className={`min-h-screen bg-slate-950 ${!isClosed && !isOwner ? 'pb-24 lg:pb-0' : ''}`}>
+    <div className={`min-h-screen bg-page ${!isClosed && !isOwner ? 'pb-24 lg:pb-0' : ''}`}>
       <div className="mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-8 sm:pt-8 md:px-10 lg:px-14">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-emerald-400">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-brand-text">
           <ChevronLeft className="h-4 w-4" />
           {t('common.back', 'Назад')}
         </button>
@@ -341,7 +341,7 @@ export default function CarDetails() {
 
         {!isClosed && similarCars.length > 0 && (
           <div className="mt-8 sm:mt-10 md:mt-12">
-            <h2 className="mb-4 text-xl font-bold text-white md:mb-6 md:text-2xl">{t('car.similar_cars')}</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink md:mb-6 md:text-2xl">{t('car.similar_cars')}</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
               {similarCars.slice(0, 4).map((c) => <CompactCarCard key={c.id} car={c} />)}
             </div>
@@ -351,15 +351,15 @@ export default function CarDetails() {
 
       {/* Phones: price and contact stay at hand while scrolling the long page */}
       {!isClosed && !isOwner && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800 bg-slate-950/95 px-4 pt-2.5 backdrop-blur lg:hidden" style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))' }}>
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-page/95 px-4 pt-2.5 backdrop-blur lg:hidden" style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))' }}>
           <div className="mx-auto flex max-w-xl items-center gap-2">
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs text-slate-400">{car.brand} {car.model}</div>
-              <div className="text-lg font-bold leading-tight text-white">{formatPrice(car.price)}</div>
+              <div className="truncate text-xs text-ink-3">{car.brand} {car.model}</div>
+              <div className="text-lg font-bold leading-tight text-ink">{formatPrice(car.price)}</div>
             </div>
             {car.seller_phone && (
               <a href={`tel:${String(car.seller_phone).replace(/[^\d+]/g, '')}`} aria-label={t('car.call', 'Позвонить')}
-                className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-100">
+                className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-raised text-ink">
                 <Phone className="h-5 w-5" />
               </a>
             )}

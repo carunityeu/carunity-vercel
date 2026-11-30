@@ -74,12 +74,12 @@ export default function BrandSearchSelect({ value, onChange, brands, placeholder
             <button
               type="button"
               onClick={() => handleSelect('')}
-              className="w-full text-left px-3 py-2 text-sm text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="w-full text-left px-3 py-2 text-sm text-ink-3 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
               Любая марка
             </button>
             {filtered.length === 0 && (
-              <div className="px-3 py-4 text-sm text-slate-400 text-center">Ничего не найдено</div>
+              <div className="px-3 py-4 text-sm text-ink-3 text-center">Ничего не найдено</div>
             )}
             {filtered.map(brand => (
               <button

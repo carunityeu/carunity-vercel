@@ -4,20 +4,20 @@ import { useTranslation } from 'react-i18next';
 import { LayoutGrid, MessageSquare, Star, Heart, History, Car, Tag, Settings, Bell, Pencil } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 
 function NavRow({ item, active, onTabChange }) {
   const Icon = item.icon;
   const cls = cn(
     'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors',
-    active ? 'bg-[#292a32] text-white font-medium' : 'text-slate-400 hover:text-white hover:bg-[#202024]'
+    active ? 'bg-raised text-ink font-medium' : 'text-ink-3 hover:text-ink hover:bg-raised'
   );
   const inner =
   <>
       <Icon className="w-4 h-4 flex-shrink-0" />
       <span className={item.key === 'get-offers' ? 'min-w-0 whitespace-normal break-words text-left leading-snug' : 'truncate'}>
         {item.label}
-        {item.badge > 0 && <span className="text-slate-500"> ({item.badge})</span>}
+        {item.badge > 0 && <span className="text-ink-3"> ({item.badge})</span>}
       </span>
     </>;
 
@@ -30,7 +30,7 @@ function NavPill({ item, active, onTabChange }) {
   const Icon = item.icon;
   const cls = cn(
     'inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border text-sm font-medium whitespace-nowrap transition-colors',
-    active ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-[#1b1b22] border-[#292a32] text-slate-300'
+    active ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-surface border-line text-ink-2'
   );
   const inner =
   <>
@@ -92,11 +92,11 @@ export default function UserSidebar({ user, activeTab, onTabChange, favoritesCou
         {initials}
       </div>
       <div className="min-w-0">
-        <p className="font-semibold text-white text-sm truncate">{firstName}</p>
+        <p className="font-semibold text-ink text-sm truncate">{firstName}</p>
         <button
         type="button"
         onClick={() => onTabChange('settings')}
-        className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-emerald-400 transition-colors">
+        className="inline-flex items-center gap-1 text-xs text-ink-3 hover:text-brand-text transition-colors">
         
           <Pencil className="w-3 h-3" />
           {t('account.edit_profile')}
@@ -112,11 +112,11 @@ export default function UserSidebar({ user, activeTab, onTabChange, favoritesCou
         <div className="sticky top-4">
           <nav className={cn(CARD, 'rounded-xl p-2')}>
             <ProfileBlock />
-            <div className="border-t border-[#292a32] mx-1" />
+            <div className="border-t border-line mx-1" />
             {groups.map((group, index) =>
-            <div key={group.key} className={index > 0 ? 'mt-1 pt-2 border-t border-[#292a32]' : 'pt-1'}>
+            <div key={group.key} className={index > 0 ? 'mt-1 pt-2 border-t border-line' : 'pt-1'}>
                 {group.label &&
-              <p className="px-2.5 py-1.5 text-[11px] uppercase tracking-wide text-slate-500">{group.label}</p>
+              <p className="px-2.5 py-1.5 text-[11px] uppercase tracking-wide text-ink-3">{group.label}</p>
               }
                 {group.items.map((item) =>
               <NavRow key={item.key} item={item} active={activeTab === item.key} onTabChange={onTabChange} />

@@ -92,8 +92,8 @@ export default function Referral() {
           <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mx-auto mb-6">
             <Gift className="w-10 h-10 text-white" />
           </div>
-          <h2 className="text-2xl font-bold text-white mb-3">{t('referral.login_required_title')}</h2>
-          <p className="text-slate-400 mb-6">{t('referral.login_required_desc')}</p>
+          <h2 className="text-2xl font-bold text-ink mb-3">{t('referral.login_required_title')}</h2>
+          <p className="text-ink-3 mb-6">{t('referral.login_required_desc')}</p>
           <button
             onClick={navigateToLogin}
             className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-medium transition-colors"
@@ -108,22 +108,22 @@ export default function Referral() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 pb-20">
+    <div className="min-h-screen bg-page pb-20">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-slate-950/90 backdrop-blur-lg border-b border-slate-800">
+      <div className="sticky top-0 z-20 bg-page/90 backdrop-blur-lg border-b border-line">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Link to="/" className="p-1.5 -ml-1.5 rounded-lg hover:bg-slate-800 transition-colors">
-            <ChevronLeft className="w-5 h-5 text-slate-300" />
+          <Link to="/" className="p-1.5 -ml-1.5 rounded-lg hover:bg-raised transition-colors">
+            <ChevronLeft className="w-5 h-5 text-ink-2" />
           </Link>
           <div className="flex-1 text-center">
-            <h1 className="text-base sm:text-lg font-bold text-white flex items-center justify-center gap-2">
-              <Gift className="w-5 h-5 text-emerald-400" />
+            <h1 className="text-base sm:text-lg font-bold text-ink flex items-center justify-center gap-2">
+              <Gift className="w-5 h-5 text-brand-text" />
               {t('referral.title')}
             </h1>
           </div>
@@ -141,30 +141,30 @@ export default function Referral() {
           <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl" />
           <div className="relative">
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="w-5 h-5 text-emerald-400" />
-              <span className="text-emerald-400 font-semibold text-sm uppercase tracking-wide">{t('referral.earn_premium')}</span>
+              <Sparkles className="w-5 h-5 text-brand-text" />
+              <span className="text-brand-text font-semibold text-sm uppercase tracking-wide">{t('referral.earn_premium')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">{t('referral.hero_title')}</h2>
-            <p className="text-slate-400 text-sm sm:text-base max-w-lg">{t('referral.hero_desc')}</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-2">{t('referral.hero_title')}</h2>
+            <p className="text-ink-3 text-sm sm:text-base max-w-lg">{t('referral.hero_desc')}</p>
 
             {/* Bonus badges */}
             <div className="flex flex-wrap gap-3 mt-5">
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-800/60 border border-slate-700 rounded-xl">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-raised/60 border border-line rounded-xl">
                 <div className="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-emerald-400" />
+                  <Clock className="w-5 h-5 text-brand-text" />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-lg leading-none">+{BONUS_CONFIG.INSTANT_DAYS}</p>
-                  <p className="text-slate-400 text-xs">{t('referral.instant_bonus_short')}</p>
+                  <p className="text-ink font-bold text-lg leading-none">+{BONUS_CONFIG.INSTANT_DAYS}</p>
+                  <p className="text-ink-3 text-xs">{t('referral.instant_bonus_short')}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-800/60 border border-slate-700 rounded-xl">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-raised/60 border border-line rounded-xl">
                 <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center">
                   <Trophy className="w-5 h-5 text-amber-400" />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-lg leading-none">+{BONUS_CONFIG.MAIN_DAYS}</p>
-                  <p className="text-slate-400 text-xs">{t('referral.main_bonus_short')}</p>
+                  <p className="text-ink font-bold text-lg leading-none">+{BONUS_CONFIG.MAIN_DAYS}</p>
+                  <p className="text-ink-3 text-xs">{t('referral.main_bonus_short')}</p>
                 </div>
               </div>
             </div>
@@ -172,15 +172,15 @@ export default function Referral() {
         </motion.div>
 
         {/* Referral link card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Link2 className="w-5 h-5 text-emerald-400" />
-            <h3 className="text-white font-semibold">{t('referral.your_link')}</h3>
+            <Link2 className="w-5 h-5 text-brand-text" />
+            <h3 className="text-ink font-semibold">{t('referral.your_link')}</h3>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
-            <div className="flex-1 flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 min-w-0">
-              <span className="text-slate-300 text-sm font-mono truncate flex-1">{referralLink}</span>
+            <div className="flex-1 flex items-center gap-2 bg-raised border border-line rounded-xl px-4 py-3 min-w-0">
+              <span className="text-ink-2 text-sm font-mono truncate flex-1">{referralLink}</span>
             </div>
             <div className="flex gap-2">
               <button
@@ -192,7 +192,7 @@ export default function Referral() {
               </button>
               <button
                 onClick={() => setShowQR(!showQR)}
-                className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-medium transition-colors border border-slate-700"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-raised hover:bg-raised text-ink-2 rounded-xl font-medium transition-colors border border-line"
               >
                 <QrCode className="w-5 h-5" />
               </button>
@@ -209,13 +209,13 @@ export default function Referral() {
               <div className="bg-white p-4 rounded-2xl">
                 <img src={qrUrl} alt="QR Code" className="w-48 h-48 sm:w-56 sm:h-56" />
               </div>
-              <p className="text-slate-400 text-sm mt-3 text-center">{t('referral.qr_scan')}</p>
+              <p className="text-ink-3 text-sm mt-3 text-center">{t('referral.qr_scan')}</p>
             </motion.div>
           )}
 
           {/* Share buttons */}
           <div className="flex items-center gap-2 mt-4">
-            <span className="text-slate-500 text-sm">{t('referral.share')}:</span>
+            <span className="text-ink-3 text-sm">{t('referral.share')}:</span>
             <a
               href={shareLinks.whatsapp}
               target="_blank"
@@ -236,10 +236,10 @@ export default function Referral() {
             </a>
             <button
               onClick={shareNative}
-              className="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-colors border border-slate-700"
+              className="w-10 h-10 rounded-xl bg-raised hover:bg-raised flex items-center justify-center transition-colors border border-line"
               title={t('referral.share_more')}
             >
-              <Share2 className="w-5 h-5 text-slate-300" />
+              <Share2 className="w-5 h-5 text-ink-2" />
             </button>
           </div>
         </div>
@@ -253,9 +253,9 @@ export default function Referral() {
         </div>
 
         {/* How it works */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
-          <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-            <Award className="w-5 h-5 text-emerald-400" />
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+          <h3 className="text-ink font-semibold mb-4 flex items-center gap-2">
+            <Award className="w-5 h-5 text-brand-text" />
             {t('referral.how_it_works')}
           </h3>
           <div className="space-y-4">
@@ -266,28 +266,28 @@ export default function Referral() {
         </div>
 
         {/* Referred users */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
-          <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-            <Users className="w-5 h-5 text-emerald-400" />
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+          <h3 className="text-ink font-semibold mb-4 flex items-center gap-2">
+            <Users className="w-5 h-5 text-brand-text" />
             {t('referral.referred_list')}
           </h3>
           {referredUsers.length === 0 ? (
             <div className="text-center py-10">
-              <div className="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-3">
+              <div className="w-16 h-16 rounded-2xl bg-raised flex items-center justify-center mx-auto mb-3">
                 <Users className="w-8 h-8 text-slate-600" />
               </div>
-              <p className="text-slate-500 text-sm">{t('referral.empty')}</p>
+              <p className="text-ink-3 text-sm">{t('referral.empty')}</p>
             </div>
           ) : (
             <div className="space-y-2">
               {referredUsers.map(r => (
-                <div key={r.id} className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-xl border border-slate-800">
+                <div key={r.id} className="flex items-center gap-3 p-3 bg-raised/50 rounded-xl border border-line">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white font-semibold flex-shrink-0">
                     {(r.invited_name || r.invited_email || '?')[0].toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-white text-sm font-medium truncate">{r.invited_name || r.invited_email}</p>
-                    <p className="text-slate-500 text-xs">{r.invited_email}</p>
+                    <p className="text-ink text-sm font-medium truncate">{r.invited_name || r.invited_email}</p>
+                    <p className="text-ink-3 text-xs">{r.invited_email}</p>
                   </div>
                   <div className="flex-shrink-0">
                     {r.main_bonus_granted ? (
@@ -296,7 +296,7 @@ export default function Referral() {
                         {t('referral.badge_completed')}
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1 px-2.5 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-medium rounded-lg">
+                      <span className="flex items-center gap-1 px-2.5 py-1 bg-emerald-500/20 text-brand-text text-xs font-medium rounded-lg">
                         <Clock className="w-3.5 h-3.5" />
                         {t('referral.badge_pending')}
                       </span>
@@ -314,18 +314,18 @@ export default function Referral() {
 
 function StatCard({ icon: Icon, label, value, color, suffix }) {
   const colorMap = {
-    emerald: 'text-emerald-400 bg-emerald-500/10',
+    emerald: 'text-brand-text bg-emerald-500/10',
     blue: 'text-blue-400 bg-blue-500/10',
     amber: 'text-amber-400 bg-amber-500/10',
     purple: 'text-purple-400 bg-purple-500/10'
   };
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+    <div className="bg-surface border border-line rounded-2xl p-4">
       <div className={`w-10 h-10 rounded-xl ${colorMap[color]} flex items-center justify-center mb-3`}>
         <Icon className="w-5 h-5" />
       </div>
-      <p className="text-2xl font-bold text-white leading-none">{value}{suffix && <span className="text-sm text-slate-400 ml-1">{suffix}</span>}</p>
-      <p className="text-slate-500 text-xs mt-1">{label}</p>
+      <p className="text-2xl font-bold text-ink leading-none">{value}{suffix && <span className="text-sm text-ink-3 ml-1">{suffix}</span>}</p>
+      <p className="text-ink-3 text-xs mt-1">{label}</p>
     </div>
   );
 }
@@ -333,15 +333,15 @@ function StatCard({ icon: Icon, label, value, color, suffix }) {
 function Step({ number, title, desc, icon: Icon }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
+      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500/20 text-brand-text flex items-center justify-center font-bold text-sm">
         {number}
       </div>
       <div className="flex-1 pt-0.5">
         <div className="flex items-center gap-2">
-          <Icon className="w-4 h-4 text-slate-400" />
-          <p className="text-white text-sm font-medium">{title}</p>
+          <Icon className="w-4 h-4 text-ink-3" />
+          <p className="text-ink text-sm font-medium">{title}</p>
         </div>
-        <p className="text-slate-500 text-sm mt-0.5">{desc}</p>
+        <p className="text-ink-3 text-sm mt-0.5">{desc}</p>
       </div>
     </div>
   );

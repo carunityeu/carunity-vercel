@@ -32,7 +32,7 @@ function PaidMark({ car, promotion }) {
   return (
     <span title={label} aria-label={label} role="img"
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
-      className="group/mark absolute left-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-page/90 text-amber-300">
+      className="group/mark absolute left-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-amber-300 backdrop-blur-sm">
       <Icon className="h-4 w-4" />
       <span className="pointer-events-none absolute left-0 top-full mt-1.5 hidden whitespace-nowrap rounded-md bg-page px-2 py-1 text-xs font-semibold text-ink shadow-lg group-hover/mark:block group-active/mark:block">{label}</span>
     </span>
@@ -47,7 +47,7 @@ function CompareButton({ car }) {
   return (
     <button type="button" aria-label={label} title={label} aria-pressed={on}
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); on ? removeCar(car.id) : addCar(car); }}
-      className={cn('flex h-9 w-9 items-center justify-center rounded-full bg-page/90', on ? 'text-brand-text' : 'text-ink')}>
+      className={cn('flex h-9 w-9 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm', on ? 'text-emerald-300' : 'text-white')}>
       <GitCompareArrows className="h-[18px] w-[18px]" />
     </button>
   );
@@ -104,8 +104,8 @@ export default function ListingTile({ car, rating, promotion, compact = false, h
       <div className="mt-3 flex flex-wrap gap-2">
         {car.fuel_type && (
           <span className={PILL}>
-            {isElectricFuel(car.fuel_type) ? icon(BOLT, '')
-              : isHybridFuel(car.fuel_type) ? icon(PLUG, '')
+            {isElectricFuel(car.fuel_type) ? icon(BOLT, 'fuel-accent')
+              : isHybridFuel(car.fuel_type) ? icon(PLUG, 'fuel-accent')
                 : icon(carIcons.fuel)}
             {t('fuel_types.' + car.fuel_type, car.fuel_type)}
           </span>
@@ -113,7 +113,7 @@ export default function ListingTile({ car, rating, promotion, compact = false, h
         {kw && <span className={PILL}>{icon(carIcons.speed)}{kw} {t('car.kw')} ({car.engine_power} {t('car.hp', 'л.с.')})</span>}
         {/* Electric cars show consumption instead of the gearbox, in the same pill as the rest */}
         {hasEnergyValue(car)
-          ? <span className={PILL}>{icon(PLUG, '')}{car.energy_consumption} {t('car.kwh_100km', 'kWh/100 km')}</span>
+          ? <span className={PILL}>{icon(PLUG, 'fuel-accent')}{car.energy_consumption} {t('car.kwh_100km', 'kWh/100 km')}</span>
           : car.transmission && <span className={PILL}>{icon(carIcons.transmission)}{t('transmission_types.' + car.transmission, car.transmission)}</span>}
         {car.mileage != null && <span className={PILL}>{icon(carIcons.mileage)}{formatNumber(car.mileage)} {t('car.km')}</span>}
       </div>

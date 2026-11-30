@@ -16,21 +16,21 @@ export default function LuxurySection() {
   if (brands.length === 0) return null;
 
   return (
-    <section className="py-12 bg-slate-950">
+    <section className="dark py-12 bg-page text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-2xl lg:text-3xl font-bold text-white flex items-center gap-2">
+            <h2 className="text-2xl lg:text-3xl font-bold text-ink flex items-center gap-2">
               <span className="text-xl">✦</span>
               {t('luxury.title')}
             </h2>
-            <p className="text-slate-400 mt-1 text-sm">{t('luxury.subtitle')}</p>
+            <p className="text-ink-3 mt-1 text-sm">{t('luxury.subtitle')}</p>
           </div>
           <Link
             to="/LuxuryCatalog"
-            className="hidden sm:flex items-center gap-2 border border-slate-600 text-slate-300 hover:border-slate-400 hover:text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors"
+            className="hidden sm:flex items-center gap-2 border border-slate-600 text-ink-2 hover:border-slate-400 hover:text-ink text-sm font-medium px-4 py-2 rounded-xl transition-colors"
           >
             {t('luxury.all_cars', 'Все люкс машины')} <ArrowRight className="w-4 h-4" />
           </Link>
@@ -65,7 +65,7 @@ export default function LuxurySection() {
               style={{ width: '200px' }}
             >
               <div
-                className="relative rounded-2xl overflow-hidden bg-slate-800 flex flex-col"
+                className="relative rounded-2xl overflow-hidden bg-raised flex flex-col"
                 style={{ height: '190px' }}
               >
                 {/* Logo + name area */}
@@ -80,15 +80,15 @@ export default function LuxurySection() {
                       />
                     </div>
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-white font-bold text-lg mb-1.5">
+                    <div className="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-ink font-bold text-lg mb-1.5">
                       {brand.name[0]}
                     </div>
                   )}
                   {brand.show_name !== false && (
-                    <span className="text-white font-semibold text-sm text-center leading-tight">{brand.name}</span>
+                    <span className="text-ink font-semibold text-sm text-center leading-tight">{brand.name}</span>
                   )}
                   {brand.show_name !== false && brand.subtitle && (
-                    <span className="text-slate-400 text-xs mt-0.5 text-center">{brand.subtitle}</span>
+                    <span className="text-ink-3 text-xs mt-0.5 text-center">{brand.subtitle}</span>
                   )}
                 </div>
 
@@ -102,7 +102,7 @@ export default function LuxurySection() {
                       style={{ maxHeight: '110px', marginBottom: '-4px' }}
                     />
                   ) : (
-                    <div className="w-full h-16 flex items-center justify-center text-slate-400 text-xs">
+                    <div className="w-full h-16 flex items-center justify-center text-ink-3 text-xs">
                       —
                     </div>
                   )}
@@ -120,7 +120,7 @@ export default function LuxurySection() {
         <div className="mt-5 flex sm:hidden justify-center">
           <Link
             to="/LuxuryCatalog"
-            className="flex items-center gap-2 text-sm text-emerald-400 font-medium"
+            className="flex items-center gap-2 text-sm text-brand-text font-medium"
           >
             {t('luxury.all_cars', 'Все люкс машины')} <ArrowRight className="w-4 h-4" />
           </Link>

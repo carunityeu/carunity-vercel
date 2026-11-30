@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import ListPagination from '@/components/ui/ListPagination';
 import { useFavorites } from '@/components/favorites/FavoritesContext';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 
 export default function FavoritesPanel({ user, cars = [], isLoading = false, pagination }) {
   const { t } = useTranslation();
@@ -60,15 +60,15 @@ export default function FavoritesPanel({ user, cars = [], isLoading = false, pag
 
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-7 h-7 animate-spin text-emerald-500" />
+          <Loader2 className="w-7 h-7 animate-spin text-brand-text" />
         </div>
       ) : cars.length === 0 ? (
         <div className={cn(CARD, 'rounded-xl p-10 text-center')}>
-          <div className="w-14 h-14 bg-[#292a32] rounded-full flex items-center justify-center mx-auto mb-4">
-            <Heart className="w-7 h-7 text-slate-500" />
+          <div className="w-14 h-14 bg-raised rounded-full flex items-center justify-center mx-auto mb-4">
+            <Heart className="w-7 h-7 text-ink-3" />
           </div>
-          <h3 className="text-lg font-semibold text-white mb-2">{t('dashboard.no_favorites_title')}</h3>
-          <p className="text-slate-500 mb-6">{t('dashboard.no_favorites_desc')}</p>
+          <h3 className="text-lg font-semibold text-ink mb-2">{t('dashboard.no_favorites_title')}</h3>
+          <p className="text-ink-3 mb-6">{t('dashboard.no_favorites_desc')}</p>
           <Link to="/Catalog">
             <Button className="bg-emerald-500 hover:bg-emerald-600">{t('dashboard.go_catalog')}</Button>
           </Link>

@@ -279,7 +279,7 @@ function renderBody(text) {
     if (trimmed.match(/^\*\*\d+\.\s[^*]+\*\*$/) && !trimmed.match(/^\*\*\d+\.\d+/)) {
       const title = trimmed.replace(/\*\*/g, '');
       return (
-        <h2 key={i} className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-10 mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
+        <h2 key={i} className="text-sm font-bold text-ink-3 dark:text-slate-400 uppercase tracking-widest mt-10 mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
           {title}
         </h2>
       );
@@ -288,14 +288,14 @@ function renderBody(text) {
     // Sub-section like **6.1.1. Title**
     if (trimmed.match(/^\*\*\d+\.\d+(\.\d+)?[\.\s]/)) {
       return (
-        <p key={i} className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-3 pl-0">
+        <p key={i} className="text-sm text-ink-3 dark:text-slate-400 leading-relaxed mb-3 pl-0">
           {parseParts(trimmed)}
         </p>
       );
     }
 
     return (
-      <p key={i} className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-2">
+      <p key={i} className="text-sm text-ink-3 dark:text-slate-400 leading-relaxed mb-2">
         {parseParts(trimmed)}
       </p>
     );
@@ -312,11 +312,11 @@ export default function PrivacyPolicy() {
     <div className="min-h-screen bg-white dark:bg-slate-950">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center gap-1.5 text-sm mb-8">
-          <span className="text-slate-500">{c.pageTitle}</span>
+          <span className="text-ink-3">{c.pageTitle}</span>
         </div>
 
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{c.pageTitle}</h1>
-        <p className="text-slate-400 text-xs mb-10">Carunity OÜ</p>
+        <p className="text-ink-3 text-xs mb-10">Carunity OÜ</p>
 
         <div>
           {renderBody(body)}

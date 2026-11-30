@@ -5,45 +5,58 @@
 @tailwind utilities;
 
 /* Design code tokens — the single source of the site's colours (see docs/DESIGN_CODE.md).
-   Channels only, so Tailwind opacity modifiers work: bg-surface/80. The site is dark-only. */
+   Channels only, so Tailwind opacity modifiers work: bg-surface/80.
+   Light theme on :root, dark theme under .dark (lib/theme.js: device / light / dark). */
 :root {
-  --cu-page: 16 16 20;          /* #101014 page background */
-  --cu-surface: 27 27 34;       /* #1b1b22 cards, panels, header */
-  --cu-raised: 42 43 51;        /* #2a2b33 fields, chips, secondary buttons */
-  --cu-line: 41 42 50;          /* #292a32 borders and dividers */
-  --cu-ink: 250 250 250;        /* main text */
-  --cu-ink-2: 199 199 207;      /* secondary text */
-  --cu-ink-3: 154 154 165;      /* hints, captions (lowest allowed for text) */
-  --cu-brand: 16 185 129;       /* #10b981 primary buttons, active states */
-  --cu-brand-hover: 5 150 105;  /* #059669 */
-  --cu-brand-text: 52 211 153;  /* #34d399 green text and icons on dark */
+  --cu-page: 244 245 247;       /* #f4f5f7 page background */
+  --cu-surface: 255 255 255;    /* cards, panels, header */
+  --cu-raised: 236 238 242;     /* #eceef2 fields, chips, secondary buttons */
+  --cu-line: 223 226 232;       /* #dfe2e8 borders and dividers */
+  --cu-ink: 17 24 39;           /* #111827 main text */
+  --cu-ink-2: 55 65 81;         /* #374151 secondary text */
+  --cu-ink-3: 100 108 122;      /* #646c7a hints, captions (4.9:1 on white) */
+  --cu-brand: 5 150 105;        /* #059669 buttons (white text stays readable) */
+  --cu-brand-hover: 4 120 87;   /* #047857 */
+  --cu-brand-text: 4 120 87;    /* #047857 green text and icons on light */
   --cu-electric: 70 90 144;     /* #465a90 accent of electric-car listings */
   --cu-header-row: 56px;
+}
+.dark {
+  --cu-page: 16 16 20;          /* #101014 */
+  --cu-surface: 27 27 34;       /* #1b1b22 */
+  --cu-raised: 42 43 51;        /* #2a2b33 */
+  --cu-line: 41 42 50;          /* #292a32 */
+  --cu-ink: 250 250 250;
+  --cu-ink-2: 199 199 207;
+  --cu-ink-3: 154 154 165;
+  --cu-brand: 16 185 129;       /* #10b981 */
+  --cu-brand-hover: 5 150 105;
+  --cu-brand-text: 52 211 153;  /* #34d399 */
 }
 @media (min-width: 640px) { :root { --cu-header-row: 64px; } }
 @media (min-width: 768px) { :root { --cu-header-row: 72px; } }
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 220 14% 96%;
+    --foreground: 221 39% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 221 39% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 160 84% 39%;
+    --popover-foreground: 221 39% 11%;
+    --primary: 161 94% 30%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 218 10% 44%;
+    --accent: 220 14% 93%;
+    --accent-foreground: 221 39% 11%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 160 84% 39%;
+    --border: 222 15% 89%;
+    --input: 222 15% 89%;
+    --ring: 161 94% 30%;
     --chart-1: 160 84% 39%;
     --chart-2: 173 80% 40%;
     --chart-3: 199 89% 48%;
@@ -109,7 +122,44 @@
   }
 }
 
-:root, .dark {
+:root {
+  --caro-ink: #111827;
+  --caro-spark: #059669;
+  --caro-badge: #d1fae5;
+  --caro-banner-start: #047857;
+  --caro-banner-end: #022c22;
+  --caro-action: #059669;
+  --listing-page: #f4f5f7;
+  --listing-card: #ffffff;
+  --listing-option: #f7f8fa;
+  --listing-field: #eceef2;
+  --listing-border: #dfe2e8;
+  --listing-chip: #eceef2;
+  --listing-text: #111827;
+  --listing-muted: #646c7a;
+  --listing-primary: #059669;
+  --listing-check: #059669;
+  --listing-info: #e6ecfb;
+  --listing-info-text: #27407a;
+  --pricing-accent: #047857;
+  --pricing-on-accent: #ffffff;
+  --pricing-tint: #e3f5ec;
+  --pricing-cta: #d4efe1;
+  --pricing-purple: #6d43c9;
+  --pricing-purple-tint: #efe9fc;
+  --pricing-warning: #9a6b06;
+  --pricing-warning-tint: #fdf4dc;
+  --promo-page: #f4f5f7;
+  --promo-panel: #ffffff;
+  --promo-option: #f7f8fa;
+  --promo-border: #dfe2e8;
+  --promo-green: #047857;
+  --promo-text: #111827;
+  --promo-muted: #646c7a;
+  --promo-thumb: #eceef2;
+  --promo-warning: #9a6b06;
+}
+.dark {
   --caro-ink: #fafafa;
   --caro-spark: #34d399;
   --caro-badge: #065f46;
@@ -222,3 +272,17 @@
     animation: none;
   }
 }
+/* Light theme for pictures made for the dark site (outside .dark islands):
+   - black line icons were turned white with `invert`: in light mode they stay black;
+   - glyphs on a black square used `mix-blend-screen` to drop the square: in light mode the picture
+     is inverted with its hue kept (white → black, green stays green) and multiplied, so the square
+     becomes white and disappears on the light background;
+   - the logo (white + green on transparent) gets the same inversion. */
+:root:not(.dark) .invert:not(:where(.dark *)) { --tw-invert: invert(0); }
+:root:not(.dark) .mix-blend-screen:not(:where(.dark *)) { mix-blend-mode: multiply; filter: invert(1) hue-rotate(180deg); }
+:root:not(.dark) .cu-logo:not(:where(.dark *)) { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
+:root:not(.dark) .fuel-accent:not(:where(.dark *)) { filter: brightness(0.62) saturate(1.8); } /* light-blue bolt / plug readable on white */
+:root:not(.dark) .light-invert:not(:where(.dark *)) { filter: invert(1); } /* white line icons → black on light */
+/* Safety net: main-text colour placed directly on a strong colour (green buttons, photo shades)
+   is shown white, as on the dark site */
+:root:not(.dark) :is(.bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-brand, .bg-black, [class*="bg-black/"], [class*="from-emerald-5"], [class*="from-emerald-6"], [class*="from-emerald-7"], [class*="from-black"]) > .text-ink { color: #fff; }

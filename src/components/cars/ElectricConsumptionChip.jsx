@@ -24,8 +24,8 @@ export default function ElectricConsumptionChip({ fuelType, value, size = 'sm', 
   return (
     <span
       style={chip.style}
-      className={`inline-flex items-center font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 ${preset.box} ${radius || preset.radius} ${className}`}>
-      <img src={chip.icon} alt="" className={`${preset.icon} flex-shrink-0`} style={chip.iconStyle} />
+      className={`inline-flex items-center font-semibold whitespace-nowrap bg-raised text-ink-2 ${preset.box} ${radius || preset.radius} ${className}`}>
+      <img src={chip.icon} alt="" className={`${preset.icon} flex-shrink-0 ${chip.iconClass}`} />
       {value} {t('car.kwh_100km', 'kWh/100 km')}
     </span>
   );

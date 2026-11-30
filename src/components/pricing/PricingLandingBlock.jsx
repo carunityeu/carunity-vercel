@@ -9,10 +9,10 @@ export default function PricingLandingBlock({
     <div className="overflow-hidden">
       <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
         <div className="flex-1 p-6 sm:p-8 md:p-10 flex flex-col justify-center min-w-0">
-          <h2 className="text-xl sm:text-2xl md:text-[28px] font-bold text-white mb-4 leading-tight">
+          <h2 className="text-xl sm:text-2xl md:text-[28px] font-bold text-ink mb-4 leading-tight">
             {title}
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
+          <p className="text-ink-3 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
             {description}
           </p>
           <Link
@@ -23,7 +23,7 @@ export default function PricingLandingBlock({
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="flex-1 min-h-[240px] sm:min-h-[300px] md:min-h-[380px] flex items-center justify-center bg-slate-950 p-4 sm:p-8">
+        <div className="flex-1 min-h-[240px] sm:min-h-[300px] md:min-h-[380px] flex items-center justify-center bg-page p-4 sm:p-8">
           <img
             src={image}
             alt={imageAlt}

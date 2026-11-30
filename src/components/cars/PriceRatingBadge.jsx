@@ -20,12 +20,12 @@ export default function PriceRatingBadge({ score, showLabel = true, className = 
         {[1, 2, 3, 4, 5].map((i) => (
           <span
             key={i}
-            className={`${size === 'lg' ? 'h-[5px] w-[18px]' : 'h-[6px] w-2.5 sm:h-[7px] sm:w-3.5'} rounded-[2px] ${i <= score ? 'bg-brand' : 'bg-white/15'}`}
+            className={`${size === 'lg' ? 'h-[5px] w-[18px]' : 'h-[6px] w-2.5 sm:h-[7px] sm:w-3.5'} rounded-[2px] ${i <= score ? 'bg-brand' : 'bg-ink-3/25'}`}
           />
         ))}
       </div>
       {showLabel && (
-        <span className={`${size === 'lg' ? 'text-sm' : 'text-[10px] sm:text-[11px]'} leading-none font-medium text-[#D1D5DB] whitespace-nowrap`}>
+        <span className={`${size === 'lg' ? 'text-sm' : 'text-[10px] sm:text-[11px]'} leading-none font-medium text-ink-2 whitespace-nowrap`}>
           {t(LABEL_KEYS[score])}
         </span>
       )}

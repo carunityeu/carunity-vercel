@@ -34,7 +34,7 @@ export default function TileImageArea({ car, promotion = null }) {
           <img src={images[imgIndex]} alt={car.title} className="w-full h-full object-cover transition-none" />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-800">
-            <Car className="w-10 h-10 text-slate-400" />
+            <Car className="w-10 h-10 text-ink-3" />
           </div>
         )}
 

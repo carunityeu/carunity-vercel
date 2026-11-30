@@ -14,8 +14,8 @@ import TransmissionOrEnergy from '@/components/cars/TransmissionOrEnergy';
 import { isElectricAccent } from '@/lib/electricAccent';
 
 const CALENDAR_ICON = 'https://media.base44.com/images/public/6973f00466c3a37f3d8e7e53/d58467efb_icons8-calendar-96.png';
-const CHIP = 'inline-flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2 text-sm font-semibold text-slate-200';
-const SQUARE_BTN = 'h-10 w-10 flex-shrink-0 rounded-lg border-0 bg-slate-800 p-0 text-slate-200 hover:bg-slate-700 hover:text-white';
+const CHIP = 'inline-flex items-center gap-2 rounded-lg bg-raised px-3 py-2 text-sm font-semibold text-ink-2';
+const SQUARE_BTN = 'h-10 w-10 flex-shrink-0 rounded-lg border-0 bg-raised p-0 text-ink-2 hover:bg-raised hover:text-ink';
 
 const formatPrice = (price) =>
   new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(price);
@@ -38,14 +38,14 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
   );
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 md:p-5">
+    <div className="rounded-2xl border border-line bg-surface p-4 md:p-5">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <h1 className="text-xl font-bold leading-tight text-white md:text-2xl">{car.brand} {car.model}</h1>
+        <h1 className="text-xl font-bold leading-tight text-ink md:text-2xl">{car.brand} {car.model}</h1>
       </div>
 
       <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="text-2xl font-bold text-white md:text-3xl">{formatPrice(car.price)}</span>
-        {hasDiscount && <span className="text-sm text-slate-500 line-through">{formatPrice(car.original_price)}</span>}
+        <span className="text-2xl font-bold text-ink md:text-3xl">{formatPrice(car.price)}</span>
+        {hasDiscount && <span className="text-sm text-ink-3 line-through">{formatPrice(car.original_price)}</span>}
         {hasDiscount && <DiscountTag label={`-${formatPrice(car.original_price - car.price)}`} electric={isElectricAccent(car)} />}
       </div>
       {ratings[car.id]?.score && (
@@ -57,7 +57,7 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
 
       <div className="mt-4 flex flex-wrap gap-2">
         {car.year && (
-          <span className={CHIP}><img src={CALENDAR_ICON} alt="" className="h-4 w-4 flex-shrink-0" />{date}</span>
+          <span className={CHIP}><img src={CALENDAR_ICON} alt="" className="light-invert h-4 w-4 flex-shrink-0" />{date}</span>
         )}
         {car.mileage != null && (
           <span className={CHIP}><img src={carIcons.mileage} alt="" className="h-4 w-4 flex-shrink-0 invert" />{new Intl.NumberFormat('ru-RU').format(car.mileage)} {t('car.km')}</span>
@@ -80,14 +80,14 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
 
       <div className="mt-5">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-sm font-semibold text-white">{sellerName}</p>
+          <p className="text-sm font-semibold text-ink">{sellerName}</p>
           {stars > 0 && (
             <span className="flex">{[1, 2, 3, 4, 5].map((i) => (
               <Star key={i} className={cn('h-3.5 w-3.5', i <= stars ? 'fill-amber-400 text-amber-400' : 'text-slate-600')} />
             ))}</span>
           )}
         </div>
-        <p className="mt-0.5 text-xs text-slate-400">{translateLocation(t, car.location, car.country)}</p>
+        <p className="mt-0.5 text-xs text-ink-3">{translateLocation(t, car.location, car.country)}</p>
       </div>
 
       <div className="mt-4 space-y-2">
@@ -95,7 +95,7 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
           {isOwner ? t('car.your_listing') : t('car.write_seller')}
         </Button>
         <div className="flex gap-2">
-          <Button className="h-10 flex-1 rounded-lg border-0 bg-slate-800 text-sm font-semibold text-slate-100 hover:bg-slate-700" onClick={onOffer}>
+          <Button className="h-10 flex-1 rounded-lg border-0 bg-raised text-sm font-semibold text-ink hover:bg-raised" onClick={onOffer}>
             {t('car.make_offer')}
           </Button>
           <Button aria-label={t('car.add_favorite')} className={cn(SQUARE_BTN, isFavorite && 'bg-emerald-500 text-white hover:bg-emerald-600')} onClick={onFavorite}>
@@ -108,7 +108,7 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
       </div>
 
       {isOwner && (
-        <div className="mt-4 flex items-center justify-end gap-1.5 border-t border-slate-800 pt-3 text-xs text-slate-400">
+        <div className="mt-4 flex items-center justify-end gap-1.5 border-t border-line pt-3 text-xs text-ink-3">
           <Eye className="h-3.5 w-3.5" />{car.views_count || 0} {t('car.views')}
         </div>
       )}

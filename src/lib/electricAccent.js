@@ -10,8 +10,8 @@ export const accentClasses = (electric) => ({
   iconActive: electric ? 'bg-[#465A90] text-white border-[#465A90]' : 'bg-emerald-500 text-white border-emerald-500',
   // Кнопки-иконки поверх фото плитки
   photoIdle: electric
-    ? 'bg-slate-950 border-white/10 text-white hover:bg-[#465A90] hover:border-[#465A90]'
-    : 'bg-slate-950 border-white/10 text-white hover:bg-emerald-500 hover:border-emerald-500',
+    ? 'bg-page border-white/10 text-white hover:bg-[#465A90] hover:border-[#465A90]'
+    : 'bg-page border-white/10 text-white hover:bg-emerald-500 hover:border-emerald-500',
   photoActive: electric ? 'bg-[#465A90] border-[#465A90] text-white' : 'bg-emerald-500 border-emerald-500 text-white',
   // Сплошная кнопка (написать продавцу, подробнее)
   solidButton: electric ? 'bg-[#465A90] hover:bg-[#5B72B0]' : 'bg-emerald-500 hover:bg-emerald-600',

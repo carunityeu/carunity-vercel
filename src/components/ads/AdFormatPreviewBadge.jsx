@@ -5,14 +5,14 @@ import { useTranslation } from 'react-i18next';
 /* -------- shared mini browser frame -------- */
 function BrowserFrame({ children }) {
   return (
-    <div className="w-[260px] sm:w-[300px] rounded-lg overflow-hidden bg-slate-900 border border-slate-700 flex flex-col shadow-inner flex-shrink-0">
-      <div className="h-4 bg-slate-800 flex items-center gap-1 px-1.5">
+    <div className="w-[260px] sm:w-[300px] rounded-lg overflow-hidden bg-surface border border-line flex flex-col shadow-inner flex-shrink-0">
+      <div className="h-4 bg-raised flex items-center gap-1 px-1.5">
         <span className="w-1.5 h-1.5 rounded-full bg-red-400/70" />
         <span className="w-1.5 h-1.5 rounded-full bg-yellow-400/70" />
         <span className="w-1.5 h-1.5 rounded-full bg-green-400/70" />
         <span className="ml-1.5 flex-1 h-1.5 rounded-full bg-slate-700" />
       </div>
-      <div className="h-4 bg-slate-800/80 flex items-center px-1.5 gap-1">
+      <div className="h-4 bg-raised/80 flex items-center px-1.5 gap-1">
         <span className="w-5 h-1.5 rounded bg-emerald-500" />
         <span className="w-6 h-1 rounded-full bg-slate-600" />
         <span className="w-6 h-1 rounded-full bg-slate-600" />
@@ -41,7 +41,7 @@ function BetweenSectionsScene() {
         {/* highlighted ad banner between sections */}
         <div className="h-8 rounded bg-gradient-to-r from-emerald-600 to-emerald-500 flex items-center justify-center relative ring-1 ring-emerald-400/50">
           <AdTag label="AD" />
-          <span className="text-[7px] font-bold text-white tracking-wider">In-Feed Banner · 970×250</span>
+          <span className="text-[7px] font-bold text-ink tracking-wider">In-Feed Banner · 970×250</span>
         </div>
         <div className="h-1.5 w-16 rounded-full bg-slate-600" />
         <div className="grid grid-cols-3 gap-1">
@@ -68,7 +68,7 @@ function AfterListingScene() {
           <span className="absolute bottom-1 left-1 text-[6px] font-bold text-white tracking-wider">Listing Spotlight</span>
           {/* left arrow: came from last photo */}
           <div className="absolute left-0.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-black/50 flex items-center justify-center">
-            <span className="text-[7px] text-white leading-none">‹</span>
+            <span className="text-[7px] text-ink leading-none">‹</span>
           </div>
           {/* slide counter */}
           <div className="absolute bottom-1 right-1 text-[6px] text-white/80 bg-black/40 px-1 rounded">6 / 6 · AD</div>
@@ -82,14 +82,14 @@ function AfterListingScene() {
           <div className="w-4 h-3 rounded-sm bg-slate-700/70" />
           {/* AD thumbnail — highlighted, last */}
           <div className="w-4 h-3 rounded-sm bg-emerald-600 ring-1 ring-emerald-400 flex items-center justify-center">
-            <span className="text-[6px] text-white font-bold">AD</span>
+            <span className="text-[6px] text-ink font-bold">AD</span>
           </div>
         </div>
         {/* transition hint: last photo → ad slide */}
-        <div className="flex items-center gap-1 text-[6px] text-slate-400">
+        <div className="flex items-center gap-1 text-[6px] text-ink-3">
           <span>5</span>
           <span>→</span>
-          <span className="text-emerald-400 font-semibold">Listing Spotlight</span>
+          <span className="text-brand-text font-semibold">Listing Spotlight</span>
         </div>
       </div>
     </BrowserFrame>
@@ -223,7 +223,7 @@ export default function AdFormatPreviewBadge({ type }) {
         onMouseLeave={() => setOpen(false)}
         onClick={() => { if (open) setOpen(false); else openPopover(); }}
         aria-label="Preview"
-        className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-400 hover:text-emerald-500 hover:border-emerald-500 dark:hover:text-emerald-400 dark:hover:border-emerald-400 transition-colors align-middle"
+        className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 text-ink-3 hover:text-emerald-500 hover:border-emerald-500 dark:hover:text-emerald-400 dark:hover:border-emerald-400 transition-colors align-middle"
       >
         <Info className="w-3 h-3" />
       </button>
@@ -231,23 +231,23 @@ export default function AdFormatPreviewBadge({ type }) {
       <div
         onMouseEnter={openPopover}
         onMouseLeave={() => setOpen(false)}
-        className={`absolute z-50 transition-all duration-200 ${origin} ${posClass} ${animClass}`}
+        className={`dark absolute z-50 text-ink transition-all duration-200 ${origin} ${posClass} ${animClass}`}
       >
         {/* arrow */}
-        <div className={`absolute w-3 h-3 rotate-45 bg-slate-800 border-slate-700 ${arrowVert} ${arrowHClass}`} />
-        <div className="relative rounded-xl bg-slate-800 border border-slate-700 shadow-2xl p-3 w-fit max-w-[calc(100vw-1.5rem)]">
+        <div className={`absolute w-3 h-3 rotate-45 bg-raised border-line ${arrowVert} ${arrowHClass}`} />
+        <div className="relative rounded-xl bg-raised border border-line shadow-2xl p-3 w-fit max-w-[calc(100vw-1.5rem)]">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 sm:hidden"
+            className="absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full flex items-center justify-center text-ink-3 hover:text-white hover:bg-raised sm:hidden"
           >
             <X className="w-3 h-3" />
           </button>
           <Scene />
           <div className="mt-2 w-[260px] sm:w-[300px]">
-            <p className="text-xs font-medium text-slate-300 text-center">{t(config.captionKey)}</p>
-            <p className="mt-1 text-[11px] text-slate-500 text-center">
-              <span className="text-slate-400">{t('advertising.size_label')}:</span>{' '}{config.size}
+            <p className="text-xs font-medium text-ink-2 text-center">{t(config.captionKey)}</p>
+            <p className="mt-1 text-[11px] text-ink-3 text-center">
+              <span className="text-ink-3">{t('advertising.size_label')}:</span>{' '}{config.size}
             </p>
           </div>
         </div>

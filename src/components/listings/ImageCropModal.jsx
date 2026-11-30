@@ -72,11 +72,11 @@ export default function ImageCropModal({ imageSrc, onDone, onCancel }) {
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Crop className="w-5 h-5 text-emerald-500" />
+            <Crop className="w-5 h-5 text-brand-text" />
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Обрезать фото</h2>
           </div>
           <button onClick={onCancel} className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <X className="w-5 h-5 text-slate-500" />
+            <X className="w-5 h-5 text-ink-3" />
           </button>
         </div>
 
@@ -100,7 +100,7 @@ export default function ImageCropModal({ imageSrc, onDone, onCancel }) {
           </ReactCrop>
         </div>
 
-        <p className="text-xs text-slate-400 text-center -mt-1 mb-2">Перетащите область или измените её размер. Соотношение 4:3 — оптимально для карточек.</p>
+        <p className="text-xs text-ink-3 text-center -mt-1 mb-2">Перетащите область или измените её размер. Соотношение 4:3 — оптимально для карточек.</p>
 
         {/* Actions */}
         <div className="flex gap-3 px-6 pb-5">

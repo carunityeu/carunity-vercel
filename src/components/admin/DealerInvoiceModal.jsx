@@ -144,15 +144,15 @@ export default function DealerInvoiceModal({ dealer, open, onOpenChange }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#1b1b22] border-[#292a32]">
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-surface border-line">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg flex items-center gap-2">
-            <FileText className="w-5 h-5 text-emerald-400" />
+          <DialogTitle className="text-ink text-lg flex items-center gap-2">
+            <FileText className="w-5 h-5 text-brand-text" />
             Выставить счёт — {dealer?.name}
           </DialogTitle>
         </DialogHeader>
 
-        <p className="text-xs text-slate-400 pt-1 pb-2">
+        <p className="text-xs text-ink-3 pt-1 pb-2">
           Отметьте услуги, укажите количество и при необходимости измените цену. Счёт будет отправлен на {dealer?.owner_email}.
         </p>
 
@@ -165,7 +165,7 @@ export default function DealerInvoiceModal({ dealer, open, onOpenChange }) {
 
             return (
               <div key={service.id}>
-                {idx > 0 && <div className="h-px bg-[#292a32] my-2" />}
+                {idx > 0 && <div className="h-px bg-raised my-2" />}
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 py-2">
                   {/* Checkbox + service info */}
                   <button
@@ -173,14 +173,14 @@ export default function DealerInvoiceModal({ dealer, open, onOpenChange }) {
                     onClick={() => toggleItem(service.id)}
                     className={`flex items-start gap-2.5 flex-1 min-w-0 text-left ${isSelected ? '' : 'opacity-80'}`}
                   >
-                    <div className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-colors ${isSelected ? 'bg-emerald-500 border-emerald-500' : 'border-[#292a32]'}`}>
-                      {isSelected && <span className="text-white text-xs">✓</span>}
+                    <div className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-colors ${isSelected ? 'bg-emerald-500 border-emerald-500' : 'border-line'}`}>
+                      {isSelected && <span className="text-ink text-xs">✓</span>}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-white text-sm">{service.name}</p>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="font-semibold text-ink text-sm">{service.name}</p>
+                      <p className="text-xs text-ink-3 mt-0.5">
                         Базовая: {service.basePrice.toFixed(2)} €
-                        {hasDiscount && <span className="text-emerald-400 ml-2">Цена для компании: {dealerPrice.toFixed(2)} €</span>}
+                        {hasDiscount && <span className="text-brand-text ml-2">Цена для компании: {dealerPrice.toFixed(2)} €</span>}
                       </p>
                     </div>
                   </button>
@@ -194,9 +194,9 @@ export default function DealerInvoiceModal({ dealer, open, onOpenChange }) {
                           min="1"
                           value={item.qty}
                           onChange={(e) => setQty(service.id, e.target.value)}
-                          className="bg-[#101014] border-[#292a32] text-white text-sm h-9 text-center"
+                          className="bg-page border-line text-ink text-sm h-9 text-center"
                         />
-                        <span className="text-xs text-slate-500 mt-0.5 block text-center">Кол-во</span>
+                        <span className="text-xs text-ink-3 mt-0.5 block text-center">Кол-во</span>
                       </div>
                       <div className="flex-1">
                         <Input
@@ -205,12 +205,12 @@ export default function DealerInvoiceModal({ dealer, open, onOpenChange }) {
                           step="0.01"
                           value={item.price}
                           onChange={(e) => setPrice(service.id, e.target.value)}
-                          className="bg-[#101014] border-[#292a32] text-white text-sm h-9 text-center"
+                          className="bg-page border-line text-ink text-sm h-9 text-center"
                         />
-                        <span className="text-xs text-slate-500 mt-0.5 block text-center">EUR</span>
+                        <span className="text-xs text-ink-3 mt-0.5 block text-center">EUR</span>
                       </div>
                       <div className="flex items-end pb-1">
-                        <span className="text-sm font-semibold text-emerald-400 whitespace-nowrap">
+                        <span className="text-sm font-semibold text-brand-text whitespace-nowrap">
                           {(item.qty * item.price).toFixed(2)} €
                         </span>
                       </div>
@@ -223,12 +223,12 @@ export default function DealerInvoiceModal({ dealer, open, onOpenChange }) {
         </div>
 
         {/* Total + send */}
-        <div className="sticky bottom-0 bg-[#1b1b22] border-t border-[#292a32] pt-3 mt-2 -mx-1 px-1">
+        <div className="sticky bottom-0 bg-surface border-t border-line pt-3 mt-2 -mx-1 px-1">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs text-slate-400">Позиций: {selectedItems.length}</p>
-              <p className="text-xl font-bold text-white">
-                Итого: <span className="text-emerald-400">{total.toFixed(2)} €</span>
+              <p className="text-xs text-ink-3">Позиций: {selectedItems.length}</p>
+              <p className="text-xl font-bold text-ink">
+                Итого: <span className="text-brand-text">{total.toFixed(2)} €</span>
               </p>
             </div>
             <Button

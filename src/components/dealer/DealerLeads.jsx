@@ -16,7 +16,7 @@ import InfoHint from '@/components/dealer/InfoHint';
 import InfoBanner from '@/components/dealer/InfoBanner';
 import useDealerLeadSync from '@/components/dealer/useDealerLeadSync';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 const ACCENT = '#10b981';
 
 function getTemperature(score, t) {
@@ -26,18 +26,18 @@ function getTemperature(score, t) {
 }
 
 const tempBadge = {
-  hot: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25',
+  hot: 'bg-emerald-500/15 text-brand-text border border-emerald-500/25',
   warm: 'bg-amber-500/15 text-amber-400 border border-amber-500/25',
-  cold: 'bg-slate-500/15 text-slate-300 border border-slate-500/25',
+  cold: 'bg-slate-500/15 text-ink-2 border border-slate-500/25',
 };
-const tempScore = { hot: 'text-emerald-400', warm: 'text-amber-400', cold: 'text-slate-400' };
+const tempScore = { hot: 'text-brand-text', warm: 'text-amber-400', cold: 'text-ink-3' };
 
 const statusKeys = { new: 'lead_status_new', contacted: 'lead_status_contacted', meeting: 'lead_status_meeting', sold: 'lead_status_sold', rejected: 'lead_status_rejected' };
 const statusBadge = {
-  new: 'bg-slate-500/15 text-slate-300 border border-slate-600/40',
+  new: 'bg-slate-500/15 text-ink-2 border border-slate-600/40',
   contacted: 'bg-amber-500/15 text-amber-400 border border-amber-500/25',
-  meeting: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25',
-  sold: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30',
+  meeting: 'bg-emerald-500/15 text-brand-text border border-emerald-500/25',
+  sold: 'bg-emerald-500/20 text-brand-text border border-emerald-500/30',
   rejected: 'bg-red-500/15 text-red-400 border border-red-500/25',
 };
 const statusColors = { new: '#64748b', contacted: '#f59e0b', meeting: '#10b981', sold: '#22c55e', rejected: '#ef4444' };
@@ -58,7 +58,7 @@ function IntentRing({ score, color }) {
         <circle cx="22" cy="22" r={r} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-sm font-bold text-white leading-none">{score}</span>
+        <span className="text-sm font-bold text-ink leading-none">{score}</span>
       </div>
     </div>
   );
@@ -138,13 +138,13 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
 
   const donutData = Object.entries(stats.byStatus).filter(([, v]) => v > 0).map(([k, v]) => ({ name: t(`dealer.${statusKeys[k]}`), value: v, color: statusColors[k] }));
 
-  if (isLoading) return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>;
+  if (isLoading) return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>;
 
   if (leads.length === 0) return (
     <div className={cn(CARD, 'rounded-2xl p-12 text-center')}>
       <Target className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-      <h3 className="text-lg font-semibold text-white mb-2">{t('dealer.leads_empty')}</h3>
-      <p className="text-slate-500">{t('dealer.leads_empty_desc')}</p>
+      <h3 className="text-lg font-semibold text-ink mb-2">{t('dealer.leads_empty')}</h3>
+      <p className="text-ink-3">{t('dealer.leads_empty_desc')}</p>
     </div>
   );
 
@@ -172,10 +172,10 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
         {kpis.map((s, i) => (
           <div key={i} className={cn(CARD, 'rounded-2xl p-4 sm:p-5')}>
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-9 h-9 rounded-lg bg-[#292a32] flex items-center justify-center"><s.icon className={cn('w-4 h-4', s.accent ? 'text-emerald-400' : 'text-slate-300')} /></div>
-              <div className="text-slate-300 text-sm font-medium flex items-center gap-1.5">{s.label}{s.hint && <InfoHint titleKey={`${s.hint}_title`} descKey={`${s.hint}_desc`} />}</div>
+              <div className="w-9 h-9 rounded-lg bg-raised flex items-center justify-center"><s.icon className={cn('w-4 h-4', s.accent ? 'text-brand-text' : 'text-ink-2')} /></div>
+              <div className="text-ink-2 text-sm font-medium flex items-center gap-1.5">{s.label}{s.hint && <InfoHint titleKey={`${s.hint}_title`} descKey={`${s.hint}_desc`} />}</div>
             </div>
-            <div className="text-2xl sm:text-[28px] font-bold text-white leading-none">{s.value}</div>
+            <div className="text-2xl sm:text-[28px] font-bold text-ink leading-none">{s.value}</div>
             <div className="text-slate-600 text-xs mt-2 truncate">{s.sub}</div>
           </div>
         ))}
@@ -185,8 +185,8 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className={cn(CARD, 'rounded-2xl p-5 lg:col-span-2')}>
           <div className="flex items-center justify-between mb-4">
-            <div><h3 className="text-white font-semibold text-sm">{t('dealer.leads_over_time')}</h3><p className="text-slate-500 text-xs mt-0.5">{t('dealer.leads_total')} · 14</p></div>
-            <span className="text-xs text-slate-400 bg-[#292a32] px-2.5 py-1 rounded-lg">14</span>
+            <div><h3 className="text-ink font-semibold text-sm">{t('dealer.leads_over_time')}</h3><p className="text-ink-3 text-xs mt-0.5">{t('dealer.leads_total')} · 14</p></div>
+            <span className="text-xs text-ink-3 bg-raised px-2.5 py-1 rounded-lg">14</span>
           </div>
           <div className="h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -202,8 +202,8 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
         </div>
 
         <div className={cn(CARD, 'rounded-2xl p-5')}>
-          <h3 className="text-white font-semibold text-sm mb-1">{t('dealer.leads_by_status')}</h3>
-          <p className="text-slate-500 text-xs mb-3">{t('dealer.leads_total')}</p>
+          <h3 className="text-ink font-semibold text-sm mb-1">{t('dealer.leads_by_status')}</h3>
+          <p className="text-ink-3 text-xs mb-3">{t('dealer.leads_total')}</p>
           <div className="relative h-[150px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -214,15 +214,15 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-white text-2xl font-bold leading-none">{leads.length}</span>
-              <span className="text-slate-500 text-xs mt-1">{t('dealer.leads_total')}</span>
+              <span className="text-ink text-2xl font-bold leading-none">{leads.length}</span>
+              <span className="text-ink-3 text-xs mt-1">{t('dealer.leads_total')}</span>
             </div>
           </div>
           <div className="mt-3 space-y-1.5">
             {donutData.map((d, i) => (
               <div key={i} className="flex items-center justify-between text-xs">
-                <span className="flex items-center gap-2 text-slate-400"><span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: d.color }} />{d.name}</span>
-                <span className="text-white font-semibold tabular-nums">{d.value}</span>
+                <span className="flex items-center gap-2 text-ink-3"><span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: d.color }} />{d.name}</span>
+                <span className="text-ink font-semibold tabular-nums">{d.value}</span>
               </div>
             ))}
           </div>
@@ -232,29 +232,29 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
       {/* Row: funnel + top brands */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className={cn(CARD, 'rounded-2xl p-5 lg:col-span-2')}>
-          <h3 className="text-white font-semibold text-sm mb-4 inline-flex items-center gap-1.5">{t('dealer.conversion_funnel')}<InfoHint titleKey="dealer.info_funnel_title" descKey="dealer.info_funnel_desc" /></h3>
+          <h3 className="text-ink font-semibold text-sm mb-4 inline-flex items-center gap-1.5">{t('dealer.conversion_funnel')}<InfoHint titleKey="dealer.info_funnel_title" descKey="dealer.info_funnel_desc" /></h3>
           <div className="flex items-end gap-3 h-28">
             {funnelSteps.map((step, i) => (
               <div key={i} className="flex flex-col items-center flex-1 gap-1.5">
-                <span className="text-sm font-bold text-white">{step.value}</span>
+                <span className="text-sm font-bold text-ink">{step.value}</span>
                 <div className="w-full rounded-t-md" style={{ height: leads.length > 0 ? `${Math.max(6, (step.value / leads.length) * 80)}px` : '6px' }}>
                   <div className={cn('w-full h-full rounded-t-md', step.op)} />
                 </div>
-                <span className="text-[10px] text-slate-500 text-center leading-tight">{step.label}</span>
+                <span className="text-[10px] text-ink-3 text-center leading-tight">{step.label}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div className={cn(CARD, 'rounded-2xl p-5')}>
-          <h3 className="text-white font-semibold text-sm mb-4">{t('dealer.top_brands')}</h3>
-          {stats.topBrands.length === 0 ? <p className="text-slate-500 text-sm text-center py-6">{t('dealer.no_data', '—')}</p> : (
+          <h3 className="text-ink font-semibold text-sm mb-4">{t('dealer.top_brands')}</h3>
+          {stats.topBrands.length === 0 ? <p className="text-ink-3 text-sm text-center py-6">{t('dealer.no_data', '—')}</p> : (
             <div className="space-y-3">
               {stats.topBrands.map(([brand, count]) => (
                 <div key={brand} className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
-                    <div className="flex justify-between text-xs mb-1"><span className="text-slate-300 truncate">{brand}</span><span className="text-slate-400 tabular-nums">{count}</span></div>
-                    <div className="h-1.5 bg-[#292a32] rounded-full overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${(count / maxBrand) * 100}%` }} /></div>
+                    <div className="flex justify-between text-xs mb-1"><span className="text-ink-2 truncate">{brand}</span><span className="text-ink-3 tabular-nums">{count}</span></div>
+                    <div className="h-1.5 bg-raised rounded-full overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${(count / maxBrand) * 100}%` }} /></div>
                   </div>
                 </div>
               ))}
@@ -264,30 +264,30 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
       </div>
 
       {/* Leads list */}
-      <div className={cn(CARD, 'rounded-2xl divide-y divide-[#292a32]')}>
+      <div className={cn(CARD, 'rounded-2xl divide-y divide-line')}>
         {leads.map(lead => {
           const temp = getTemperature(lead.intent_score, t);
           const isNew = lead.status === 'new';
           return (
             <div key={lead.id} className={cn('p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center', isNew && 'bg-emerald-500/5')}>
-              <div className="relative w-16 h-12 rounded-lg overflow-hidden bg-[#292a32] flex-shrink-0">
+              <div className="relative w-16 h-12 rounded-lg overflow-hidden bg-raised flex-shrink-0">
                 {lead.car_image ? <img src={lead.car_image} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><Car className="w-4 h-4 text-slate-600" /></div>}
                 {isNew && <div className="absolute top-0.5 right-0.5 w-2 h-2 bg-emerald-500 rounded-full" />}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="font-medium text-sm text-white truncate">{lead.car_title}</span>
+                  <span className="font-medium text-sm text-ink truncate">{lead.car_title}</span>
                   <span className={cn('inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full', tempBadge[temp.tone])}><temp.icon className="w-3 h-3" /> {temp.label}</span>
                   <span className={cn('text-[11px] px-2 py-0.5 rounded-full', statusBadge[lead.status])}>{t(`dealer.${statusKeys[lead.status]}`)}</span>
                 </div>
-                <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                <div className="text-xs text-ink-3 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                   <span className="flex items-center gap-1"><Mail className="w-3 h-3" />{lead.user_email}</span>
                   {lead.car_price && <span className="flex items-center gap-1"><Wallet className="w-3 h-3" />{formatPrice(lead.car_price)}</span>}
                   {lead.buyer_profile?.actions?.length > 0 && <span className="flex items-center gap-1"><Activity className="w-3 h-3" />{lead.buyer_profile.actions.map(actionLabel).join(' · ')}</span>}
                 </div>
               </div>
               <IntentRing score={lead.intent_score} color={temp.color} />
-              <button onClick={() => { setSelectedLead(lead); setNotes(lead.dealer_notes || ''); }} className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#292a32] border border-[#292a32] text-slate-300 hover:text-white hover:border-emerald-500/40 transition-colors text-xs whitespace-nowrap">
+              <button onClick={() => { setSelectedLead(lead); setNotes(lead.dealer_notes || ''); }} className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-raised border border-line text-ink-2 hover:text-ink hover:border-emerald-500/40 transition-colors text-xs whitespace-nowrap">
                 <Eye className="w-3.5 h-3.5" /> {t('dealer.lead_details_btn')}
               </button>
             </div>
@@ -298,60 +298,60 @@ export default function DealerLeads({ dealerId, dealerIds, cars, dealerEmail }) 
       {/* Lead Detail Dialog */}
       {selectedLead && (
         <Dialog open={!!selectedLead} onOpenChange={() => setSelectedLead(null)}>
-          <DialogContent className="max-w-lg bg-[#1b1b22] border-[#292a32] text-white">
-            <DialogHeader><DialogTitle className="text-white">{t('dealer.lead_details_title')}</DialogTitle></DialogHeader>
+          <DialogContent className="max-w-lg bg-surface border-line text-ink">
+            <DialogHeader><DialogTitle className="text-ink">{t('dealer.lead_details_title')}</DialogTitle></DialogHeader>
             <div className="space-y-4 pt-1">
-              <div className="flex items-center gap-4 p-3 bg-[#101014] rounded-xl border border-[#292a32]">
-                <div className="w-16 h-12 rounded-lg overflow-hidden bg-[#292a32] flex-shrink-0">{selectedLead.car_image ? <img src={selectedLead.car_image} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><Car className="w-4 h-4 text-slate-600" /></div>}</div>
-                <div className="min-w-0"><p className="font-semibold text-white text-sm truncate">{selectedLead.car_title}</p><p className="text-emerald-400 font-medium text-sm">{formatPrice(selectedLead.car_price)}</p></div>
+              <div className="flex items-center gap-4 p-3 bg-page rounded-xl border border-line">
+                <div className="w-16 h-12 rounded-lg overflow-hidden bg-raised flex-shrink-0">{selectedLead.car_image ? <img src={selectedLead.car_image} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><Car className="w-4 h-4 text-slate-600" /></div>}</div>
+                <div className="min-w-0"><p className="font-semibold text-ink text-sm truncate">{selectedLead.car_title}</p><p className="text-brand-text font-medium text-sm">{formatPrice(selectedLead.car_price)}</p></div>
               </div>
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('dealer.lead_buyer_context')}</p>
+                <p className="text-xs font-semibold text-ink-3 uppercase tracking-wider">{t('dealer.lead_buyer_context')}</p>
                 <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="bg-[#101014] rounded-lg p-2.5 border border-[#292a32]"><p className="text-xs text-slate-500 mb-1">{t('dealer.intent_score_label')}</p><p className={cn('text-2xl font-bold', tempScore[getTemperature(selectedLead.intent_score, t).tone])}>{selectedLead.intent_score}</p></div>
-                  <div className="bg-[#101014] rounded-lg p-2.5 border border-[#292a32]"><p className="text-xs text-slate-500 mb-1">{t('dealer.lead_buyer')}</p><p className="text-xs font-mono break-all text-slate-300">{selectedLead.user_email}</p></div>
+                  <div className="bg-page rounded-lg p-2.5 border border-line"><p className="text-xs text-ink-3 mb-1">{t('dealer.intent_score_label')}</p><p className={cn('text-2xl font-bold', tempScore[getTemperature(selectedLead.intent_score, t).tone])}>{selectedLead.intent_score}</p></div>
+                  <div className="bg-page rounded-lg p-2.5 border border-line"><p className="text-xs text-ink-3 mb-1">{t('dealer.lead_buyer')}</p><p className="text-xs font-mono break-all text-ink-2">{selectedLead.user_email}</p></div>
                 </div>
                 {selectedLead.buyer_profile?.actions?.length > 0 && (
-                  <div className="bg-[#101014] rounded-lg p-2.5 border border-[#292a32]"><p className="text-xs text-slate-500 mb-2">{t('dealer.lead_actions')}</p><div className="flex flex-wrap gap-1.5">{selectedLead.buyer_profile.actions.map((a, i) => <span key={i} className="text-xs px-2 py-1 rounded-full bg-[#292a32] text-slate-300">{actionLabel(a)}</span>)}</div></div>
+                  <div className="bg-page rounded-lg p-2.5 border border-line"><p className="text-xs text-ink-3 mb-2">{t('dealer.lead_actions')}</p><div className="flex flex-wrap gap-1.5">{selectedLead.buyer_profile.actions.map((a, i) => <span key={i} className="text-xs px-2 py-1 rounded-full bg-raised text-ink-2">{actionLabel(a)}</span>)}</div></div>
                 )}
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('dealer.lead_status_title')}</p>
+                <p className="text-xs font-semibold text-ink-3 uppercase tracking-wider mb-1.5">{t('dealer.lead_status_title')}</p>
                 <Select value={selectedLead.status} onValueChange={(v) => setSelectedLead(l => ({ ...l, status: v }))}>
-                  <SelectTrigger className="bg-[#101014] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-                  <SelectContent className="bg-[#1b1b22] border-[#292a32] text-white">{Object.entries(statusKeys).map(([v, keyName]) => <SelectItem key={v} value={v}>{t(`dealer.${keyName}`)}</SelectItem>)}</SelectContent>
+                  <SelectTrigger className="bg-page border-line text-ink"><SelectValue /></SelectTrigger>
+                  <SelectContent className="bg-surface border-line text-ink">{Object.entries(statusKeys).map(([v, keyName]) => <SelectItem key={v} value={v}>{t(`dealer.${keyName}`)}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">{t('dealer.lead_tasks_title')}</p>
+                <p className="text-xs font-semibold text-ink-3 uppercase tracking-wider mb-2">{t('dealer.lead_tasks_title')}</p>
                 {tasks.length > 0 && (
                   <div className="space-y-1.5 mb-3">
                     {tasks.map(task => {
                       const cfg = taskTypeConfig[task.type] || taskTypeConfig.task; const TaskIcon = cfg.icon; const isDone = task.status === 'done';
                       return (
-                        <div key={task.id} className={cn('flex items-center gap-2 p-2 rounded-lg border bg-[#101014]', isDone ? 'opacity-50 border-[#292a32]' : 'border-[#292a32]')}>
-                          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#292a32]"><TaskIcon className="w-3.5 h-3.5 text-slate-300" /></div>
-                          <div className="flex-1 min-w-0"><p className={cn('text-xs font-medium', isDone ? 'line-through text-slate-500' : 'text-white')}>{task.title}</p>{task.due_date && <p className="text-xs text-slate-500 flex items-center gap-1"><CalendarDays className="w-3 h-3" />{new Date(task.due_date).toLocaleString(dateLocale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>}</div>
-                          <button onClick={() => updateTask.mutate({ id: task.id, data: { status: isDone ? 'pending' : 'done' } })} className="text-slate-500 hover:text-emerald-400 transition-colors"><CheckCircle2 className={cn('w-4 h-4', isDone && 'text-emerald-400')} /></button>
-                          <button onClick={() => deleteTask.mutate(task.id)} className="text-slate-500 hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                        <div key={task.id} className={cn('flex items-center gap-2 p-2 rounded-lg border bg-page', isDone ? 'opacity-50 border-line' : 'border-line')}>
+                          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-raised"><TaskIcon className="w-3.5 h-3.5 text-ink-2" /></div>
+                          <div className="flex-1 min-w-0"><p className={cn('text-xs font-medium', isDone ? 'line-through text-ink-3' : 'text-ink')}>{task.title}</p>{task.due_date && <p className="text-xs text-ink-3 flex items-center gap-1"><CalendarDays className="w-3 h-3" />{new Date(task.due_date).toLocaleString(dateLocale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>}</div>
+                          <button onClick={() => updateTask.mutate({ id: task.id, data: { status: isDone ? 'pending' : 'done' } })} className="text-ink-3 hover:text-brand-text transition-colors"><CheckCircle2 className={cn('w-4 h-4', isDone && 'text-brand-text')} /></button>
+                          <button onClick={() => deleteTask.mutate(task.id)} className="text-ink-3 hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
                         </div>
                       );
                     })}
                   </div>
                 )}
-                <div className="bg-[#101014] rounded-xl p-3 space-y-2 border border-[#292a32]">
-                  <div className="flex gap-1.5">{Object.entries(taskTypeConfig).map(([type, cfg]) => { const Ic = cfg.icon; return <button key={type} onClick={() => setTaskType(type)} className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border bg-[#292a32]', taskType === type ? 'border-emerald-500/40 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white')}><Ic className="w-3.5 h-3.5" /> {t(`dealer.${cfg.labelKey}`)}</button>; })}</div>
-                  <Input value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} placeholder={t('dealer.lead_notes_placeholder')} className="text-sm h-8 bg-[#1b1b22] border-[#292a32] text-white" onKeyDown={(e) => e.key === 'Enter' && handleAddTask()} />
-                  <div className="flex gap-2"><Input type="datetime-local" value={taskDue} onChange={(e) => setTaskDue(e.target.value)} className="text-xs h-8 flex-1 bg-[#1b1b22] border-[#292a32] text-white" /><Button size="sm" onClick={handleAddTask} disabled={!taskTitle.trim() || createTask.isPending} className="h-8 bg-emerald-500 hover:bg-emerald-600 gap-1 text-black"><Plus className="w-3.5 h-3.5" /> {t('dealer.lead_add_btn')}</Button></div>
+                <div className="bg-page rounded-xl p-3 space-y-2 border border-line">
+                  <div className="flex gap-1.5">{Object.entries(taskTypeConfig).map(([type, cfg]) => { const Ic = cfg.icon; return <button key={type} onClick={() => setTaskType(type)} className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border bg-raised', taskType === type ? 'border-emerald-500/40 text-brand-text' : 'border-transparent text-ink-3 hover:text-ink')}><Ic className="w-3.5 h-3.5" /> {t(`dealer.${cfg.labelKey}`)}</button>; })}</div>
+                  <Input value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} placeholder={t('dealer.lead_notes_placeholder')} className="text-sm h-8 bg-surface border-line text-ink" onKeyDown={(e) => e.key === 'Enter' && handleAddTask()} />
+                  <div className="flex gap-2"><Input type="datetime-local" value={taskDue} onChange={(e) => setTaskDue(e.target.value)} className="text-xs h-8 flex-1 bg-surface border-line text-ink" /><Button size="sm" onClick={handleAddTask} disabled={!taskTitle.trim() || createTask.isPending} className="h-8 bg-emerald-500 hover:bg-emerald-600 gap-1 text-black"><Plus className="w-3.5 h-3.5" /> {t('dealer.lead_add_btn')}</Button></div>
                 </div>
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('dealer.lead_notes_title')}</p>
-                <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('dealer.lead_notes_placeholder')} rows={3} className="bg-[#101014] border-[#292a32] text-white resize-none" />
+                <p className="text-xs font-semibold text-ink-3 uppercase tracking-wider mb-1.5">{t('dealer.lead_notes_title')}</p>
+                <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('dealer.lead_notes_placeholder')} rows={3} className="bg-page border-line text-ink resize-none" />
               </div>
               <div className="flex gap-2">
                 <Button className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-black" onClick={() => updateLead.mutate({ id: selectedLead.id, data: { status: selectedLead.status, dealer_notes: notes } })} disabled={updateLead.isPending}>{updateLead.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : t('dealer.lead_save')}</Button>
-                <Button variant="outline" onClick={() => setSelectedLead(null)} className="border-[#292a32] text-slate-300 hover:bg-[#292a32]">{t('dealer.lead_cancel')}</Button>
+                <Button variant="outline" onClick={() => setSelectedLead(null)} className="border-line text-ink-2 hover:bg-raised">{t('dealer.lead_cancel')}</Button>
               </div>
             </div>
           </DialogContent>

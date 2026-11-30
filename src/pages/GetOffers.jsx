@@ -102,41 +102,41 @@ export default function GetOffers() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-page text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 
         {/* Breadcrumb */}
-        <nav className="flex flex-wrap items-center gap-2 text-sm text-slate-400 mb-6">
-          <Link to="/" className="hover:text-white transition-colors">Главная</Link>
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-3 mb-6">
+          <Link to="/" className="hover:text-ink transition-colors">Главная</Link>
           <span className="text-slate-600">›</span>
-          <span className="text-white">{t('consignment.title')}</span>
+          <span className="text-ink">{t('consignment.title')}</span>
         </nav>
 
         {/* Hero */}
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-black text-white mb-2 break-words">{t('consignment.title')}</h1>
-          <p className="text-slate-400">Разместите автомобиль — проверенные дилеры сами свяжутся с вами</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-ink mb-2 break-words">{t('consignment.title')}</h1>
+          <p className="text-ink-3">Разместите автомобиль — проверенные дилеры сами свяжутся с вами</p>
         </div>
 
         {/* How it works */}
-        <div className="bg-slate-900 rounded-2xl p-6 mb-10">
-          <h2 className="text-base font-semibold text-white mb-6">Как это работает</h2>
+        <div className="bg-surface rounded-2xl p-6 mb-10">
+          <h2 className="text-base font-semibold text-ink mb-6">Как это работает</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 relative">
             {HOW_IT_WORKS.map((step, i) => (
               <div key={i} className="flex flex-col items-start gap-4 relative">
                 {/* Arrow between steps */}
                 {i < HOW_IT_WORKS.length - 1 && (
-                  <div className="hidden sm:block absolute top-8 left-full w-full h-0.5 border-t border-dashed border-slate-700 z-0" style={{ width: 'calc(100% - 4rem)', left: '4.5rem' }} />
+                  <div className="hidden sm:block absolute top-8 left-full w-full h-0.5 border-t border-dashed border-line z-0" style={{ width: 'calc(100% - 4rem)', left: '4.5rem' }} />
                 )}
                 <div className="relative z-10">
-                  <div className="w-16 h-16 rounded-2xl border-2 border-emerald-500 flex items-center justify-center bg-slate-950 mb-1">
-                    <step.icon className="w-9 h-9 text-emerald-400" />
+                  <div className="w-16 h-16 rounded-2xl border-2 border-emerald-500 flex items-center justify-center bg-page mb-1">
+                    <step.icon className="w-9 h-9 text-brand-text" />
                   </div>
                   <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-emerald-500 text-white text-sm flex items-center justify-center font-bold leading-none">{step.num}</span>
                 </div>
                 <div>
-                  <p className="font-bold text-white text-base">{step.title}</p>
-                  <p className="text-sm text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
+                  <p className="font-bold text-ink text-base">{step.title}</p>
+                  <p className="text-sm text-ink-3 mt-1 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -145,32 +145,32 @@ export default function GetOffers() {
 
         {/* Listings header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between mb-5">
-          <h2 className="text-lg font-bold text-white">{t('consignment.listings')}</h2>
+          <h2 className="text-lg font-bold text-ink">{t('consignment.listings')}</h2>
           <div className="flex items-center gap-3">
             {/* Sort */}
             <div className="relative">
               <select
                 value={sortBy}
                 onChange={e => { setSortBy(e.target.value); setPage(1); }}
-                className="appearance-none bg-slate-800 border border-slate-700 text-white text-sm rounded-xl pl-4 pr-8 py-2 outline-none cursor-pointer"
+                className="appearance-none bg-raised border border-line text-ink text-sm rounded-xl pl-4 pr-8 py-2 outline-none cursor-pointer"
               >
                 <option value="newest">Сначала новые</option>
                 <option value="price_asc">Цена: по возрастанию</option>
                 <option value="price_desc">Цена: по убыванию</option>
               </select>
-              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3 pointer-events-none" />
             </div>
             {/* View toggle */}
-            <div className="flex gap-1 bg-slate-800 rounded-xl p-1">
+            <div className="flex gap-1 bg-raised rounded-xl p-1">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-slate-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`p-1.5 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-slate-600 text-ink' : 'text-ink-3 hover:text-ink'}`}
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-1.5 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-slate-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`p-1.5 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-slate-600 text-ink' : 'text-ink-3 hover:text-ink'}`}
               >
                 <List className="w-4 h-4" />
               </button>
@@ -180,9 +180,9 @@ export default function GetOffers() {
 
         {/* Cars grid */}
         {isLoading ? (
-          <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+          <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
         ) : displayed.length === 0 ? (
-          <div className="text-center py-20 text-slate-400">{t('consignment.empty')}</div>
+          <div className="text-center py-20 text-ink-3">{t('consignment.empty')}</div>
         ) : (
           <>
             <div className={viewMode === 'grid'
@@ -236,16 +236,16 @@ function CarCard({ car, viewMode }) {
 
   if (viewMode === 'list') {
     return (
-      <Link to={getCarDetailsPath(car)} className="group bg-slate-900 rounded-2xl overflow-hidden flex gap-4 hover:ring-1 hover:ring-emerald-500 transition-all p-3">
-        <div className="w-36 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-slate-800">
+      <Link to={getCarDetailsPath(car)} className="group bg-surface rounded-2xl overflow-hidden flex gap-4 hover:ring-1 hover:ring-emerald-500 transition-all p-3">
+        <div className="w-36 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-raised">
           {image
             ? <img src={image} alt={car.title} className="w-full h-full object-cover transition-transform duration-300" />
             : <div className="w-full h-full flex items-center justify-center text-slate-600"><Car className="w-6 h-6" /></div>
           }
         </div>
         <div className="flex-1 py-1">
-          <h3 className="font-bold text-white text-sm mb-1">{car.title}</h3>
-          {car.price && <p className="text-emerald-400 font-bold text-base mb-2">{car.price.toLocaleString('ru-RU')} €</p>}
+          <h3 className="font-bold text-ink text-sm mb-1">{car.title}</h3>
+          {car.price && <p className="text-brand-text font-bold text-base mb-2">{car.price.toLocaleString('ru-RU')} €</p>}
           <div className="flex flex-wrap gap-1.5">
             {car.year && <Chip icon={Calendar}>{car.year}</Chip>}
             {car.mileage && <Chip icon={Gauge}>{car.mileage.toLocaleString('ru-RU')} км</Chip>}
@@ -258,9 +258,9 @@ function CarCard({ car, viewMode }) {
   }
 
   return (
-    <Link to={getCarDetailsPath(car)} className="group bg-slate-900 rounded-2xl overflow-hidden hover:ring-1 hover:ring-emerald-500 transition-all duration-200">
+    <Link to={getCarDetailsPath(car)} className="group bg-surface rounded-2xl overflow-hidden hover:ring-1 hover:ring-emerald-500 transition-all duration-200">
       {/* Image */}
-      <div className="relative overflow-hidden bg-slate-800" style={{ height: '180px' }}>
+      <div className="relative overflow-hidden bg-raised" style={{ height: '180px' }}>
         {image
           ? <img src={image} alt={car.title} className="w-full h-full object-cover transition-transform duration-300" />
           : <div className="w-full h-full flex items-center justify-center text-slate-600"><Car className="w-8 h-8" /></div>
@@ -275,9 +275,9 @@ function CarCard({ car, viewMode }) {
 
       {/* Info */}
       <div className="p-4">
-        <h3 className="font-bold text-white text-sm leading-tight mb-1">{car.title}</h3>
+        <h3 className="font-bold text-ink text-sm leading-tight mb-1">{car.title}</h3>
         {car.price && (
-          <p className="text-emerald-400 font-bold text-base mb-3">{car.price.toLocaleString('ru-RU')} €</p>
+          <p className="text-brand-text font-bold text-base mb-3">{car.price.toLocaleString('ru-RU')} €</p>
         )}
 
         {/* Specs */}
@@ -290,7 +290,7 @@ function CarCard({ car, viewMode }) {
 
         {/* Location */}
         {(car.location || car.country) && (
-          <div className="flex items-center gap-1 text-xs text-slate-500">
+          <div className="flex items-center gap-1 text-xs text-ink-3">
             <MapPin className="w-3 h-3 flex-shrink-0" />
             <span className="truncate">{[car.location, car.country].filter(Boolean).join(', ')}</span>
           </div>
@@ -302,7 +302,7 @@ function CarCard({ car, viewMode }) {
 
 function Chip({ icon: Icon, children }) {
   return (
-    <span className="flex items-center gap-1 text-xs text-slate-400 bg-slate-800 rounded-lg px-2 py-1">
+    <span className="flex items-center gap-1 text-xs text-ink-3 bg-raised rounded-lg px-2 py-1">
       <Icon className="w-3 h-3" />{children}
     </span>
   );

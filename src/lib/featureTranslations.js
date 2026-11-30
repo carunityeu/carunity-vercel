@@ -182,3 +182,11 @@ export const NOV30_TEXTS = {
   'priceRef.topFeatures': [['Место в ленте «Топ объявления» на главной', 'Попадание в Топ-каталог по кнопке «Все»'], ['A place in the “Top listings” row on the home page', 'Listed in the Top catalog behind the “All” button'], ['Koht avalehe reas „Top kuulutused“', 'Nähtav Top-kataloogis nupu „Kõik“ all'], ['Vieta sākumlapas rindā “Top sludinājumi”', 'Redzams Top katalogā pēc pogas “Visi”'], ['Vieta pradžios juostoje „Top skelbimai“', 'Rodomas Top kataloge paspaudus „Visi“']],
   'advertising_info.tile_promotion_title': ['Продвижение объявлений', 'Listing promotion', 'Kuulutuste esiletõstmine', 'Sludinājumu reklamēšana', 'Skelbimų reklamavimas'],
 };
+
+export const THEME_TEXTS = {
+  'theme.title': ['Тема', 'Theme', 'Teema', 'Tēma', 'Tema'],
+  'theme.system': ['Как на устройстве', 'Same as device', 'Nagu seadmes', 'Kā ierīcē', 'Kaip įrenginyje'],
+  'theme.system_short': ['Авто', 'Auto', 'Auto', 'Auto', 'Auto'],
+  'theme.light': ['Светлая', 'Light', 'Hele', 'Gaiša', 'Šviesi'],
+  'theme.dark': ['Тёмная', 'Dark', 'Tume', 'Tumša', 'Tamsi'],
+};

@@ -10,13 +10,13 @@ export default function DiscountTag({ label, electric = false, story = false }) 
       <svg
         viewBox="0 0 390 120"
         preserveAspectRatio="none"
-        className={`absolute inset-0 w-full h-full ${electric ? 'text-[#465A90]' : 'text-emerald-500'}`}
+        className={`absolute inset-0 w-full h-full ${electric ? 'text-[#465A90]' : 'text-brand-text'}`}
         aria-hidden="true"
       >
         <path d={TAG_PATH} fill="currentColor" />
       </svg>
       <span className={story ? 'absolute left-[9%] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-card' : 'absolute left-[9%] top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-white dark:bg-slate-900'} />
-      <span data-story-text={story ? '' : undefined} className={story ? 'relative text-[30px] font-bold leading-none text-white whitespace-nowrap' : 'relative text-[10px] sm:text-[11px] font-bold leading-none text-white whitespace-nowrap'}>
+      <span data-story-text={story ? '' : undefined} className={story ? 'relative text-[30px] font-bold leading-none text-ink whitespace-nowrap' : 'relative text-[10px] sm:text-[11px] font-bold leading-none text-ink whitespace-nowrap'}>
         {label}
       </span>
     </span>

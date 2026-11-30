@@ -37,7 +37,7 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
                   {dealer.logo ? (
                     <img src={dealer.logo} alt={dealer.name} className="h-10 object-contain flex-shrink-0" />
                   ) : (
-                    <Building2 className="w-6 h-6 text-slate-400 flex-shrink-0" />
+                    <Building2 className="w-6 h-6 text-ink-3 flex-shrink-0" />
                   )}
                   <div className="min-w-0">
                     <p className="text-base font-bold text-slate-900 dark:text-white leading-tight">{dealer.name}</p>
@@ -62,20 +62,20 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
                 <div className="space-y-1.5 text-sm mt-1">
                   {dealer.address && (
                     <div className="flex gap-2">
-                      <span className="text-slate-500 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_address', 'Адрес')}:</span>
+                      <span className="text-ink-3 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_address', 'Адрес')}:</span>
                       <span className="text-slate-800 dark:text-slate-200">{translateAddressText(t, dealer.address)}</span>
                     </div>
                   )}
                   {dealer.city && (!dealer.address || !dealer.address.toLowerCase().includes(dealer.city.toLowerCase())) && (
                     <div className="flex gap-2">
-                      <span className="text-slate-500 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_city', 'Город')}:</span>
+                      <span className="text-ink-3 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_city', 'Город')}:</span>
                       <span className="text-slate-800 dark:text-slate-200">{translateCity(t, dealer.city) || dealer.city}</span>
                     </div>
                   )}
 
                   {dealer.phone && (
                     <div className="flex gap-2 items-center">
-                      <span className="text-slate-500 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_phone', 'Телефон')}:</span>
+                      <span className="text-ink-3 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_phone', 'Телефон')}:</span>
                       {phoneRevealed ? (
                         <a href={`tel:${dealer.phone}`} className="text-emerald-600 dark:text-emerald-400 hover:underline">{dealer.phone}</a>
                       ) : (
@@ -88,7 +88,7 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
 
                   {dealer.email && (
                     <div className="flex gap-2 items-center">
-                      <span className="text-slate-500 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_email', 'Эл. почта')}:</span>
+                      <span className="text-ink-3 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_email', 'Эл. почта')}:</span>
                       {emailRevealed ? (
                         <a href={`mailto:${dealer.email}`} className="text-emerald-600 dark:text-emerald-400 hover:underline truncate">{dealer.email}</a>
                       ) : (
@@ -101,7 +101,7 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
 
                   {dealer.website && (
                     <div className="flex gap-2">
-                      <span className="text-slate-500 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_website', 'Веб-сайт')}:</span>
+                      <span className="text-ink-3 dark:text-slate-400 min-w-[80px] shrink-0">{t('car.seller_website', 'Веб-сайт')}:</span>
                       <a
                         href={dealer.website.startsWith('http') ? dealer.website : `https://${dealer.website}`}
                         target="_blank"
@@ -135,14 +135,14 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
                   {dealer.contact_person_photo ? (
                     <img src={dealer.contact_person_photo} alt={dealer.contact_person} className="w-full h-full object-cover" />
                   ) : (
-                    <User className="w-8 h-8 text-slate-400" />
+                    <User className="w-8 h-8 text-ink-3" />
                   )}
                 </div>
 
                 {/* Name + role — left */}
                 <div className="flex-1 min-w-0 text-center sm:text-left">
                   <p className="font-bold text-slate-900 dark:text-white text-base leading-tight">{dealer.contact_person}</p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-sm text-ink-3 dark:text-slate-400 mt-0.5">
                     {translateRole(t, dealer.contact_person_role) || t('car.seller_consultant', 'Консультант')}
                   </p>
                 </div>
@@ -168,7 +168,7 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
                       className="flex items-center gap-2.5 hover:text-emerald-600 dark:hover:text-emerald-400 group"
                     >
                       <div className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0">
-                        <Mail className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                        <Mail className="w-4 h-4 text-ink-3 dark:text-slate-400" />
                       </div>
                       <span className="text-base font-semibold text-emerald-600 dark:text-emerald-400 group-hover:underline whitespace-nowrap">
                         {dealer.contact_person_email || dealer.email}
@@ -191,7 +191,7 @@ export default function SellerContactBlock({ car, dealer, user, onWriteSeller })
                   {t('car.private_label', 'Частный продавец')}
                 </p>
                 {car.location && (
-                  <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                  <p className="text-sm text-ink-3 dark:text-slate-400 flex items-center gap-1 mt-0.5">
                     <MapPin className="w-3.5 h-3.5" />
                     {translateCity(t, car.location) || car.location}
                   </p>

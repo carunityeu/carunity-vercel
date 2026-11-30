@@ -171,7 +171,7 @@ export default function Catalog() {
         'flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-medium transition-colors disabled:opacity-50',
         searchSaved
           ? 'bg-emerald-500 text-white'
-          : 'text-slate-500 hover:bg-slate-200 hover:text-emerald-600 dark:hover:bg-slate-700 dark:hover:text-emerald-400'
+          : 'text-ink-3 hover:bg-slate-200 hover:text-emerald-600 dark:hover:bg-slate-700 dark:hover:text-emerald-400'
       )}
     >
       {searchSavePending ? <Loader2 className="h-4 w-4 animate-spin" /> : searchSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
@@ -238,7 +238,7 @@ export default function Catalog() {
             <Button 
               variant="ghost" 
               size="sm" 
-              className="text-slate-500 h-6 px-2"
+              className="text-ink-3 h-6 px-2"
               onClick={() => { setFilters({ priceRange: [0, 200000], powerRange: [0, 400] }); setExtFilters({ ...DEFAULT_EXTENDED }); }}
             >
               {t('catalog.reset_all')}
@@ -277,10 +277,10 @@ export default function Catalog() {
             ) : cars.length === 0 ? (
               <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
                 <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <SlidersHorizontal className="w-8 h-8 text-slate-400" />
+                  <SlidersHorizontal className="w-8 h-8 text-ink-3" />
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{t('catalog.not_found_title')}</h3>
-                <p className="text-slate-500 dark:text-slate-400 mb-6">{t('catalog.not_found_desc')}</p>
+                <p className="text-ink-3 dark:text-slate-400 mb-6">{t('catalog.not_found_desc')}</p>
                 <Button onClick={() => { setFilters({}); setExtFilters({ ...DEFAULT_EXTENDED }); }}>{t('catalog.reset_filters')}</Button>
               </div>
             ) : (

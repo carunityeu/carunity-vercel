@@ -64,15 +64,15 @@ export default function MotorcycleModelDetails() {
 
   if (isLoading) return (
     <div className="min-h-screen flex items-center justify-center">
-      <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+      <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
     </div>
   );
 
   if (!model) return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
-        <Bike className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-        <p className="text-slate-500">{t('moto_details.not_found', 'Модель не найдена')}</p>
+        <Bike className="w-16 h-16 text-ink-2 mx-auto mb-4" />
+        <p className="text-ink-3">{t('moto_details.not_found', 'Модель не найдена')}</p>
         <Link to="/MotorcycleBrands"><Button className="mt-4">{t('moto_details.to_brands', 'К маркам мотоциклов')}</Button></Link>
       </div>
     </div>
@@ -111,7 +111,7 @@ export default function MotorcycleModelDetails() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex items-center gap-2 text-sm text-slate-400 mb-6 flex-wrap">
+        <div className="flex items-center gap-2 text-sm text-ink-3 mb-6 flex-wrap">
           <Link to="/MotorcycleBrands" className="hover:text-emerald-600 transition-colors">{t('moto_details.breadcrumb_brands', 'Марки мотоциклов')}</Link>
           <ChevronRight className="w-4 h-4" />
           <Link to={`/MotorcycleModels?brand=${encodeURIComponent(model.brand)}`} className="hover:text-emerald-600 transition-colors">{model.brand}</Link>
@@ -121,7 +121,7 @@ export default function MotorcycleModelDetails() {
 
         <button
           onClick={() => window.history.back()}
-          className="flex items-center gap-1.5 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-4"
+          className="flex items-center gap-1.5 text-ink-3 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-4"
         >
           <ChevronLeft className="w-4 h-4" />
           {t('common.back', 'Назад')}
@@ -133,7 +133,7 @@ export default function MotorcycleModelDetails() {
               {model.title}
             </h1>
             {model.year_start && (
-              <p className="text-slate-400 mt-1 flex items-center gap-1.5">
+              <p className="text-ink-3 mt-1 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
                 {model.year_start}{model.year_end && model.year_end !== model.year_start ? ` — ${model.year_end}` : ''}
                 {model.category && <span className="ml-2 text-emerald-600 dark:text-emerald-400">· {model.category}</span>}
@@ -142,8 +142,8 @@ export default function MotorcycleModelDetails() {
           </div>
           {model.rating > 0 && (
             <div className="bg-slate-900 dark:bg-slate-800 rounded-2xl px-4 py-3 text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-wide mb-1">{t('moto_details.bikez_rating', 'Bikez рейтинг')}</p>
-              <p className="text-2xl font-bold text-white">{model.rating.toFixed(1)}<span className="text-sm text-slate-400">/5</span></p>
+              <p className="text-xs text-ink-3 uppercase tracking-wide mb-1">{t('moto_details.bikez_rating', 'Bikez рейтинг')}</p>
+              <p className="text-2xl font-bold text-ink">{model.rating.toFixed(1)}<span className="text-sm text-ink-3">/5</span></p>
             </div>
           )}
         </div>
@@ -153,11 +153,11 @@ export default function MotorcycleModelDetails() {
           {specs.filter(s => s.value && s.value > 0).map((spec, i) => (
             <div key={i} className="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
               <div className="flex items-center gap-2 mb-1">
-                <spec.icon className="w-4 h-4 text-emerald-500" />
-                <span className="text-xs text-slate-500 dark:text-slate-400">{spec.label}</span>
+                <spec.icon className="w-4 h-4 text-brand-text" />
+                <span className="text-xs text-ink-3 dark:text-slate-400">{spec.label}</span>
               </div>
               <p className="text-lg font-bold text-slate-900 dark:text-white">
-                {spec.value} <span className="text-sm font-normal text-slate-400">{spec.unit}</span>
+                {spec.value} <span className="text-sm font-normal text-ink-3">{spec.unit}</span>
               </p>
             </div>
           ))}
@@ -166,13 +166,13 @@ export default function MotorcycleModelDetails() {
         {/* Detailed specs */}
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 mb-6">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-emerald-500" />
+            <Wrench className="w-5 h-5 text-brand-text" />
             {t('moto_details.tech_specs', 'Технические характеристики')}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
             {textSpecs.map((spec, i) => (
               <div key={i} className="flex justify-between items-start gap-2 py-2 border-b border-slate-100 dark:border-slate-700/50">
-                <span className="text-sm text-slate-500 dark:text-slate-400 flex-shrink-0">{spec.label}</span>
+                <span className="text-sm text-ink-3 dark:text-slate-400 flex-shrink-0">{spec.label}</span>
                 <span className="text-sm font-medium text-slate-900 dark:text-white text-right">{spec.value}</span>
               </div>
             ))}
@@ -188,7 +188,7 @@ export default function MotorcycleModelDetails() {
                   {t('moto_details.user_rating', 'Оценка пользователей')} — {model.user_rating.toFixed(1)} / 10
                 </p>
                 {model.rating_votes > 0 && (
-                  <p className="text-slate-400 text-sm mt-1">
+                  <p className="text-ink-3 text-sm mt-1">
                     {t('moto_details.votes', 'На основе')} {model.rating_votes} {t('moto_details.votes_suffix', 'голосов')}
                   </p>
                 )}
@@ -253,8 +253,8 @@ export default function MotorcycleModelDetails() {
                     {m.title}
                   </h3>
                   {m.category && <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">{m.category}</p>}
-                  {m.year_start && <p className="text-xs text-slate-400 mt-1">{m.year_start}{m.year_end && m.year_end !== m.year_start ? ` — ${m.year_end}` : ''}</p>}
-                  <div className="flex gap-3 mt-2 text-xs text-slate-500 dark:text-slate-400">
+                  {m.year_start && <p className="text-xs text-ink-3 mt-1">{m.year_start}{m.year_end && m.year_end !== m.year_start ? ` — ${m.year_end}` : ''}</p>}
+                  <div className="flex gap-3 mt-2 text-xs text-ink-3 dark:text-slate-400">
                     {m.displacement_cc > 0 && <span>{Math.round(m.displacement_cc)} {t('moto_specs.cc', 'куб.см')}</span>}
                     {m.power_hp > 0 && <span>{Math.round(m.power_hp)} {t('moto_specs.hp', 'л.с.')}</span>}
                   </div>

@@ -42,15 +42,15 @@ export default function Rental() {
       <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
           <div className="max-w-2xl">
-            <Badge className="mb-6 bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
+            <Badge className="mb-6 bg-emerald-500/20 text-brand-text border-emerald-500/30">
               <Car className="w-3 h-3 mr-1" />
               Аренда автомобилей
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               Арендуйте автомобиль<br />
-              <span className="text-emerald-400">просто и выгодно</span>
+              <span className="text-brand-text">просто и выгодно</span>
             </h1>
-            <p className="text-lg text-slate-300 mb-8">
+            <p className="text-lg text-ink-2 mb-8">
               Широкий выбор автомобилей для любых целей. Прозрачные цены, 
               никаких скрытых платежей. Доставка по всей Балтии.
             </p>
@@ -83,7 +83,7 @@ export default function Rental() {
               <div className="text-4xl mb-3">{cat.icon}</div>
               <h3 className="font-semibold text-slate-900 dark:text-white">{cat.name}</h3>
               <p className="text-emerald-600 dark:text-emerald-400 font-medium text-sm mt-1">{cat.price}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">{cat.description}</p>
+              <p className="text-xs text-ink-3 dark:text-slate-400 mt-2">{cat.description}</p>
             </motion.div>
           )}
         </div>
@@ -93,7 +93,7 @@ export default function Rental() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Почему арендовать у нас?</h2>
-          <p className="text-slate-500 dark:text-slate-400">Лучшие условия аренды в Балтии</p>
+          <p className="text-ink-3 dark:text-slate-400">Лучшие условия аренды в Балтии</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -103,7 +103,7 @@ export default function Rental() {
                 <benefit.icon className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{benefit.title}</h3>
-              <p className="text-slate-500 dark:text-slate-400">{benefit.description}</p>
+              <p className="text-ink-3 dark:text-slate-400">{benefit.description}</p>
             </div>
           )}
         </div>
@@ -127,7 +127,7 @@ export default function Rental() {
                   {item.step}
                 </div>
                 <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h3>
-                <p className="text-slate-500 dark:text-slate-400">{item.description}</p>
+                <p className="text-ink-3 dark:text-slate-400">{item.description}</p>
               </div>
             )}
           </div>
@@ -137,7 +137,7 @@ export default function Rental() {
       {/* CTA */}
       <div className="bg-emerald-500 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold text-ink mb-4">
             Хотите стать партнёром?
           </h2>
           <p className="text-emerald-100 mb-8">

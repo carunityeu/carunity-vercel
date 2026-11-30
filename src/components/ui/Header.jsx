@@ -91,7 +91,7 @@ export default function Header() {
     <header className="relative w-full border-b border-line bg-surface">
       <Container className="flex items-center gap-3 sm:gap-5 lg:gap-8" style={{ height: 'var(--cu-header-row)' }}>
         <Link to="/" className="flex-shrink-0" aria-label="CarUnity">
-          <img src={LOGO_URL} alt="CarUnity" className="h-7 w-auto sm:h-8" />
+          <img src={LOGO_URL} alt="CarUnity" className="cu-logo h-7 w-auto sm:h-8" />
         </Link>
 
         {/* Search in the bar from sm; phones search from the home page and the catalog */}
@@ -107,7 +107,7 @@ export default function Header() {
 
         <div className="ml-auto flex flex-shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden lg:block">
-            <LanguageSwitcherDropdown placement="bottom" />
+            <LanguageSwitcherDropdown placement="bottom" withTheme />
           </div>
           <PostAdButton user={user} />
           {compact ? (

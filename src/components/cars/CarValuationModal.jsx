@@ -135,14 +135,14 @@ export default function CarValuationModal({ open, onOpenChange }) {
                 <img src={result.car.images[0]} alt={result.car.title} className="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
               ) : (
                 <div className="w-16 h-16 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0">
-                  <Car className="w-6 h-6 text-slate-400" />
+                  <Car className="w-6 h-6 text-ink-3" />
                 </div>
               )}
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
                   {result.car.brand} {result.car.model}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-ink-3 dark:text-slate-400">
                   {result.car.year}
                   {result.car.license_plate && ` • ${result.car.license_plate}`}
                 </p>
@@ -158,7 +158,7 @@ export default function CarValuationModal({ open, onOpenChange }) {
                 <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">
                   {formatPrice(result.avgPrice)}
                 </p>
-                <div className="flex items-center gap-2 mt-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 mt-2 text-xs text-ink-3 dark:text-slate-400">
                   <span>{formatPrice(result.minPrice)} – {formatPrice(result.maxPrice)}</span>
                   <span className="text-slate-300 dark:text-slate-600">•</span>
                   <span>{t('valuation.based_on', { count: result.similarCount })}</span>
@@ -166,7 +166,7 @@ export default function CarValuationModal({ open, onOpenChange }) {
               </div>
             ) : (
               <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-                <p className="text-sm text-slate-500 dark:text-slate-400">{t('valuation.no_similar')}</p>
+                <p className="text-sm text-ink-3 dark:text-slate-400">{t('valuation.no_similar')}</p>
                 {result.car.price > 0 && (
                   <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-2">
                     {formatPrice(result.car.price)}
@@ -178,7 +178,7 @@ export default function CarValuationModal({ open, onOpenChange }) {
             {/* Listed price (if car is active) */}
             {result.car.status === 'active' && result.car.price > 0 && (
               <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-                <span className="text-sm text-slate-500 dark:text-slate-400">{t('valuation.listed_price')}</span>
+                <span className="text-sm text-ink-3 dark:text-slate-400">{t('valuation.listed_price')}</span>
                 <span className="text-sm font-bold text-slate-900 dark:text-white">{formatPrice(result.car.price)}</span>
               </div>
             )}

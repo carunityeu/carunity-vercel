@@ -11,7 +11,7 @@ export default function CollapsibleSection({ title, children, defaultOpen = true
         className="w-full flex items-center justify-between py-3.5 px-1 text-left"
       >
         <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
-        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-4 h-4 text-ink-3 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && <div className="pb-4 space-y-3">{children}</div>}
     </div>

@@ -53,7 +53,7 @@ export default function QuickAccessPanel() {
         {/* Banner: same height as the square buttons on desktop */}
         <div className="relative w-full h-[112px] sm:h-[120px] lg:flex-1 lg:w-auto lg:min-w-0 lg:h-24 xl:h-28">
           {/* Outer container: no rounding */}
-          <div className="relative h-full overflow-hidden bg-slate-950">
+          <div className="relative h-full overflow-hidden bg-page">
             {/* Inner card with rounded corners */}
             <div
               className="flex w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden"

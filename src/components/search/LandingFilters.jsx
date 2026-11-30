@@ -276,7 +276,7 @@ export default function LandingFilters({
       {/* Price range */}
       <div className="bg-slate-100 dark:bg-slate-900 rounded-xl px-3 pt-2.5 pb-3">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('home.price_label', 'Цена')}</span>
+          <span className="text-xs font-medium text-ink-3 dark:text-slate-400">{t('home.price_label', 'Цена')}</span>
           <button type="button" onClick={() => setUsePriceSlider(!usePriceSlider)} className="text-xs text-emerald-600 hover:text-emerald-700 underline">
             {usePriceSlider ? t('home.enter_manually', 'Ввести вручную') : t('home.use_slider', 'Ползунок')}
           </button>
@@ -300,7 +300,7 @@ export default function LandingFilters({
       {!hidePower && (
       <div className="bg-slate-100 dark:bg-slate-900 rounded-xl px-3 pt-2.5 pb-3">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('home.power_label', 'Мощность')}</span>
+          <span className="text-xs font-medium text-ink-3 dark:text-slate-400">{t('home.power_label', 'Мощность')}</span>
           <button type="button" onClick={() => setUsePowerSlider(!usePowerSlider)} className="text-xs text-emerald-600 hover:text-emerald-700 underline">
             {usePowerSlider ? t('home.enter_manually', 'Ввести вручную') : t('home.use_slider', 'Ползунок')}
           </button>

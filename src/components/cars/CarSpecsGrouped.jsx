@@ -20,8 +20,8 @@ function SpecRow({ label, value }) {
   if (!value && value !== 0) return null;
   return (
     <div className="flex justify-between items-start py-1.5">
-      <span className="text-sm text-slate-400 pr-4">{label}</span>
-      <span className="text-sm font-bold text-white text-right">{value}</span>
+      <span className="text-sm text-ink-3 pr-4">{label}</span>
+      <span className="text-sm font-bold text-ink text-right">{value}</span>
     </div>
   );
 }
@@ -31,7 +31,7 @@ function SpecGroup({ title, rows }) {
   if (filled.length === 0) return null;
   return (
     <div className="mb-6">
-      <h3 className="text-sm font-bold text-white mb-2">{title}</h3>
+      <h3 className="text-sm font-bold text-ink mb-2">{title}</h3>
       <div>
         {filled.map((row, i) => (
           <SpecRow key={i} label={row.label} value={row.value} />
@@ -160,7 +160,7 @@ export default function CarSpecsGrouped({ car, plateRevealed, onRevealPlate }) {
             <div className="mb-6">
               <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">{t('car.specs_documents', 'Документы')}</h3>
               <div className="flex justify-between items-center py-2">
-                <span className="text-sm text-slate-500 dark:text-slate-400">{t('car.spec_plate', 'Номерной знак')}</span>
+                <span className="text-sm text-ink-3 dark:text-slate-400">{t('car.spec_plate', 'Номерной знак')}</span>
                 <span className="flex items-center gap-2">
                   <span className={`text-sm font-mono tracking-widest text-slate-900 dark:text-white ${!plateRevealed ? 'blur-sm select-none' : ''}`}>
                     {car.license_plate}
@@ -181,7 +181,7 @@ export default function CarSpecsGrouped({ car, plateRevealed, onRevealPlate }) {
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="md:hidden mt-2 w-full rounded-xl bg-slate-800 py-2.5 text-sm font-semibold text-emerald-400">
+        className="md:hidden mt-2 w-full rounded-xl bg-raised py-2.5 text-sm font-semibold text-brand-text">
         {expanded ? t('common.show_less', 'Свернуть') : t('car.show_all_specs', 'Показать все характеристики')}
       </button>
     </div>

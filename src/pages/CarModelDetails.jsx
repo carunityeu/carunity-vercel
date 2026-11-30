@@ -16,7 +16,7 @@ function RatingBadge({ rating }) {
     <div className="inline-flex flex-col items-center">
       <span className="text-xs font-bold text-slate-600 dark:text-slate-400 mb-1 uppercase tracking-wide">Оценка</span>
       <div className={`${color} rounded-xl px-4 py-2 text-center`}>
-        <span className="text-2xl font-black text-white">{rating?.toFixed(1)}/10</span>
+        <span className="text-2xl font-black text-ink">{rating?.toFixed(1)}/10</span>
       </div>
     </div>
   );
@@ -72,15 +72,15 @@ export default function CarModelDetails() {
 
   if (isLoading) return (
     <div className="min-h-screen flex items-center justify-center">
-      <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+      <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
     </div>
   );
 
   if (!modelInfo) return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
-        <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-        <p className="text-slate-500">Модель не найдена</p>
+        <Car className="w-16 h-16 text-ink-2 mx-auto mb-4" />
+        <p className="text-ink-3">Модель не найдена</p>
         <Link to={createPageUrl('Home')}><Button className="mt-4">На главную</Button></Link>
       </div>
     </div>
@@ -91,7 +91,7 @@ export default function CarModelDetails() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-slate-400 mb-6">
+        <div className="flex items-center gap-2 text-sm text-ink-3 mb-6">
           <Link to={createPageUrl('Home')} className="hover:text-emerald-600 transition-colors">Главная</Link>
           <ChevronRight className="w-4 h-4" />
           <span>{modelInfo.brand}</span>
@@ -116,11 +116,11 @@ export default function CarModelDetails() {
               />
             ) : (
               <div className="w-full aspect-[4/3] rounded-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
-                <Car className="w-16 h-16 text-slate-400" />
+                <Car className="w-16 h-16 text-ink-3" />
               </div>
             )}
             {modelInfo.body_types?.length > 0 && (
-              <p className="mt-3 text-sm text-slate-500">
+              <p className="mt-3 text-sm text-ink-3">
                 Типы кузова:{' '}
                 {modelInfo.body_types.map((bt, i) => (
                   <span key={bt}>
@@ -131,7 +131,7 @@ export default function CarModelDetails() {
               </p>
             )}
             {modelInfo.years && (
-              <p className="text-sm text-slate-400 mt-1">Годы выпуска: {modelInfo.years}</p>
+              <p className="text-sm text-ink-3 mt-1">Годы выпуска: {modelInfo.years}</p>
             )}
           </div>
 
@@ -141,11 +141,11 @@ export default function CarModelDetails() {
             {modelInfo.user_rating > 0 && (
               <div className="bg-slate-900 dark:bg-slate-800 rounded-2xl p-5 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-white text-base font-medium">
+                  <p className="text-ink text-base font-medium">
                     Общая оценка — {modelInfo.user_rating?.toFixed(1)} из 10
                   </p>
                   {modelInfo.rating_votes > 0 && (
-                    <p className="text-slate-400 text-sm mt-1">
+                    <p className="text-ink-3 text-sm mt-1">
                       На основе {modelInfo.rating_votes} голосов пользователей
                     </p>
                   )}
@@ -236,7 +236,7 @@ export default function CarModelDetails() {
                     {modelInfo.pros.map((pro, i) => (
                       <li key={i} className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
                         <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center">
-                          <span className="text-white font-bold text-sm leading-none">+</span>
+                          <span className="text-ink font-bold text-sm leading-none">+</span>
                         </span>
                         {pro}
                       </li>
@@ -251,7 +251,7 @@ export default function CarModelDetails() {
                     {modelInfo.cons.map((con, i) => (
                       <li key={i} className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
                         <span className="flex-shrink-0 w-6 h-6 rounded-full bg-red-500 flex items-center justify-center">
-                          <span className="text-white font-bold text-sm leading-none">−</span>
+                          <span className="text-ink font-bold text-sm leading-none">−</span>
                         </span>
                         {con}
                       </li>

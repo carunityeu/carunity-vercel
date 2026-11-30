@@ -30,7 +30,7 @@ export const ELECTRIC_ACCENT_ENABLED = false;
 export function energyChip() {
   return {
     icon: ENERGY_PLUG_ICON,
-    iconStyle: { mixBlendMode: 'screen' },
+    iconClass: 'mix-blend-screen', // index.css swaps it for light mode
     style: ELECTRIC_ACCENT_ENABLED ? ELECTRIC_CHIP_STYLE : undefined,
   };
 }

@@ -24,7 +24,7 @@ import { buildStoryPills, formatStoryPrice } from '@/lib/storySpecs';
 const PRIMARY_BTN =
   'inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-4 py-3 text-sm font-semibold text-slate-900 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60';
 const SECONDARY_BTN =
-  'inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-raised/60 px-4 py-3 text-sm font-medium text-ink-2 transition-colors hover:bg-raised disabled:cursor-not-allowed disabled:opacity-60';
 
 export default function StoryShareTab({ car, shareUrl }) {
   const { t, i18n } = useTranslation();
@@ -156,8 +156,8 @@ export default function StoryShareTab({ car, shareUrl }) {
   const preparing = building || busy === 'share';
 
   return (
-    <div className="space-y-4 border-t border-slate-700/50 pt-5">
-      <p className="text-center text-xs text-slate-400 sm:text-sm">{t('story.subtitle')}</p>
+    <div className="space-y-4 border-t border-line/50 pt-5">
+      <p className="text-center text-xs text-ink-3 sm:text-sm">{t('story.subtitle')}</p>
 
       <div className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-2xl border border-border bg-background">
         {imageUrl ? <img data-story-preview src={imageUrl} alt={t('story.subtitle')} className="block h-full w-full object-contain" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-label={t('story.preparing')} /></div>}
@@ -193,7 +193,7 @@ export default function StoryShareTab({ car, shareUrl }) {
       </div>
 
       {!ready && (
-        <p className="flex items-center justify-center gap-2 text-xs text-slate-500">
+        <p className="flex items-center justify-center gap-2 text-xs text-ink-3">
           <Loader2 className="w-3.5 h-3.5 animate-spin" />
           {t('story.loading_assets')}
         </p>
@@ -212,14 +212,14 @@ export default function StoryShareTab({ car, shareUrl }) {
 
       {done && (
         <div className="space-y-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-          <p className="text-xs font-medium text-emerald-300">
+          <p className="text-xs font-medium text-brand-text">
             {done === 'share' ? t('story.after_share') : t('story.after_download')}
           </p>
           <p className="text-[11px] leading-snug text-emerald-400/80">{t('story.link_sticker')}</p>
         </div>
       )}
 
-      <p className="text-xs leading-snug text-slate-500">
+      <p className="text-xs leading-snug text-ink-3">
         {canShare ? t('story.hint_mobile') : t('story.hint_desktop')}
       </p>
 

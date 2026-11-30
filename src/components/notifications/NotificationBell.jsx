@@ -17,14 +17,14 @@ const typeConfig = {
   car_favorited: { icon: Heart, color: 'text-pink-500', bg: 'bg-pink-50 dark:bg-pink-900/20' },
   saved_search_match: { icon: Search, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
   promotion_ending: { icon: Zap, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-900/20' },
-  promotion_ended: { icon: ZapOff, color: 'text-slate-500', bg: 'bg-slate-100 dark:bg-slate-800' },
-  price_drop: { icon: Tag, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+  promotion_ended: { icon: ZapOff, color: 'text-ink-3', bg: 'bg-slate-100 dark:bg-slate-800' },
+  price_drop: { icon: Tag, color: 'text-brand-text', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
   new_message: { icon: MessageSquare, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
   offer_received: { icon: Tag, color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-900/20' },
-  offer_accepted: { icon: CheckCheck, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+  offer_accepted: { icon: CheckCheck, color: 'text-brand-text', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
   view_decline: { icon: TrendingDown, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-900/20' },
-  fast_sale_match: { icon: Zap, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-  listing_expiring: { icon: Zap, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+  fast_sale_match: { icon: Zap, color: 'text-brand-text', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+  listing_expiring: { icon: Zap, color: 'text-brand-text', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
 };
 
 export default function NotificationBell({ userEmail }) {
@@ -98,7 +98,7 @@ export default function NotificationBell({ userEmail }) {
           {notifications.length === 0 ? (
             <div className="py-10 text-center">
               <Bell className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
-              <p className="text-sm text-slate-500 dark:text-slate-400">{t('notifications.empty_short')}</p>
+              <p className="text-sm text-ink-3 dark:text-slate-400">{t('notifications.empty_short')}</p>
             </div>
           ) : (
             notifications.slice(0, 6).map((n) => {
@@ -121,8 +121,8 @@ export default function NotificationBell({ userEmail }) {
                     <p className={cn("text-sm leading-tight", !n.is_read ? "font-semibold text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300")}>
                       {translatedTitle}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{translatedContent}</p>
-                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                    <p className="text-xs text-ink-3 dark:text-slate-400 mt-0.5 line-clamp-2">{translatedContent}</p>
+                    <p className="text-xs text-ink-3 dark:text-slate-500 mt-1">
                       {formatDistanceToNow(new Date(n.created_date), { addSuffix: true, locale: dateFnsLocale })}
                     </p>
                   </div>

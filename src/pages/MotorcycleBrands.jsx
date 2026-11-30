@@ -68,16 +68,16 @@ export default function MotorcycleBrands() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-6"
+          className="flex items-center gap-1.5 text-ink-3 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-6"
         >
           <ChevronLeft className="w-4 h-4" />
           {t('common.back', 'Назад')}
         </button>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
-          <Bike className="w-7 h-7 text-emerald-500" />
+          <Bike className="w-7 h-7 text-brand-text" />
           {t('moto_brands.title', 'Все марки мотоциклов')}
         </h1>
-        <p className="text-slate-500 dark:text-slate-400 mb-6">
+        <p className="text-ink-3 dark:text-slate-400 mb-6">
           {allBrands.length} {t('moto_brands.count', 'марок')}
         </p>
 
@@ -88,7 +88,7 @@ export default function MotorcycleBrands() {
         ) : (
           <>
             <div className="relative mb-6 max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
               <Input
                 placeholder={t('moto_brands.search_placeholder', 'Поиск марки...')}
                 value={search}
@@ -100,7 +100,7 @@ export default function MotorcycleBrands() {
             {selected.length > 0 && (
               <div className="sticky top-0 z-20 bg-white dark:bg-slate-950 py-3 mb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm text-slate-500 dark:text-slate-400 mr-1">
+                  <span className="text-sm text-ink-3 dark:text-slate-400 mr-1">
                     {t('moto_brands.selected', 'Выбрано')}:
                   </span>
                   {selected.map(b => (
@@ -121,7 +121,7 @@ export default function MotorcycleBrands() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="text-slate-400 h-8 px-2 text-xs"
+                    className="text-ink-3 h-8 px-2 text-xs"
                     onClick={() => setSelected([])}
                   >
                     {t('catalog.reset_all', 'Сбросить')}
@@ -147,7 +147,7 @@ export default function MotorcycleBrands() {
             <div className="space-y-8">
               {letters.map(letter => (
                 <div key={letter} id={`mletter-${letter}`}>
-                  <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 border-b border-slate-100 dark:border-slate-800 pb-1">
+                  <div className="text-xs font-bold text-ink-3 dark:text-slate-500 uppercase tracking-widest mb-3 border-b border-slate-100 dark:border-slate-800 pb-1">
                     {letter}
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1">
@@ -168,7 +168,7 @@ export default function MotorcycleBrands() {
                               ? 'bg-emerald-500 border-emerald-500'
                               : 'border-slate-300 dark:border-slate-600'
                           }`}>
-                            {isSelected && <Check className="w-3 h-3 text-white" />}
+                            {isSelected && <Check className="w-3 h-3 text-ink" />}
                           </span>
                           {formatMotoBrand(brand)}
                         </button>
@@ -180,7 +180,7 @@ export default function MotorcycleBrands() {
             </div>
 
             {filtered.length === 0 && (
-              <div className="text-center py-16 text-slate-400">{t('moto_brands.not_found', 'Марки не найдены')}</div>
+              <div className="text-center py-16 text-ink-3">{t('moto_brands.not_found', 'Марки не найдены')}</div>
             )}
           </>
         )}

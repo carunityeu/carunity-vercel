@@ -61,8 +61,8 @@ function BlockEditor({ blocks, onChange }) {
       {blocks.map((block, idx) => (
         <div key={idx} className="group relative border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900">
           <div className="absolute right-2 top-2 hidden group-hover:flex items-center gap-1 z-10 bg-white dark:bg-slate-800 rounded-lg shadow p-1">
-            <button onClick={() => moveBlock(idx, -1)} className="p-1 text-slate-400 hover:text-slate-700"><MoveUp className="w-3.5 h-3.5" /></button>
-            <button onClick={() => moveBlock(idx, 1)} className="p-1 text-slate-400 hover:text-slate-700"><MoveDown className="w-3.5 h-3.5" /></button>
+            <button onClick={() => moveBlock(idx, -1)} className="p-1 text-ink-3 hover:text-slate-700"><MoveUp className="w-3.5 h-3.5" /></button>
+            <button onClick={() => moveBlock(idx, 1)} className="p-1 text-ink-3 hover:text-slate-700"><MoveDown className="w-3.5 h-3.5" /></button>
             <button onClick={() => removeBlock(idx)} className="p-1 text-red-400 hover:text-red-600"><X className="w-3.5 h-3.5" /></button>
           </div>
 
@@ -72,7 +72,7 @@ function BlockEditor({ blocks, onChange }) {
               onChange={e => updateBlock(idx, { value: e.target.value })}
               placeholder="Введите текст..."
               rows={4}
-              className="w-full p-4 bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-slate-400 resize-y text-sm leading-relaxed focus:outline-none rounded-xl"
+              className="w-full p-4 bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-ink-3 resize-y text-sm leading-relaxed focus:outline-none rounded-xl"
             />
           ) : (
             <div className="p-4">
@@ -83,17 +83,17 @@ function BlockEditor({ blocks, onChange }) {
                     value={block.caption || ''}
                     onChange={e => updateBlock(idx, { caption: e.target.value })}
                     placeholder="Подпись к фото (необязательно)"
-                    className="w-full text-xs text-slate-500 bg-transparent border-b border-slate-200 pb-1 focus:outline-none"
+                    className="w-full text-xs text-ink-3 bg-transparent border-b border-slate-200 pb-1 focus:outline-none"
                   />
                 </div>
               ) : (
                 <label className="flex flex-col items-center justify-center h-32 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-lg cursor-pointer hover:border-emerald-500 transition-colors">
                   {uploadingIdx === idx ? (
-                    <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
+                    <Loader2 className="w-6 h-6 animate-spin text-brand-text" />
                   ) : (
                     <>
-                      <Image className="w-6 h-6 text-slate-400 mb-1" />
-                      <span className="text-xs text-slate-400">Нажмите для загрузки фото</span>
+                      <Image className="w-6 h-6 text-ink-3 mb-1" />
+                      <span className="text-xs text-ink-3">Нажмите для загрузки фото</span>
                     </>
                   )}
                   <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files[0] && uploadImage(idx, e.target.files[0])} />
@@ -103,7 +103,7 @@ function BlockEditor({ blocks, onChange }) {
           )}
 
           <div className="hidden group-hover:flex items-center gap-2 px-4 pb-2">
-            <span className="text-xs text-slate-400">Добавить после:</span>
+            <span className="text-xs text-ink-3">Добавить после:</span>
             <button onClick={() => addTextBlock(idx)} className="flex items-center gap-1 text-xs text-emerald-600 hover:text-emerald-700 border border-emerald-200 rounded px-2 py-0.5">
               <AlignLeft className="w-3 h-3" /> Текст
             </button>
@@ -272,9 +272,9 @@ export default function ArticleManagement({ user }) {
       )}
 
       {isLoading ? (
-        <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+        <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
       ) : articles.length === 0 ? (
-        <div className="p-12 text-center text-slate-400">Статей пока нет</div>
+        <div className="p-12 text-center text-ink-3">Статей пока нет</div>
       ) : (
         <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {articles.map(article => (
@@ -294,7 +294,7 @@ export default function ArticleManagement({ user }) {
                   </Badge>
                 </div>
                 {article.published_at && (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-ink-3">
                     {format(new Date(article.published_at), 'H:mm · d MMM yyyy', { locale: ru })}
                   </p>
                 )}
@@ -343,8 +343,8 @@ export default function ArticleManagement({ user }) {
               <Label>Обложка (главное фото)</Label>
               {form.cover_image && <img src={form.cover_image} className="w-full h-40 object-cover rounded-xl mb-2" alt="" />}
               <label className="flex items-center gap-2 cursor-pointer border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-4 hover:border-emerald-500 transition-colors">
-                {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Upload className="w-5 h-5 text-slate-400" />}
-                <span className="text-sm text-slate-500">{form.cover_image ? 'Заменить фото' : 'Загрузить обложку'}</span>
+                {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Upload className="w-5 h-5 text-ink-3" />}
+                <span className="text-sm text-ink-3">{form.cover_image ? 'Заменить фото' : 'Загрузить обложку'}</span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleCoverUpload} />
               </label>
             </div>
@@ -359,7 +359,7 @@ export default function ArticleManagement({ user }) {
 
             <div>
               <Label className="mb-3 block">Содержание статьи</Label>
-              <p className="text-xs text-slate-400 mb-3">Наведите на блок, чтобы добавить текст или фото после него, переместить или удалить.</p>
+              <p className="text-xs text-ink-3 mb-3">Наведите на блок, чтобы добавить текст или фото после него, переместить или удалить.</p>
               <BlockEditor blocks={form.blocks} onChange={blocks => setForm(f => ({ ...f, blocks }))} />
               {form.blocks.length > 0 && (
                 <div className="flex gap-2 mt-3">
@@ -375,7 +375,7 @@ export default function ArticleManagement({ user }) {
 
             <div className="bg-slate-50 dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
               <Label className="flex items-center gap-2 mb-2">
-                <Tag className="w-4 h-4 text-emerald-500" />
+                <Tag className="w-4 h-4 text-brand-text" />
                 Теги авто (для показа объявлений под статьёй)
               </Label>
               <div className="flex gap-2 mb-2">

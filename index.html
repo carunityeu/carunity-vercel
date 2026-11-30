@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#101014" />
+    <!-- Theme before the first paint (same rule as src/lib/theme.js): saved choice, else the device -->
+    <script>
+      (function () {
+        var pref = null;
+        try { pref = localStorage.getItem('cu_theme'); } catch (e) {}
+        var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#101014' : '#ffffff');
+      })();
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://media.base44.com/images/public/6973f00466c3a37f3d8e7e53/a1b736c55_carunityfavicon.png" />

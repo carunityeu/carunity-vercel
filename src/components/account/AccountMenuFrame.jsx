@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { LogOut } from 'lucide-react';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+import ThemeSwitch from '@/components/ThemeSwitch';
 
 export default function AccountMenuFrame({ user, hasUnread, onLogout, className, children }) {
   const { t } = useTranslation();
@@ -19,7 +20,10 @@ export default function AccountMenuFrame({ user, hasUnread, onLogout, className,
         <div className="px-2 pt-3 pb-2.5 min-w-0">
           <p className="text-xs text-muted-foreground mb-1">{t('nav.logged_in_as')}</p>
           <p className="text-sm font-medium truncate" title={user.full_name || undefined}>{user.full_name || '—'}</p>
-
+        </div>
+        <div className="px-1 pb-3">
+          <p className="mb-1.5 px-1 text-xs text-muted-foreground">{t('theme.title', 'Тема')}</p>
+          <ThemeSwitch compact />
         </div>
         <DropdownMenuItem onSelect={onLogout} className="min-h-10 w-full cursor-pointer justify-center gap-2 rounded-xl border border-foreground/70 text-foreground font-semibold focus:bg-foreground/10 focus:text-foreground">
           <LogOut className="h-4 w-4" strokeWidth={1.8} />{t('nav.logout')}

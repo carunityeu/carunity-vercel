@@ -102,7 +102,7 @@ export default function ContactSupportModal({ open, onOpenChange, initialSubject
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Mail className="w-5 h-5 text-emerald-500" />
+            <Mail className="w-5 h-5 text-brand-text" />
             {t('contact.title')}
           </DialogTitle>
         </DialogHeader>
@@ -110,10 +110,10 @@ export default function ContactSupportModal({ open, onOpenChange, initialSubject
         {sent ? (
           <div className="text-center py-8">
             <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Check className="w-8 h-8 text-emerald-500" />
+              <Check className="w-8 h-8 text-brand-text" />
             </div>
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{t('contact.sent_title')}</h3>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">{t('contact.sent_desc')}</p>
+            <p className="text-ink-3 dark:text-slate-400 text-sm mb-6">{t('contact.sent_desc')}</p>
             <Button onClick={handleClose} className="bg-emerald-500 hover:bg-emerald-600">{t('contact.close')}</Button>
           </div>
         ) : (
@@ -144,8 +144,8 @@ export default function ContactSupportModal({ open, onOpenChange, initialSubject
                     {files.map((file, i) => (
                       <div key={i} className="flex items-center justify-between bg-slate-50 dark:bg-slate-800 rounded-lg px-3 py-2 text-sm">
                         <span className="truncate text-slate-700 dark:text-slate-300 flex-1 mr-2">{file.name}</span>
-                        <span className="text-slate-400 text-xs mr-2 shrink-0">{formatSize(file.size)}</span>
-                        <button type="button" onClick={() => removeFile(i)} className="text-slate-400 hover:text-red-500 transition-colors shrink-0">
+                        <span className="text-ink-3 text-xs mr-2 shrink-0">{formatSize(file.size)}</span>
+                        <button type="button" onClick={() => removeFile(i)} className="text-ink-3 hover:text-red-500 transition-colors shrink-0">
                           <X className="w-4 h-4" />
                         </button>
                       </div>

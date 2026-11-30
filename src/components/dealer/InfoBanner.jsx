@@ -24,17 +24,17 @@ export default function InfoBanner({ titleKey, descKey, storageKey }) {
   };
 
   return (
-    <div className="flex items-start gap-3 bg-[#1b1b22] border border-[#292a32] rounded-2xl p-3 sm:p-4">
+    <div className="flex items-start gap-3 bg-surface border border-line rounded-2xl p-3 sm:p-4">
       <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-        <Info className="w-4 h-4 text-emerald-400" />
+        <Info className="w-4 h-4 text-brand-text" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-white">{t(titleKey)}</p>
-        <p className="text-xs text-slate-400 leading-relaxed mt-0.5">{t(descKey)}</p>
+        <p className="text-sm font-semibold text-ink">{t(titleKey)}</p>
+        <p className="text-xs text-ink-3 leading-relaxed mt-0.5">{t(descKey)}</p>
       </div>
       <button
         onClick={dismiss}
-        className="text-slate-500 hover:text-slate-300 flex-shrink-0 mt-0.5"
+        className="text-ink-3 hover:text-ink-2 flex-shrink-0 mt-0.5"
         aria-label={t('dealer.info_close')}
       >
         <X className="w-4 h-4" />

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 const MAX_SCALE = 5;
 const clamp = (s) => Math.min(MAX_SCALE, Math.max(1, s));
-const ROUND_BTN = 'flex items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25';
+const ROUND_BTN = 'flex items-center justify-center rounded-full bg-white/10 text-ink transition-colors hover:bg-white/25';
 
 // Full-screen viewer: wheel / buttons / double-click / pinch zoom, drag to pan, swipe to switch photos
 export default function ImageLightbox({ images, initialIndex, onClose }) {

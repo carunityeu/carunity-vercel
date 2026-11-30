@@ -317,7 +317,7 @@ export default function VehicleCatalog() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-slate-500 h-6 px-2"
+              className="text-ink-3 h-6 px-2"
               onClick={resetFilters}
             >
               {t('catalog.reset_all')}
@@ -347,15 +347,15 @@ export default function VehicleCatalog() {
           <main className="flex-1 min-w-0">
             {isLoading ? (
               <div className="flex items-center justify-center py-20">
-                <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
               </div>
             ) : filtered.length === 0 ? (
               <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
                 <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <SlidersHorizontal className="w-8 h-8 text-slate-400" />
+                  <SlidersHorizontal className="w-8 h-8 text-ink-3" />
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{t('catalog.not_found_title')}</h3>
-                <p className="text-slate-500 dark:text-slate-400 mb-6">{t('catalog.not_found_desc')}</p>
+                <p className="text-ink-3 dark:text-slate-400 mb-6">{t('catalog.not_found_desc')}</p>
                 <Button onClick={resetFilters}>{t('catalog.reset_filters')}</Button>
               </div>
             ) : (

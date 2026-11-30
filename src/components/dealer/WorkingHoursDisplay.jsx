@@ -73,12 +73,12 @@ export default function WorkingHoursDisplay({ value }) {
             {isOpenNow ? t('dealer.hours_open') : t('dealer.hours_closed')}
           </span>
           {isOpenNow && (
-            <span className="text-sm text-slate-500 dark:text-slate-400">
+            <span className="text-sm text-ink-3 dark:text-slate-400">
               {t('dealer.working_hours_until')} {todayEntry.close}
             </span>
           )}
         </div>
-        <span className="text-slate-400 group-hover:text-slate-600 transition-colors">
+        <span className="text-ink-3 group-hover:text-slate-600 transition-colors">
           {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </span>
       </button>
@@ -96,10 +96,10 @@ export default function WorkingHoursDisplay({ value }) {
               >
                 <span className={`font-medium w-28 flex-shrink-0 ${isToday ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}`}>
                   {t(`dealer.${DAY_KEYS[i]}`)}
-                  {isToday && <span className="ml-1 text-xs text-emerald-500">({t('dealer.working_hours_today')})</span>}
+                  {isToday && <span className="ml-1 text-xs text-brand-text">({t('dealer.working_hours_today')})</span>}
                 </span>
                 {h.closed ? (
-                  <span className="text-slate-400">{t('dealer.hours_closed')}</span>
+                  <span className="text-ink-3">{t('dealer.hours_closed')}</span>
                 ) : (
                   <span className={isToday ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : 'text-slate-600 dark:text-slate-300'}>
                     {h.open} – {h.close}

@@ -43,7 +43,7 @@ export function TextField({ label, value, onChange, placeholder, type = 'text', 
 
 export function Chip({ active, onClick, children, className }) {
   return (
-    <button type="button" onClick={onClick} className={cn('min-h-8 px-2.5 rounded-md border text-xs flex items-center justify-center gap-1.5 transition-colors', active ? 'border-emerald-500 bg-emerald-500/10 text-white' : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-600', className)}>
+    <button type="button" onClick={onClick} className={cn('min-h-8 px-2.5 rounded-md border text-xs flex items-center justify-center gap-1.5 transition-colors', active ? 'border-emerald-500 bg-emerald-500/10 text-white' : 'border-line bg-raised text-ink-2 hover:border-slate-600', className)}>
       {children}
     </button>
   );

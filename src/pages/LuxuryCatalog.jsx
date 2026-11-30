@@ -218,7 +218,7 @@ export default function LuxuryCatalog() {
           <SheetHeader className="p-4 border-b">
             <div className="flex items-center justify-between w-full">
               <SheetTitle>{t('catalog.filters')}</SheetTitle>
-              <button onClick={handleSaveSearch} className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400" title={t('catalog.save_search')}>
+              <button onClick={handleSaveSearch} className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-ink-3 hover:text-emerald-600 dark:hover:text-emerald-400" title={t('catalog.save_search')}>
                 <Bookmark className="w-4 h-4" />
               </button>
             </div>
@@ -270,7 +270,7 @@ export default function LuxuryCatalog() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-slate-500 h-6 px-2"
+              className="text-ink-3 h-6 px-2"
               onClick={resetFilters}
             >
               {t('catalog.reset_all')}
@@ -284,7 +284,7 @@ export default function LuxuryCatalog() {
             <DraggableFilterPanel
               storageKey="luxury-filters"
               headerExtra={
-                <button onClick={handleSaveSearch} className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400" title={t('catalog.save_search')}>
+                <button onClick={handleSaveSearch} className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-ink-3 hover:text-emerald-600 dark:hover:text-emerald-400" title={t('catalog.save_search')}>
                   <Bookmark className="w-3.5 h-3.5" />
                 </button>
               }
@@ -307,15 +307,15 @@ export default function LuxuryCatalog() {
           <main className="flex-1 min-w-0">
             {isLoading ? (
               <div className="flex items-center justify-center py-20">
-                <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
               </div>
             ) : filtered.length === 0 ? (
               <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
                 <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Heart className="w-8 h-8 text-slate-400" />
+                  <Heart className="w-8 h-8 text-ink-3" />
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{t('catalog.not_found_title')}</h3>
-                <p className="text-slate-500 dark:text-slate-400 mb-6">{t('catalog.not_found_desc')}</p>
+                <p className="text-ink-3 dark:text-slate-400 mb-6">{t('catalog.not_found_desc')}</p>
                 <Button onClick={resetFilters}>{t('catalog.reset_filters')}</Button>
               </div>
             ) : (

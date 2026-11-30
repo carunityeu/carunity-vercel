@@ -52,7 +52,7 @@ export default function Tip({ children, content, className }) {
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             sideOffset={6}
-            className="max-w-[260px] sm:max-w-[300px] text-xs leading-relaxed p-3 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl shadow-2xl z-50 animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
+            className="max-w-[260px] sm:max-w-[300px] text-xs leading-relaxed p-3 bg-raised border border-line text-ink-2 rounded-xl shadow-2xl z-50 animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
           >
             {content}
           </TooltipPrimitive.Content>

@@ -22,32 +22,32 @@ export default function CompareBar() {
         exit={{ y: 120, opacity: 0 }}
         className="w-full sm:max-w-[640px] lg:max-w-[760px]"
       >
-        <div className="bg-slate-900/90 backdrop-blur-xl border border-slate-700/60 rounded-2xl shadow-2xl shadow-black/50 overflow-hidden">
+        <div className="bg-surface/90 backdrop-blur-xl border border-line/60 rounded-2xl shadow-2xl shadow-black/50 overflow-hidden">
           <div className="flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3">
             {/* Car chips */}
             <div className="flex items-center gap-2 flex-1 overflow-x-auto scrollbar-hide min-w-0">
               {compareList.map(car => (
                 <div
                   key={car.id}
-                  className="flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 rounded-xl pl-1 pr-2.5 py-1 flex-shrink-0"
+                  className="flex items-center gap-2 bg-raised/80 border border-line/50 rounded-xl pl-1 pr-2.5 py-1 flex-shrink-0"
                 >
                   <div className="w-9 h-9 rounded-lg overflow-hidden bg-slate-700 flex-shrink-0">
                     {car.images?.[0] ? (
                       <img src={car.images[0]} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[10px] text-slate-500 font-bold">
+                      <div className="w-full h-full flex items-center justify-center text-[10px] text-ink-3 font-bold">
                         {car.brand?.[0]}{car.model?.[0]}
                       </div>
                     )}
                   </div>
                   <div className="hidden sm:flex flex-col min-w-0 leading-tight max-w-[120px]">
-                    <span className="text-xs text-white font-medium truncate">{car.brand} {car.model}</span>
-                    <span className="text-[10px] text-slate-400">{car.year}</span>
+                    <span className="text-xs text-ink font-medium truncate">{car.brand} {car.model}</span>
+                    <span className="text-[10px] text-ink-3">{car.year}</span>
                   </div>
-                  <span className="sm:hidden text-xs text-white font-medium">{car.year}</span>
+                  <span className="sm:hidden text-xs text-ink font-medium">{car.year}</span>
                   <button
                     onClick={() => removeCar(car.id)}
-                    className="ml-0.5 text-slate-500 hover:text-red-400 hover:bg-slate-700/60 rounded-md p-0.5 transition-colors"
+                    className="ml-0.5 text-ink-3 hover:text-red-400 hover:bg-raised/60 rounded-md p-0.5 transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -56,7 +56,7 @@ export default function CompareBar() {
               {[...Array(Math.min(4 - compareList.length, 2))].map((_, i) => (
                 <div
                   key={i}
-                  className="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg border border-dashed border-slate-700/70 flex-shrink-0"
+                  className="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg border border-dashed border-line/70 flex-shrink-0"
                 >
                   <Plus className="w-4 h-4 text-slate-600" />
                 </div>
@@ -67,7 +67,7 @@ export default function CompareBar() {
             <div className="flex items-center gap-1.5 flex-shrink-0">
               <button
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); clearAll(); }}
-                className="text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg p-2 transition-colors"
+                className="text-ink-3 hover:text-ink hover:bg-raised rounded-lg p-2 transition-colors"
                 title={t('compare.clear', 'Очистить')}
               >
                 <Trash2 className="w-4 h-4" />

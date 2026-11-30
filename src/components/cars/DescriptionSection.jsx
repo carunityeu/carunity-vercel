@@ -20,7 +20,7 @@ function DescriptionBody({ text }) {
     <>
       <div
         ref={ref}
-        className={`whitespace-pre-wrap text-sm leading-relaxed text-slate-300 ${!expanded && isLong ? 'relative max-h-[160px] overflow-hidden' : ''}`}>
+        className={`whitespace-pre-wrap text-sm leading-relaxed text-ink-2 ${!expanded && isLong ? 'relative max-h-[160px] overflow-hidden' : ''}`}>
         {!expanded && isLong && (
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-slate-900 to-transparent" />
         )}
@@ -29,7 +29,7 @@ function DescriptionBody({ text }) {
       {isLong && (
         <button
           onClick={() => setExpanded((v) => !v)}
-          className="mt-3 flex items-center gap-1 text-sm font-medium text-emerald-400 transition-colors hover:text-emerald-300">
+          className="mt-3 flex items-center gap-1 text-sm font-medium text-brand-text transition-colors hover:text-brand-text">
           {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           {expanded ? t('car.show_less', t('service.collapse', 'Свернуть')) : t('car.show_more', t('dealer.read_more', 'Читать дальше'))}
         </button>

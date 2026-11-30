@@ -105,7 +105,7 @@ export default function ListCarCard({ car, showLocation = false, rating = null, 
             <img src={images[imgIndex]} alt={car.title} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <Car className="w-10 h-10 text-slate-400" />
+              <Car className="w-10 h-10 text-ink-3" />
             </div>
           )}
 
@@ -138,11 +138,11 @@ export default function ListCarCard({ car, showLocation = false, rating = null, 
             <div className="min-w-0">
               <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg leading-tight truncate">
                 {car.is_missing ? t('car.not_found_title') : `${car.brand || ''} ${car.model || ''}`}
-                {car.year && <span className="text-slate-400 dark:text-slate-400 font-semibold text-sm ml-1">({car.year})</span>}
+                {car.year && <span className="text-ink-3 dark:text-slate-400 font-semibold text-sm ml-1">({car.year})</span>}
               </h3>
               {inactive && <span className="mt-1 inline-flex rounded-md border border-border bg-muted px-2 py-1 text-xs font-semibold text-muted-foreground">{t('car.inactive')}</span>}
               {car.trim_level && (
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-tight truncate mt-0.5">
+                <p className="text-xs sm:text-sm text-ink-3 dark:text-slate-400 leading-tight truncate mt-0.5">
                   {car.trim_level}
                 </p>
               )}
@@ -156,7 +156,7 @@ export default function ListCarCard({ car, showLocation = false, rating = null, 
               </div>
               {hasDiscount && (
                 <div className="flex items-center gap-1.5 mt-1">
-                  <span className="text-[11px] sm:text-xs text-slate-400 line-through whitespace-nowrap">
+                  <span className="text-[11px] sm:text-xs text-ink-3 line-through whitespace-nowrap">
                     {formatPrice(originalPrice)}
                   </span>
                   <DiscountTag label={`-${formatPrice(discountAmount)}`} electric={isElectricAccent(car)} />
@@ -191,7 +191,7 @@ export default function ListCarCard({ car, showLocation = false, rating = null, 
 
           {/* Footer */}
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-1 text-slate-400 text-xs sm:text-sm min-w-0">
+            <div className="flex items-center gap-1 text-ink-3 text-xs sm:text-sm min-w-0">
               {dealer ? (
                 <ListSellerBlock dealer={dealer} />
               ) : (showLocation && (car.location || car.country)) ? (
@@ -208,7 +208,7 @@ export default function ListCarCard({ car, showLocation = false, rating = null, 
                 type="button"
                 onClick={goWrite}
                 disabled={inactive}
-                className={`inline-flex items-center gap-1.5 h-8 px-2 sm:px-3 rounded-lg text-white text-xs sm:text-sm font-semibold transition-colors ${accent.solidButton}`}
+                className={`inline-flex items-center gap-1.5 h-8 px-2 sm:px-3 rounded-lg text-ink text-xs sm:text-sm font-semibold transition-colors ${accent.solidButton}`}
                 title={t('car.write_seller', 'Написать продавцу')}
               >
                 <MessageSquare className="w-4 h-4 flex-shrink-0" />

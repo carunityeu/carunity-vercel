@@ -35,8 +35,8 @@ export default function ViewDeclineBanner({ dealer, onPromote }) {
   };
 
   return (
-    <div className="bg-[#1b1b22] border border-amber-500/30 rounded-2xl p-4 sm:p-5 relative mb-4">
-      <button onClick={handleDismiss} className="absolute top-3 right-3 text-slate-500 hover:text-slate-300 p-1 rounded-lg z-10">
+    <div className="bg-surface border border-amber-500/30 rounded-2xl p-4 sm:p-5 relative mb-4">
+      <button onClick={handleDismiss} className="absolute top-3 right-3 text-ink-3 hover:text-ink-2 p-1 rounded-lg z-10">
         <X className="w-4 h-4" />
       </button>
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -44,20 +44,20 @@ export default function ViewDeclineBanner({ dealer, onPromote }) {
           <TrendingDown className="w-5 h-5 text-amber-400" />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="text-white font-semibold text-sm mb-1 pr-8">
+          <h3 className="text-ink font-semibold text-sm mb-1 pr-8">
             {t('view_decline.banner_title', 'Некоторые ваши объявления теряют просмотры')}
           </h3>
-          <p className="text-slate-400 text-xs mb-2.5">
+          <p className="text-ink-3 text-xs mb-2.5">
             {t('view_decline.banner_desc', 'Попробуйте продвинуть их, чтобы вернуть больше внимания покупателей.')}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {viewDeclineNotifs.slice(0, 3).map((n, i) => (
-              <span key={i} className="text-xs bg-[#101014] border border-[#292a32] rounded-lg px-2 py-1 text-slate-300 truncate max-w-[160px]">
+              <span key={i} className="text-xs bg-page border border-line rounded-lg px-2 py-1 text-ink-2 truncate max-w-[160px]">
                 {n.car_title || n.title}
               </span>
             ))}
             {viewDeclineNotifs.length > 3 && (
-              <span className="text-xs text-slate-500 self-center">+{viewDeclineNotifs.length - 3}</span>
+              <span className="text-xs text-ink-3 self-center">+{viewDeclineNotifs.length - 3}</span>
             )}
           </div>
         </div>

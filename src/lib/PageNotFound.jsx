@@ -13,7 +13,7 @@ export default function PageNotFound() {
           <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-200">
             {t('errors.page_not_found', 'Страница не найдена')}
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+          <p className="text-ink-3 dark:text-slate-400 text-sm leading-relaxed">
             {t('errors.page_not_found_desc', 'Запрашиваемая страница не существует или была удалена.')}
           </p>
         </div>

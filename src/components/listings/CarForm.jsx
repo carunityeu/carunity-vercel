@@ -323,7 +323,7 @@ export default function CarForm({ user, dealerId, onBack }) {
   const goPrevStep = (s) => dealerId && s === 5 ? 3 : Math.max(1, s - 1);
 
   const FieldError = ({ field }) => errors[field] ? <p className="text-xs text-red-500 mt-1">{errors[field]}</p> : null;
-  const baseCls = "h-11 bg-slate-100 dark:bg-slate-900 border-transparent dark:border-slate-700 text-slate-900 dark:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-slate-400";
+  const baseCls = "h-11 bg-slate-100 dark:bg-slate-900 border-transparent dark:border-slate-700 text-slate-900 dark:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-ink-3";
   const fieldClass = (field) => cn(baseCls, errors[field] && 'border-red-400 focus:border-red-400');
   const triggerClass = (field) => cn(baseCls, errors[field] && 'border-red-400');
 
@@ -343,10 +343,10 @@ export default function CarForm({ user, dealerId, onBack }) {
             {steps.map((s, idx) => (
               <React.Fragment key={s.num}>
                 <div className="flex flex-col items-center">
-                  <div className={cn("w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-all", step >= s.num ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-400")}>
+                  <div className={cn("w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-all", step >= s.num ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-ink-3")}>
                     {step > s.num ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : <s.icon className="w-4 h-4 sm:w-5 sm:h-5" />}
                   </div>
-                  <span className={cn("text-[10px] sm:text-xs mt-1 sm:mt-2 text-center hidden sm:block", step >= s.num ? "text-slate-900 dark:text-white" : "text-slate-400")}>{s.title}</span>
+                  <span className={cn("text-[10px] sm:text-xs mt-1 sm:mt-2 text-center hidden sm:block", step >= s.num ? "text-slate-900 dark:text-white" : "text-ink-3")}>{s.title}</span>
                 </div>
                 {idx < steps.length - 1 && <div className={cn("flex-1 h-1 mx-1 sm:mx-2 rounded-full transition-colors", step > s.num ? "bg-emerald-500" : "bg-slate-100")} />}
               </React.Fragment>
@@ -370,7 +370,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                       "flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition-all",
                       fillMode === 'manual'
                         ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm"
-                        : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
+                        : "text-ink-3 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
                     )}
                   >
                     {t('listing.fill_manual', 'Заполнить вручную')}
@@ -382,7 +382,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                       "flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition-all",
                       fillMode === 'plate'
                         ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm"
-                        : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
+                        : "text-ink-3 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
                     )}
                   >
                     {t('listing.fill_by_plate', 'По номеру авто')}
@@ -392,7 +392,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                 {/* Plate autofill block */}
                 {fillMode === 'plate' && (
                   <div className="space-y-3">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-sm text-ink-3 dark:text-slate-400">
                       {t('listing.plate_autofill_hint', 'Введите государственный номерной знак — мы автоматически заполним марку, модель, год, двигатель и другие данные из реестра.')}
                     </p>
                     <LicensePlateAutoFill
@@ -403,7 +403,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                     />
                     <div className="flex items-center gap-3">
                       <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
-                      <span className="text-xs text-slate-400">{t('listing.or_fill_manual', 'или заполните вручную ниже')}</span>
+                      <span className="text-xs text-ink-3">{t('listing.or_fill_manual', 'или заполните вручную ниже')}</span>
                       <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
                     </div>
                   </div>
@@ -526,14 +526,14 @@ export default function CarForm({ user, dealerId, onBack }) {
                       <Label>{t('listing.engine_power')}</Label>
                       <div className="flex gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5">
                         {[['kw',t('car.kw','kW')],['hp',t('car.hp','hp')]].map(([val,label]) => (
-                          <button key={val} type="button" onClick={() => updateForm('powerUnit', val)} className={cn("px-2 py-0.5 rounded-md text-xs font-medium transition-colors", (form.powerUnit||'hp')===val ? "bg-white dark:bg-slate-700 text-emerald-600 shadow-sm" : "text-slate-500")}>{label}</button>
+                          <button key={val} type="button" onClick={() => updateForm('powerUnit', val)} className={cn("px-2 py-0.5 rounded-md text-xs font-medium transition-colors", (form.powerUnit||'hp')===val ? "bg-white dark:bg-slate-700 text-emerald-600 shadow-sm" : "text-ink-3")}>{label}</button>
                         ))}
                       </div>
                     </div>
                     <Input type="number" value={form.engine_power} onChange={e => updateForm('engine_power', e.target.value)} placeholder={(form.powerUnit||'kw')==='kw' ? `110 ${t('car.kw','kW')}` : `150 ${t('car.hp','hp')}`} className={fieldClass('engine_power')} />
                     <FieldError field="engine_power" />
                     {form.engine_power && !errors.engine_power && (
-                      <p className="text-xs text-slate-400 mt-1">{(form.powerUnit||'kw')==='kw' ? `≈ ${Math.round(parseFloat(form.engine_power)/0.7355)} ${t('car.hp')}` : `≈ ${Math.round(parseFloat(form.engine_power)*0.7355)} ${t('car.kw')}`}</p>
+                      <p className="text-xs text-ink-3 mt-1">{(form.powerUnit||'kw')==='kw' ? `≈ ${Math.round(parseFloat(form.engine_power)/0.7355)} ${t('car.hp')}` : `≈ ${Math.round(parseFloat(form.engine_power)*0.7355)} ${t('car.kw')}`}</p>
                     )}
                   </div>
                   <div>
@@ -543,7 +543,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                   <div className="sm:col-span-2">
                     <Label className="mb-2 block">{t('listing.plate')}</Label>
                     <LicensePlateInput value={form.license_plate} onChange={v => updateForm('license_plate', v)} />
-                    <p className="text-xs text-slate-400 mt-1">{t('listing.plate_hint')}</p>
+                    <p className="text-xs text-ink-3 mt-1">{t('listing.plate_hint')}</p>
                   </div>
                   <div className="sm:col-span-2">
                     <Label>{t('listing.tech_inspection')}</Label>
@@ -610,7 +610,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                   <div className="space-y-5">
                     {featureSections.map(section => (
                       <div key={section.title}>
-                        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">{section.title}</p>
+                        <p className="text-xs font-semibold text-ink-3 uppercase tracking-wide mb-2">{section.title}</p>
                         <div className="flex flex-wrap gap-2">
                           {section.items.map(feature => (
                             <button key={feature} type="button" onClick={() => toggleFeature(feature)} className={cn("px-3 py-1.5 rounded-full text-sm transition-colors", form.features.includes(feature) ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600")}>{feature}</button>
@@ -721,7 +721,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                         placeholder="+371 20 000 000"
                         className={baseCls}
                       />
-                      <p className="text-xs text-slate-400 mt-1">{t('listing.seller_phone_hint', 'Покупатели смогут видеть номер после нажатия кнопки')}</p>
+                      <p className="text-xs text-ink-3 mt-1">{t('listing.seller_phone_hint', 'Покупатели смогут видеть номер после нажатия кнопки')}</p>
                     </div>
                   )}
                 </div>
@@ -737,7 +737,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                   <input type="checkbox" id="exclusive_listing" checked={form.exclusive_listing} onChange={e => updateForm('exclusive_listing', e.target.checked)} className="w-5 h-5 rounded-lg cursor-pointer mt-0.5 accent-emerald-500 flex-shrink-0" />
                   <div className="flex-1">
                     <span className={cn("font-semibold cursor-pointer block mb-1 flex items-center gap-1.5", form.exclusive_listing ? "text-emerald-700 dark:text-emerald-300" : "text-slate-900 dark:text-white")}>
-                      <BadgeCheck className={cn("w-4 h-4 flex-shrink-0", form.exclusive_listing ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500")} />
+                      <BadgeCheck className={cn("w-4 h-4 flex-shrink-0", form.exclusive_listing ? "text-emerald-600 dark:text-emerald-400" : "text-ink-3 dark:text-slate-500")} />
                       {t('listing.exclusive_listing','Только на CarUnity')}
                     </span>
                     <p className="text-sm text-slate-600 dark:text-slate-300">{t('listing.exclusive_listing_desc','Это объявление выставлено только на CarUnity и больше нигде')}</p>
@@ -748,7 +748,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                   <input type="checkbox" id="is_damaged" checked={form.is_damaged} onChange={e => updateForm('is_damaged', e.target.checked)} className="w-5 h-5 rounded cursor-pointer mt-0.5 accent-emerald-500 flex-shrink-0" />
                   <div className="flex-1">
                     <span className={cn("font-semibold block mb-1 flex items-center gap-1.5", form.is_damaged ? "text-emerald-700 dark:text-emerald-300" : "text-slate-900 dark:text-white")}>
-                      <DamagedIcon className={cn("w-4 h-4 flex-shrink-0", form.is_damaged ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500")} />
+                      <DamagedIcon className={cn("w-4 h-4 flex-shrink-0", form.is_damaged ? "text-emerald-600 dark:text-emerald-400" : "text-ink-3 dark:text-slate-500")} />
                       {t('listing.damaged_car')}
                     </span>
                     <p className="text-sm text-slate-600 dark:text-slate-300">{t('listing.damaged_free')}</p>
@@ -760,7 +760,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                   <input type="checkbox" id="get_offers_enabled" checked={form.get_offers_enabled} onChange={e => updateForm('get_offers_enabled', e.target.checked)} className="w-5 h-5 rounded cursor-pointer mt-0.5 accent-emerald-500 flex-shrink-0" />
                   <div className="flex-1">
                     <span className={cn("font-semibold cursor-pointer block mb-1 flex items-center gap-1.5", form.get_offers_enabled ? "text-emerald-700 dark:text-emerald-300" : "text-slate-900 dark:text-white")}>
-                      <Handshake className={cn("w-4 h-4 flex-shrink-0", form.get_offers_enabled ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500")} />
+                      <Handshake className={cn("w-4 h-4 flex-shrink-0", form.get_offers_enabled ? "text-emerald-600 dark:text-emerald-400" : "text-ink-3 dark:text-slate-500")} />
                       {t('listing.get_offers_title')}
                     </span>
                     <p className="text-sm text-slate-600 dark:text-slate-300">{t('listing.get_offers_desc','Дилеры смогут делать вам предложения о покупке')}</p>
@@ -772,7 +772,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                   <input type="checkbox" id="fast_sale_enabled" checked={form.fast_sale_enabled} onChange={e => updateForm('fast_sale_enabled', e.target.checked)} className="w-5 h-5 rounded cursor-pointer mt-0.5 accent-emerald-500 flex-shrink-0" />
                   <div className="flex-1">
                     <span className={cn("font-semibold cursor-pointer block mb-1 flex items-center gap-1.5", form.fast_sale_enabled ? "text-emerald-700 dark:text-emerald-300" : "text-slate-900 dark:text-white")}>
-                      <Zap className={cn("w-4 h-4 flex-shrink-0", form.fast_sale_enabled ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500")} />
+                      <Zap className={cn("w-4 h-4 flex-shrink-0", form.fast_sale_enabled ? "text-emerald-600 dark:text-emerald-400" : "text-ink-3 dark:text-slate-500")} />
                       {t('fast_sale.seller_title','Fast Sale')}
                     </span>
                     <p className="text-sm text-slate-600 dark:text-slate-300">{t('fast_sale.seller_desc','Сравните предложения от дилеров и выберите лучшее')}</p>
@@ -794,11 +794,11 @@ export default function CarForm({ user, dealerId, onBack }) {
                       </div>
                     ))}
                     <label className={`aspect-[4/3] rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50 transition-colors ${uploadingCount>0 ? 'pointer-events-none opacity-60' : ''}`}>
-                      {uploadingCount > 0 ? <><Loader2 className="w-8 h-8 text-emerald-500 animate-spin mb-1" /><span className="text-xs text-slate-500">{t('listing.uploading')} {uploadingCount}...</span></> : <><Upload className="w-8 h-8 text-slate-400 mb-2" /><span className="text-sm text-slate-500">{t('listing.upload')}</span></>}
+                      {uploadingCount > 0 ? <><Loader2 className="w-8 h-8 text-brand-text animate-spin mb-1" /><span className="text-xs text-ink-3">{t('listing.uploading')} {uploadingCount}...</span></> : <><Upload className="w-8 h-8 text-ink-3 mb-2" /><span className="text-sm text-ink-3">{t('listing.upload')}</span></>}
                       <input type="file" accept="image/*" multiple className="hidden" onChange={handleImageSelect} />
                     </label>
                   </div>
-                  <p className="text-sm text-slate-500 mt-2">{t('listing.photos_hint')}</p>
+                  <p className="text-sm text-ink-3 mt-2">{t('listing.photos_hint')}</p>
                 </div>
                 {cropQueue.length > 0 && <ImageCropModal imageSrc={cropQueue[0].src} onDone={handleCropDone} onCancel={handleCropCancel} />}
                 <div>
@@ -821,7 +821,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                     </Button>
                   </div>
                   <Textarea value={form.description} onChange={e => updateForm('description', e.target.value)} placeholder={t('listing.description_placeholder')} rows={6} className="resize-none" />
-                  {(!form.brand||!form.model||!form.year) && <p className="text-xs text-slate-400 mt-1">{t('listing.ai_hint')}</p>}
+                  {(!form.brand||!form.model||!form.year) && <p className="text-xs text-ink-3 mt-1">{t('listing.ai_hint')}</p>}
                 </div>
                 <DescriptionTranslator description={form.description} onTranslationsDone={setDescTranslations} />
               </motion.div>
@@ -831,39 +831,39 @@ export default function CarForm({ user, dealerId, onBack }) {
               <motion.div key="step6" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                 {paymentSuccess ? (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-6"><Check className="w-12 h-12 text-emerald-500" /></div>
+                    <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-6"><Check className="w-12 h-12 text-brand-text" /></div>
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{t('listing.published_title')}</h2>
-                    <p className="text-slate-500 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
+                    <p className="text-ink-3 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
                     <button onClick={() => window.location.href = createPageUrl('CarDetails') + `?id=${createdCarId}`} className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition-colors">{t('listing.view_listing')} →</button>
                   </div>
                 ) : (
                   <>
-                    <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">{t('listing.choose_plan')}</h2>
-                    <p className="text-slate-400 mb-5 sm:mb-6 text-sm sm:text-base">{t('listing.choose_plan_desc')}</p>
+                    <h2 className="text-xl sm:text-2xl font-bold text-ink mb-1">{t('listing.choose_plan')}</h2>
+                    <p className="text-ink-3 mb-5 sm:mb-6 text-sm sm:text-base">{t('listing.choose_plan_desc')}</p>
 
                     {/* Base plan */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
                       <div className="flex items-start gap-3 sm:gap-4">
                         <div className="w-10 h-10 rounded-xl border border-emerald-500/40 bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                          <Check className="w-5 h-5 text-emerald-500" />
+                          <Check className="w-5 h-5 text-brand-text" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <h3 className="font-bold text-white text-sm sm:text-base">{t('listing.base_plan')}</h3>
-                              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">{t('listing.base_plan_desc')}</p>
+                              <h3 className="font-bold text-ink text-sm sm:text-base">{t('listing.base_plan')}</h3>
+                              <p className="text-xs sm:text-sm text-ink-3 mt-0.5">{t('listing.base_plan_desc')}</p>
                             </div>
                             <div className="text-right flex-shrink-0">
                               {form.is_damaged ? (
-                                <span className="text-emerald-400 font-bold text-base sm:text-lg">0€</span>
+                                <span className="text-brand-text font-bold text-base sm:text-lg">0€</span>
                               ) : (
-                                <span className="text-white font-bold text-base sm:text-lg">9.99€ <span className="text-xs text-slate-400 font-normal">/ 30 {t('listing.days')}</span></span>
+                                <span className="text-ink font-bold text-base sm:text-lg">9.99€ <span className="text-xs text-ink-3 font-normal">/ 30 {t('listing.days')}</span></span>
                               )}
                             </div>
                           </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-3 pt-3 border-t border-slate-800">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-3 pt-3 border-t border-line">
                             {[t('listing.feat_1'),t('listing.feat_2'),t('listing.feat_3'),t('listing.feat_4'),t('listing.feat_5')].map(f => (
-                              <div key={f} className="flex items-center gap-2 text-xs sm:text-sm text-slate-400"><Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />{f}</div>
+                              <div key={f} className="flex items-center gap-2 text-xs sm:text-sm text-ink-3"><Check className="w-3.5 h-3.5 text-brand-text flex-shrink-0" />{f}</div>
                             ))}
                           </div>
                         </div>
@@ -871,7 +871,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                     </div>
 
                     {form.is_damaged && (
-                      <div className="flex items-center gap-2 text-emerald-400 text-sm px-1">
+                      <div className="flex items-center gap-2 text-brand-text text-sm px-1">
                         <Gift className="w-4 h-4 flex-shrink-0" />
                         {t('listing.damaged_free')}
                       </div>
@@ -880,25 +880,25 @@ export default function CarForm({ user, dealerId, onBack }) {
                     {/* Boost */}
                     <div className="pt-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-bold text-white text-sm sm:text-base">{t('listing.boost_title')}</h3>
-                        <span className="text-xs text-slate-400">({t('listing.optional')})</span>
+                        <h3 className="font-bold text-ink text-sm sm:text-base">{t('listing.boost_title')}</h3>
+                        <span className="text-xs text-ink-3">({t('listing.optional')})</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-400 mb-3">{t('listing.boost_desc')}</p>
+                      <p className="text-xs sm:text-sm text-ink-3 mb-3">{t('listing.boost_desc')}</p>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
-                        <button onClick={() => setSelectedBoost(null)} className={cn("relative rounded-xl border p-3 text-center transition-all", selectedBoost === null ? "border-emerald-500 bg-emerald-500/10" : "border-slate-700 bg-slate-900 hover:border-slate-600")}>
-                          <div className={cn("w-4 h-4 rounded-full border-2 mx-auto mb-2 flex items-center justify-center", selectedBoost === null ? "border-emerald-500 bg-emerald-500" : "border-slate-600")}>{selectedBoost === null && <Check className="w-2.5 h-2.5 text-white" />}</div>
-                          <div className="font-medium text-white text-xs sm:text-sm">{t('listing.no_boost')}</div>
-                          <div className="text-slate-400 font-bold mt-0.5 text-sm">0€</div>
+                        <button onClick={() => setSelectedBoost(null)} className={cn("relative rounded-xl border p-3 text-center transition-all", selectedBoost === null ? "border-emerald-500 bg-emerald-500/10" : "border-line bg-surface hover:border-slate-600")}>
+                          <div className={cn("w-4 h-4 rounded-full border-2 mx-auto mb-2 flex items-center justify-center", selectedBoost === null ? "border-emerald-500 bg-emerald-500" : "border-slate-600")}>{selectedBoost === null && <Check className="w-2.5 h-2.5 text-ink" />}</div>
+                          <div className="font-medium text-ink text-xs sm:text-sm">{t('listing.no_boost')}</div>
+                          <div className="text-ink-3 font-bold mt-0.5 text-sm">0€</div>
                         </button>
                         {BOOST_OPTIONS.map(opt => {
                           const isSelected = selectedBoost?.days === opt.days;
                           const badge = opt.days === 7 ? t('listing.boost_best_value') : opt.days === 30 ? t('listing.boost_max_reach') : null;
                           return (
-                            <button key={opt.days} onClick={() => setSelectedBoost(opt)} className={cn("relative rounded-xl border p-3 text-center transition-all", isSelected ? "border-emerald-500 bg-emerald-500/10" : "border-slate-700 bg-slate-900 hover:border-slate-600")}>
+                            <button key={opt.days} onClick={() => setSelectedBoost(opt)} className={cn("relative rounded-xl border p-3 text-center transition-all", isSelected ? "border-emerald-500 bg-emerald-500/10" : "border-line bg-surface hover:border-slate-600")}>
                               {badge && <span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full whitespace-nowrap font-medium">{badge}</span>}
-                              <div className={cn("w-4 h-4 rounded-full border-2 mx-auto mb-2 flex items-center justify-center", isSelected ? "border-emerald-500 bg-emerald-500" : "border-slate-600")}>{isSelected && <Check className="w-2.5 h-2.5 text-white" />}</div>
-                              <div className="font-medium text-white text-xs sm:text-sm">{opt.days} {t('listing.days')}</div>
-                              <div className="text-emerald-400 font-bold mt-0.5 text-sm">{opt.price}€</div>
+                              <div className={cn("w-4 h-4 rounded-full border-2 mx-auto mb-2 flex items-center justify-center", isSelected ? "border-emerald-500 bg-emerald-500" : "border-slate-600")}>{isSelected && <Check className="w-2.5 h-2.5 text-ink" />}</div>
+                              <div className="font-medium text-ink text-xs sm:text-sm">{opt.days} {t('listing.days')}</div>
+                              <div className="text-brand-text font-bold mt-0.5 text-sm">{opt.price}€</div>
                             </button>
                           );
                         })}
@@ -906,18 +906,18 @@ export default function CarForm({ user, dealerId, onBack }) {
                     </div>
 
                     {/* Top Spot */}
-                    <div onClick={() => setAddTopSpot(v => !v)} className={cn("bg-slate-900 border rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 cursor-pointer transition-all", addTopSpot ? "border-emerald-500" : "border-slate-800 hover:border-slate-700")}>
-                      <Star className={cn("w-5 h-5 flex-shrink-0", addTopSpot ? "text-emerald-500 fill-emerald-500" : "text-slate-500")} />
+                    <div onClick={() => setAddTopSpot(v => !v)} className={cn("bg-surface border rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 cursor-pointer transition-all", addTopSpot ? "border-emerald-500" : "border-line hover:border-line")}>
+                      <Star className={cn("w-5 h-5 flex-shrink-0", addTopSpot ? "text-brand-text fill-emerald-500" : "text-ink-3")} />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-white text-sm sm:text-base">TOP SPOT</span>
-                          <span className="text-xs text-slate-400">— {t('listing.top_spots')}</span>
+                          <span className="font-bold text-ink text-sm sm:text-base">TOP SPOT</span>
+                          <span className="text-xs text-ink-3">— {t('listing.top_spots')}</span>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-400 mt-0.5 hidden sm:block">{t('listing.top_desc')}</p>
+                        <p className="text-xs sm:text-sm text-ink-3 mt-0.5 hidden sm:block">{t('listing.top_desc')}</p>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <span className="text-white font-bold text-sm sm:text-base">79€</span>
-                        <span className="text-xs text-slate-400 ml-1">/ 7 {t('listing.days')}</span>
+                        <span className="text-ink font-bold text-sm sm:text-base">79€</span>
+                        <span className="text-xs text-ink-3 ml-1">/ 7 {t('listing.days')}</span>
                       </div>
                       <div className={cn("w-11 h-6 rounded-full transition-colors flex-shrink-0 flex items-center px-0.5", addTopSpot ? "bg-emerald-500" : "bg-slate-700")}>
                         <div className={cn("w-5 h-5 rounded-full bg-white transition-transform", addTopSpot ? "translate-x-5" : "translate-x-0")} />
@@ -927,16 +927,16 @@ export default function CarForm({ user, dealerId, onBack }) {
                     {/* Footer */}
                     <div className="pt-2 space-y-3">
                       <div className="flex items-center justify-between px-1">
-                        <span className="text-slate-400 text-sm">{t('listing.total_to_pay')}</span>
-                        <span className="text-2xl font-bold text-white">{getTotalPrice()}€</span>
+                        <span className="text-ink-3 text-sm">{t('listing.total_to_pay')}</span>
+                        <span className="text-2xl font-bold text-ink">{getTotalPrice()}€</span>
                       </div>
                       <Button onClick={() => { setPaymentSuccess(true); sendConfirmationEmail(); }} className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white text-base gap-2">
                         {parseFloat(getTotalPrice()) === 0 ? t('listing.free_publish_btn') : t('listing.pay_publish', { price: getTotalPrice() })}
                         <ArrowRight className="w-4 h-4" />
                       </Button>
-                      <div className="flex items-start gap-2 text-xs text-slate-400 leading-relaxed px-1">
-                        <Lock className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-slate-500" />
-                        <span>{t('listing.payment_notice_text')} <a href="/Terms" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline hover:text-emerald-300">{t('listing.payment_notice_link')}</a></span>
+                      <div className="flex items-start gap-2 text-xs text-ink-3 leading-relaxed px-1">
+                        <Lock className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-ink-3" />
+                        <span>{t('listing.payment_notice_text')} <a href="/Terms" target="_blank" rel="noopener noreferrer" className="text-brand-text underline hover:text-brand-text">{t('listing.payment_notice_link')}</a></span>
                       </div>
                     </div>
                   </>

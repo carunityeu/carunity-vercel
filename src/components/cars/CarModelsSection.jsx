@@ -11,7 +11,7 @@ function RatingBadge({ rating }) {
   const color = rating >= 8 ? 'bg-emerald-400' : rating >= 6 ? 'bg-yellow-400' : 'bg-red-400';
   return (
     <div className={`${color} rounded-lg px-2.5 py-1 text-center`}>
-      <span className="text-sm font-black text-white">{rating?.toFixed(1)}/10</span>
+      <span className="text-sm font-black text-ink">{rating?.toFixed(1)}/10</span>
     </div>
   );
 }
@@ -57,7 +57,7 @@ export default function CarModelsSection() {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <Car className="w-12 h-12 text-slate-300" />
+                      <Car className="w-12 h-12 text-ink-2" />
                     </div>
                   )}
 
@@ -77,14 +77,14 @@ export default function CarModelsSection() {
                         {model.title}
                       </h3>
                       {model.years && (
-                        <p className="text-xs text-slate-400 mt-0.5">{model.years}</p>
+                        <p className="text-xs text-ink-3 mt-0.5">{model.years}</p>
                       )}
                     </div>
 
                   </div>
 
                   {model.short_description && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 line-clamp-2">
+                    <p className="text-sm text-ink-3 dark:text-slate-400 mt-2 line-clamp-2">
                       {model.short_description}
                     </p>
                   )}

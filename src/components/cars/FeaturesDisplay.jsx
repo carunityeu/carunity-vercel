@@ -214,22 +214,22 @@ export default function FeaturesDisplay({ features = [] }) {
 
     return (
       <div key={catKey}>
-        <h4 className="text-sm font-bold text-white mb-2">
+        <h4 className="text-sm font-bold text-ink mb-2">
           {t(cat.titleKey)}
         </h4>
         <ul className="flex flex-wrap gap-1.5 sm:flex-col sm:flex-nowrap sm:gap-2">
           {visibleItems.map(item => {
             const label = t('feature_items.' + item.key, item.key);
             return (
-              <li key={item.key} className="rounded-lg bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2.5">
+              <li key={item.key} className="rounded-lg bg-raised px-3 py-1.5 sm:px-3.5 sm:py-2.5">
                 <span className={cn(
                   'text-sm leading-5 flex flex-wrap items-center gap-x-2 gap-y-1',
-                  item.parentPresent ? 'text-white' : 'text-slate-400'
+                  item.parentPresent ? 'text-ink' : 'text-ink-3'
                 )}>
                   {label}
                   {item.presentChildren.map(child => (
-                    <span key={child} className="inline-flex items-center gap-1 text-xs text-slate-400 dark:text-slate-400">
-                      <Minus className="w-2.5 h-2.5 text-emerald-500 flex-shrink-0" strokeWidth={3} />
+                    <span key={child} className="inline-flex items-center gap-1 text-xs text-ink-3 dark:text-slate-400">
+                      <Minus className="w-2.5 h-2.5 text-brand-text flex-shrink-0" strokeWidth={3} />
                       {t('feature_items.' + child, child)}
                     </span>
                   ))}

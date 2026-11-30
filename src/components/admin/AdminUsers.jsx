@@ -109,23 +109,23 @@ export default function AdminUsers({ users = [], cars = [], dealers = [], views 
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((kpi) => (
-          <div key={kpi.label} className="rounded-2xl border border-[#292a32] bg-[#1b1b22] p-3 sm:p-4">
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#292a32]">
-              <kpi.icon className="h-4 w-4 text-emerald-400" />
+          <div key={kpi.label} className="rounded-2xl border border-line bg-surface p-3 sm:p-4">
+            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-raised">
+              <kpi.icon className="h-4 w-4 text-brand-text" />
             </div>
-            <div className="text-xl font-bold leading-none text-white sm:text-2xl">{kpi.value}</div>
-            <div className="mt-1 text-xs text-slate-400">{kpi.label}</div>
+            <div className="text-xl font-bold leading-none text-ink sm:text-2xl">{kpi.value}</div>
+            <div className="mt-1 text-xs text-ink-3">{kpi.label}</div>
             <div className="text-[11px] text-slate-600">{kpi.sub}</div>
           </div>
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#292a32] bg-[#1b1b22] p-4 text-xs">
-        <span className="text-slate-400">Регистрации в этом месяце:</span>
-        <span className="font-bold text-white">{counters.thisMonth}</span>
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-xs">
+        <span className="text-ink-3">Регистрации в этом месяце:</span>
+        <span className="font-bold text-ink">{counters.thisMonth}</span>
         <span className="text-slate-600">в прошлом: {counters.prevMonth}</span>
         {DeltaIcon && (
-          <span className={cn('flex items-center gap-1 font-semibold', delta > 0 ? 'text-emerald-400' : 'text-red-400')}>
+          <span className={cn('flex items-center gap-1 font-semibold', delta > 0 ? 'text-brand-text' : 'text-red-400')}>
             <DeltaIcon className="h-3.5 w-3.5" />
             {delta > 0 ? '+' : ''}{delta}
           </span>
@@ -135,8 +135,8 @@ export default function AdminUsers({ users = [], cars = [], dealers = [], views 
         </span>
       </div>
 
-      <div className="rounded-2xl border border-[#292a32] bg-[#1b1b22]">
-        <div className="flex flex-col gap-3 border-b border-[#292a32] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl border border-line bg-surface">
+        <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-1 overflow-x-auto scrollbar-hide">
             {TABS.map((item) => {
               const count = item.id === 'all' ? withType.length : withType.filter((u) => kindOf(u) === item.id).length;
@@ -146,7 +146,7 @@ export default function AdminUsers({ users = [], cars = [], dealers = [], views 
                   onClick={() => { setTab(item.id); setPage(1); }}
                   className={cn(
                     'min-h-9 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition-colors',
-                    tab === item.id ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-white'
+                    tab === item.id ? 'bg-emerald-500/20 text-brand-text' : 'text-ink-3 hover:text-ink'
                   )}
                 >
                   {item.label} <span className="text-slate-600">{count}</span>
@@ -155,22 +155,22 @@ export default function AdminUsers({ users = [], cars = [], dealers = [], views 
             })}
           </div>
           <div className="relative sm:w-72">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" />
             <Input
               placeholder="Имя, email, телефон, город..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              className="border-[#292a32] bg-[#101014] pl-9 text-white placeholder:text-slate-600"
+              className="border-line bg-page pl-9 text-ink placeholder:text-slate-600"
             />
           </div>
         </div>
 
         {paged.length === 0 ? (
-          <div className="p-12 text-center text-slate-500">
+          <div className="p-12 text-center text-ink-3">
             {users.length === 0 ? 'Пользователей пока нет' : 'Ничего не найдено'}
           </div>
         ) : (
-          <div className="divide-y divide-[#292a32]">
+          <div className="divide-y divide-line">
             {paged.map(({ user, type, isAdmin }) => (
               <AdminUserRow
                 key={user.id}
@@ -184,7 +184,7 @@ export default function AdminUsers({ users = [], cars = [], dealers = [], views 
           </div>
         )}
 
-        <div className="border-t border-[#292a32] p-4">
+        <div className="border-t border-line p-4">
           <ListPagination className="mt-0" page={currentPage} totalPages={totalPages} onPageChange={setPage} />
         </div>
       </div>

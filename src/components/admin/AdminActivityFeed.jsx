@@ -12,13 +12,13 @@ import {
 
 // ─── Event type metadata ───────────────────────────────────────────────
 const EVENT_META = {
-  listing_created:    { label: 'Объявление создано',     badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',  category: 'listing' },
+  listing_created:    { label: 'Объявление создано',     badge: 'bg-emerald-500/15 text-brand-text border-emerald-500/30',  category: 'listing' },
   listing_sold:      { label: 'Объявление продано',       badge: 'bg-blue-500/15 text-blue-400 border-blue-500/30',           category: 'listing' },
   listing_rejected:  { label: 'Объявление отклонено',     badge: 'bg-red-500/15 text-red-400 border-red-500/30',             category: 'listing' },
   listing_pending:   { label: 'Объявление на модерации',   badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30',       category: 'listing' },
-  dealer_created:    { label: 'Дилер зарегистрирован',     badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',  category: 'dealer' },
+  dealer_created:    { label: 'Дилер зарегистрирован',     badge: 'bg-emerald-500/15 text-brand-text border-emerald-500/30',  category: 'dealer' },
   dealer_app:        { label: 'Заявка дилера',             badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30',       category: 'dealer' },
-  dealer_approved:   { label: 'Заявка одобрена',           badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',  category: 'dealer' },
+  dealer_approved:   { label: 'Заявка одобрена',           badge: 'bg-emerald-500/15 text-brand-text border-emerald-500/30',  category: 'dealer' },
   dealer_rejected:   { label: 'Заявка отклонена',           badge: 'bg-red-500/15 text-red-400 border-red-500/30',             category: 'dealer' },
   message_sent:      { label: 'Сообщение',                 badge: 'bg-purple-500/15 text-purple-400 border-purple-500/30',     category: 'message' },
   offer_made:        { label: 'Оффер / цена',              badge: 'bg-orange-500/15 text-orange-400 border-orange-500/30',     category: 'offer' },
@@ -361,7 +361,7 @@ export default function AdminActivityFeed(props) {
 
   if (isLoading) {
     return React.createElement('div', { className: 'flex items-center justify-center py-20' },
-      React.createElement(Loader2, { className: 'w-8 h-8 animate-spin text-emerald-500' })
+      React.createElement(Loader2, { className: 'w-8 h-8 animate-spin text-brand-text' })
     );
   }
 
@@ -370,44 +370,44 @@ export default function AdminActivityFeed(props) {
     <div className="space-y-4">
       {/* Stats row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-xl p-4">
+        <div className="bg-surface border border-line rounded-xl p-4">
           <div className="flex items-center gap-2 mb-1">
-            <ActivityIcon className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs text-slate-500">Всего событий</span>
+            <ActivityIcon className="w-4 h-4 text-brand-text" />
+            <span className="text-xs text-ink-3">Всего событий</span>
           </div>
-          <p className="text-2xl font-bold text-white">{stats.total}</p>
+          <p className="text-2xl font-bold text-ink">{stats.total}</p>
         </div>
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-xl p-4">
+        <div className="bg-surface border border-line rounded-xl p-4">
           <div className="flex items-center gap-2 mb-1">
             <Clock className="w-4 h-4 text-blue-400" />
-            <span className="text-xs text-slate-500">Сегодня</span>
+            <span className="text-xs text-ink-3">Сегодня</span>
           </div>
-          <p className="text-2xl font-bold text-white">{stats.today}</p>
+          <p className="text-2xl font-bold text-ink">{stats.today}</p>
         </div>
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-xl p-4">
+        <div className="bg-surface border border-line rounded-xl p-4">
           <div className="flex items-center gap-2 mb-1">
             <TrendingUp className="w-4 h-4 text-purple-400" />
-            <span className="text-xs text-slate-500">За неделю</span>
+            <span className="text-xs text-ink-3">За неделю</span>
           </div>
-          <p className="text-2xl font-bold text-white">{stats.week}</p>
+          <p className="text-2xl font-bold text-ink">{stats.week}</p>
         </div>
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-xl p-4">
+        <div className="bg-surface border border-line rounded-xl p-4">
           <div className="flex items-center gap-2 mb-1">
             <TrendingUp className="w-4 h-4 text-amber-400" />
-            <span className="text-xs text-slate-500">За месяц</span>
+            <span className="text-xs text-ink-3">За месяц</span>
           </div>
-          <p className="text-2xl font-bold text-white">{stats.month}</p>
+          <p className="text-2xl font-bold text-ink">{stats.month}</p>
         </div>
       </div>
 
       {/* Category breakdown */}
-      <div className="bg-[#1b1b22] border border-[#292a32] rounded-xl p-4">
+      <div className="bg-surface border border-line rounded-xl p-4">
         <div className="flex flex-wrap gap-2">
           {categoryStats.map(function(item) {
             return (
-              <div key={item[0]} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#101014] border border-[#292a32]">
-                <span className="text-xs text-slate-400">{CATEGORY_LABELS[item[0]] || item[0]}</span>
-                <span className="text-xs font-bold text-emerald-400">{item[1]}</span>
+              <div key={item[0]} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-page border border-line">
+                <span className="text-xs text-ink-3">{CATEGORY_LABELS[item[0]] || item[0]}</span>
+                <span className="text-xs font-bold text-brand-text">{item[1]}</span>
               </div>
             );
           })}
@@ -415,22 +415,22 @@ export default function AdminActivityFeed(props) {
       </div>
 
       {/* Controls */}
-      <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl">
-        <div className="p-4 border-b border-[#292a32] space-y-3">
+      <div className="bg-surface border border-line rounded-2xl">
+        <div className="p-4 border-b border-line space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-            <div className="inline-flex rounded-lg bg-[#101014] border border-[#292a32] p-0.5">
-              <button onClick={function() { viewMode[1]('events'); }} className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors', viewMode[0] === 'events' ? 'bg-emerald-500/20 text-emerald-400' : 'text-slate-400 hover:text-white')}>
+            <div className="inline-flex rounded-lg bg-page border border-line p-0.5">
+              <button onClick={function() { viewMode[1]('events'); }} className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors', viewMode[0] === 'events' ? 'bg-emerald-500/20 text-brand-text' : 'text-ink-3 hover:text-ink')}>
                 <ActivityIcon className="w-4 h-4" /> По событиям
               </button>
-              <button onClick={function() { viewMode[1]('users'); }} className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors', viewMode[0] === 'users' ? 'bg-emerald-500/20 text-emerald-400' : 'text-slate-400 hover:text-white')}>
+              <button onClick={function() { viewMode[1]('users'); }} className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors', viewMode[0] === 'users' ? 'bg-emerald-500/20 text-brand-text' : 'text-ink-3 hover:text-ink')}>
                 <Users className="w-4 h-4" /> По пользователям
               </button>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-sm text-slate-500 whitespace-nowrap">Всего: <span className="text-white font-bold">{filteredActivities.length}</span></span>
+              <span className="text-sm text-ink-3 whitespace-nowrap">Всего: <span className="text-ink font-bold">{filteredActivities.length}</span></span>
               <Select value={dateFilter[0]} onValueChange={function(v) { dateFilter[1](v); shown[1](30); }}>
-                <SelectTrigger className="w-[130px] h-9 text-xs bg-[#101014] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-                <SelectContent className="bg-[#292a32] border-[#292a32]">
+                <SelectTrigger className="w-[130px] h-9 text-xs bg-page border-line text-ink"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-raised border-line">
                   <SelectItem value="all">Всё время</SelectItem>
                   <SelectItem value="today">Сегодня</SelectItem>
                   <SelectItem value="week">За неделю</SelectItem>
@@ -441,9 +441,9 @@ export default function AdminActivityFeed(props) {
               </Select>
               {dateFilter[0] === 'custom' && (
                 <span className="flex items-center gap-1.5">
-                  <Input type="date" aria-label="С" value={dateFrom[0]} onChange={function(e) { dateFrom[1](e.target.value); shown[1](30); }} className="h-9 w-[140px] bg-[#101014] border-[#292a32] text-white text-xs" />
-                  <span className="text-slate-500">—</span>
-                  <Input type="date" aria-label="По" value={dateTo[0]} onChange={function(e) { dateTo[1](e.target.value); shown[1](30); }} className="h-9 w-[140px] bg-[#101014] border-[#292a32] text-white text-xs" />
+                  <Input type="date" aria-label="С" value={dateFrom[0]} onChange={function(e) { dateFrom[1](e.target.value); shown[1](30); }} className="h-9 w-[140px] bg-page border-line text-ink text-xs" />
+                  <span className="text-ink-3">—</span>
+                  <Input type="date" aria-label="По" value={dateTo[0]} onChange={function(e) { dateTo[1](e.target.value); shown[1](30); }} className="h-9 w-[140px] bg-page border-line text-ink text-xs" />
                 </span>
               )}
             </div>
@@ -451,12 +451,12 @@ export default function AdminActivityFeed(props) {
 
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <Input placeholder="Поиск по email, имени, описанию..." value={searchQuery[0]} onChange={function(e) { searchQuery[1](e.target.value); }} className="pl-9 bg-[#101014] border-[#292a32] text-white placeholder:text-slate-600 h-9" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
+              <Input placeholder="Поиск по email, имени, описанию..." value={searchQuery[0]} onChange={function(e) { searchQuery[1](e.target.value); }} className="pl-9 bg-page border-line text-ink placeholder:text-slate-600 h-9" />
             </div>
             <Select value={categoryFilter[0]} onValueChange={categoryFilter[1]}>
-              <SelectTrigger className="w-full sm:w-[160px] h-9 text-xs bg-[#101014] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-              <SelectContent className="bg-[#292a32] border-[#292a32]">
+              <SelectTrigger className="w-full sm:w-[160px] h-9 text-xs bg-page border-line text-ink"><SelectValue /></SelectTrigger>
+              <SelectContent className="bg-raised border-line">
                 <SelectItem value="all">Все события</SelectItem>
                 {Object.entries(CATEGORY_LABELS).map(function(item) { return <SelectItem key={item[0]} value={item[0]}>{item[1]}</SelectItem>; })}
               </SelectContent>
@@ -466,24 +466,24 @@ export default function AdminActivityFeed(props) {
 
         {/* Events view */}
         {viewMode[0] === 'events' && (
-          <div className="divide-y divide-[#292a32]">
+          <div className="divide-y divide-line">
             {filteredActivities.length === 0 ? (
-              <div className="p-12 text-center text-slate-500">
+              <div className="p-12 text-center text-ink-3">
                 <ActivityIcon className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>Событий не найдено</p>
               </div>
             ) : (
               filteredActivities.slice(0, shown[0]).map(function(a) {
                 return (
-                  <div key={a.id} className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 hover:bg-[#101014] transition-colors">
+                  <div key={a.id} className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 hover:bg-page transition-colors">
                     <div className="flex-shrink-0">
                       <span className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium border', a.meta.badge)}>{a.meta.label}</span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-white truncate font-medium">{a.description}</p>
-                      <p className="text-xs text-slate-500 mt-0.5 truncate">{a.user}</p>
+                      <p className="text-sm text-ink truncate font-medium">{a.description}</p>
+                      <p className="text-xs text-ink-3 mt-0.5 truncate">{a.user}</p>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-slate-500 whitespace-nowrap flex-shrink-0">
+                    <div className="flex items-center gap-2 text-xs text-ink-3 whitespace-nowrap flex-shrink-0">
                       <span className="sm:hidden">{formatDate(a.created_date).split(' ').slice(0, 2).join(' ')}</span>
                       <span className="hidden sm:inline">{formatDate(a.created_date)}</span>
                     </div>
@@ -493,7 +493,7 @@ export default function AdminActivityFeed(props) {
             )}
             {filteredActivities.length > shown[0] && (
               <div className="p-3 text-center">
-                <button type="button" onClick={function() { shown[1](shown[0] + 30); }} className="h-9 rounded-lg bg-[#292a32] px-4 text-sm text-slate-200">
+                <button type="button" onClick={function() { shown[1](shown[0] + 30); }} className="h-9 rounded-lg bg-raised px-4 text-sm text-ink-2">
                   Показать ещё ({filteredActivities.length - shown[0]})
                 </button>
               </div>
@@ -503,9 +503,9 @@ export default function AdminActivityFeed(props) {
 
         {/* Users view */}
         {viewMode[0] === 'users' && (
-          <div className="divide-y divide-[#292a32]">
+          <div className="divide-y divide-line">
             {groupedByUser.length === 0 ? (
-              <div className="p-12 text-center text-slate-500">
+              <div className="p-12 text-center text-ink-3">
                 <Users className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>Пользователей не найдено</p>
               </div>
@@ -515,25 +515,25 @@ export default function AdminActivityFeed(props) {
                 return (
                   <div key={group.user} className="p-3 sm:p-4">
                     <button onClick={function() { var prev = expandedUsers[0]; var next = {}; next[group.user] = !prev[group.user]; expandedUsers[1](Object.assign({}, prev, next)); }} className="w-full flex items-center gap-3 text-left">
-                      <div className="w-8 h-8 rounded-full bg-[#292a32] border border-[#292a32] flex items-center justify-center flex-shrink-0">
-                        <span className="text-xs font-bold text-slate-300">{(group.user[0] || '?').toUpperCase()}</span>
+                      <div className="w-8 h-8 rounded-full bg-raised border border-line flex items-center justify-center flex-shrink-0">
+                        <span className="text-xs font-bold text-ink-2">{(group.user[0] || '?').toUpperCase()}</span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">{group.user}</p>
-                        <p className="text-xs text-slate-500">{group.count} событий · последний: {formatDate(group.lastActivity)}</p>
+                        <p className="text-sm font-medium text-ink truncate">{group.user}</p>
+                        <p className="text-xs text-ink-3">{group.count} событий · последний: {formatDate(group.lastActivity)}</p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
-                        <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">{group.count}</span>
-                        {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                        <span className="text-xs font-bold text-brand-text bg-emerald-500/10 px-2 py-0.5 rounded-full">{group.count}</span>
+                        {isExpanded ? <ChevronUp className="w-4 h-4 text-ink-3" /> : <ChevronDown className="w-4 h-4 text-ink-3" />}
                       </div>
                     </button>
                     {isExpanded && (
-                      <div className="mt-3 ml-11 space-y-1.5 border-l border-[#292a32] pl-4">
+                      <div className="mt-3 ml-11 space-y-1.5 border-l border-line pl-4">
                         {group.activities.slice(0, 50).map(function(a) {
                           return (
                             <div key={a.id} className="flex items-start gap-2 text-xs py-1">
                               <span className={cn('inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border flex-shrink-0', a.meta.badge)}>{a.meta.label}</span>
-                              <span className="text-slate-300 truncate flex-1">{a.description}</span>
+                              <span className="text-ink-2 truncate flex-1">{a.description}</span>
                               <span className="text-slate-600 whitespace-nowrap flex-shrink-0">{formatDate(a.created_date)}</span>
                             </div>
                           );

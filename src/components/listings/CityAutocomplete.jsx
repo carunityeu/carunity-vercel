@@ -184,12 +184,12 @@ export default function CityAutocomplete({ value, onChange, country, error, clas
     setOpen(false);
   };
 
-  const baseCls = "h-11 w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl px-4 pr-10 text-sm outline-none transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-slate-400";
+  const baseCls = "h-11 w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl px-4 pr-10 text-sm outline-none transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-ink-3";
 
   return (
     <div ref={wrapperRef} className="relative">
       <div className="relative">
-        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3 pointer-events-none" />
         <input
           type="text"
           value={query}
@@ -204,7 +204,7 @@ export default function CityAutocomplete({ value, onChange, country, error, clas
           aria-autocomplete="list"
         />
         {query && (
-          <button type="button" onClick={handleClear} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <button type="button" onClick={handleClear} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-3 hover:text-slate-600 dark:hover:text-slate-200">
             <X className="w-4 h-4" />
           </button>
         )}
@@ -213,7 +213,7 @@ export default function CityAutocomplete({ value, onChange, country, error, clas
       {open && (
         <div className="absolute z-[60] top-full mt-1 left-0 right-0 max-h-[260px] overflow-y-auto overscroll-contain bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl" role="listbox">
           {suggestions.length === 0 ? (
-            <p className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t('listing.city_none', 'Ничего не найдено — можно ввести вручную')}</p>
+            <p className="px-4 py-3 text-xs text-ink-3 dark:text-slate-400">{t('listing.city_none', 'Ничего не найдено — можно ввести вручную')}</p>
           ) : suggestions.map((city, i) => (
             <button
               key={`${city.country}-${city.name}`}
@@ -226,15 +226,15 @@ export default function CityAutocomplete({ value, onChange, country, error, clas
                 i > 0 && "border-t border-slate-100 dark:border-slate-700/50"
               )}
             >
-              <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-ink-3 flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <span className="text-sm font-medium text-slate-900 dark:text-white">{getDisplayName(city)}</span>
                 {getDisplayName(city) !== city.name && (
-                  <span className="text-xs text-slate-400 ml-1.5">{city.name}</span>
+                  <span className="text-xs text-ink-3 ml-1.5">{city.name}</span>
                 )}
               </div>
               {!country && (
-                <span className="text-xs text-slate-400 flex-shrink-0">{t(`listing.country_${city.country.toLowerCase()}`, city.country)}</span>
+                <span className="text-xs text-ink-3 flex-shrink-0">{t(`listing.country_${city.country.toLowerCase()}`, city.country)}</span>
               )}
             </button>
           ))}

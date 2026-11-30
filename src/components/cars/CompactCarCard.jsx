@@ -41,7 +41,7 @@ export default function CompactCarCard({ car, showLocation = false, vehicleType 
         {/* Brand + Model + Price */}
          <div className="flex items-start justify-between gap-1">
            <span className="text-[13px] font-bold text-slate-900 dark:text-white uppercase tracking-wide leading-tight truncate">
-             {car.brand} {car.model} {car.year && <span className="text-slate-400 dark:text-slate-400 text-[12px] font-semibold ml-0.5">({car.year})</span>}
+             {car.brand} {car.model} {car.year && <span className="text-ink-3 dark:text-slate-400 text-[12px] font-semibold ml-0.5">({car.year})</span>}
            </span>
            <span className="text-[13px] font-bold text-slate-900 dark:text-white whitespace-nowrap flex-shrink-0">
              {formatPrice(car.price)}
@@ -51,7 +51,7 @@ export default function CompactCarCard({ car, showLocation = false, vehicleType 
         {/* Trim level (left) + price rating (right) on one line */}
         {(car.trim_level || rating?.score) && (
           <div className="flex items-center justify-between gap-2 mt-0.5 min-h-[15px]">
-            <div className="min-w-0 text-[11px] text-slate-500 dark:text-slate-400 leading-snug truncate">
+            <div className="min-w-0 text-[11px] text-ink-3 dark:text-slate-400 leading-snug truncate">
               {car.trim_level}
             </div>
             {rating?.score ? (

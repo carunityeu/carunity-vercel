@@ -47,7 +47,7 @@ export default function FeaturesFilter({ selected, onChange }) {
     <div className="pt-2 space-y-3">
       {/* Search box */}
       <div className="relative">
-        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink-3 pointer-events-none" />
         <Input
           placeholder={t('filters.search_feature', 'Поиск опции...')}
           value={search}
@@ -60,7 +60,7 @@ export default function FeaturesFilter({ selected, onChange }) {
       <div className="max-h-64 overflow-y-auto space-y-3 pr-1">
         {filteredSections.map(section => (
           <div key={section.titleKey}>
-            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+            <p className="text-[10px] font-semibold text-ink-3 uppercase tracking-wider mb-1.5">
               {t(section.titleKey, featureSectionTitles[section.titleKey])}
             </p>
             <div className="space-y-1.5">
@@ -81,7 +81,7 @@ export default function FeaturesFilter({ selected, onChange }) {
           </div>
         ))}
         {filteredSections.length === 0 && (
-          <p className="text-xs text-slate-400 text-center py-3">
+          <p className="text-xs text-ink-3 text-center py-3">
             {t('filters.no_features_found', 'Ничего не найдено')}
           </p>
         )}

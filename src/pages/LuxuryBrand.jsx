@@ -69,25 +69,25 @@ export default function LuxuryBrand() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-page text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
 
         {/* Back + Breadcrumb */}
         <div className="flex items-center gap-3 mb-6">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-1.5 text-slate-400 hover:text-emerald-400 transition-colors text-sm"
+            className="flex items-center gap-1.5 text-ink-3 hover:text-brand-text transition-colors text-sm"
           >
             <ChevronLeft className="w-4 h-4" />
             {t('common.back', 'Назад')}
           </button>
           <span className="text-slate-600">|</span>
-          <nav className="flex items-center gap-2 text-sm text-slate-400">
-            <Link to="/" className="hover:text-white transition-colors">{t('breadcrumb.home', 'Главная')}</Link>
+          <nav className="flex items-center gap-2 text-sm text-ink-3">
+            <Link to="/" className="hover:text-ink transition-colors">{t('breadcrumb.home', 'Главная')}</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link to="/LuxuryBrand" className="hover:text-white transition-colors">{t('luxury.title')}</Link>
+            <Link to="/LuxuryBrand" className="hover:text-ink transition-colors">{t('luxury.title')}</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-white">{brand}</span>
+            <span className="text-ink">{brand}</span>
           </nav>
         </div>
 
@@ -99,11 +99,11 @@ export default function LuxuryBrand() {
                 <img src={brandInfo.logo} alt={brand} className="w-full h-full object-contain" style={{ filter: 'brightness(0) invert(1)' }} />
               </div>
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center text-2xl font-black">{brand[0]}</div>
+              <div className="w-16 h-16 rounded-2xl bg-raised flex items-center justify-center text-2xl font-black">{brand[0]}</div>
             )}
             <div>
-              <h1 className="text-3xl font-black text-white">{brand}</h1>
-              <p className="text-slate-400 text-sm mt-0.5">{cars.length} {t('catalog.cars')}</p>
+              <h1 className="text-3xl font-black text-ink">{brand}</h1>
+              <p className="text-ink-3 text-sm mt-0.5">{cars.length} {t('catalog.cars')}</p>
             </div>
           </div>
 
@@ -111,7 +111,7 @@ export default function LuxuryBrand() {
           <select
             value={sortBy}
             onChange={e => setSortBy(e.target.value)}
-            className="bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-4 py-2 outline-none cursor-pointer"
+            className="bg-raised border border-line text-ink text-sm rounded-xl px-4 py-2 outline-none cursor-pointer"
           >
             <option value="newest">{t('catalog.sort_newest')}</option>
             <option value="price_asc">{t('catalog.sort_price_asc')}</option>
@@ -122,21 +122,21 @@ export default function LuxuryBrand() {
         <div className="flex gap-6">
           {/* Sidebar filters */}
           <aside className="hidden lg:flex flex-col gap-5 w-72 flex-shrink-0 max-h-[calc(100vh-120px)] overflow-y-auto">
-            <div className="bg-slate-900 rounded-2xl p-6">
+            <div className="bg-surface rounded-2xl p-6">
               <div className="flex items-center justify-between mb-5">
-                <div className="flex items-center gap-2 text-white font-semibold">
+                <div className="flex items-center gap-2 text-ink font-semibold">
                    <SlidersHorizontal className="w-4 h-4" /> {t('catalog.filters')}
                 </div>
-                <button onClick={resetFilters} className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                <button onClick={resetFilters} className="text-xs text-brand-text hover:text-brand-text flex items-center gap-1">
                   <RotateCcw className="w-3 h-3" /> {t('catalog.reset_all')}
                 </button>
               </div>
 
               {/* Model */}
               <div className="mb-5">
-                <label className="text-xs text-slate-400 font-medium mb-2 block">{t('home.search_model')}</label>
+                <label className="text-xs text-ink-3 font-medium mb-2 block">{t('home.search_model')}</label>
                 <select value={filterModel} onChange={e => setFilterModel(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none">
+                  className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none">
                   <option value="">{t('luxury.all_models')}</option>
                   {models.map(m => <option key={m} value={m}>{m}</option>)}
                 </select>
@@ -144,42 +144,42 @@ export default function LuxuryBrand() {
 
               {/* Price */}
               <div className="mb-5">
-                <label className="text-xs text-slate-400 font-medium mb-2 block">{t('luxury.price_eur')}</label>
+                <label className="text-xs text-ink-3 font-medium mb-2 block">{t('luxury.price_eur')}</label>
                 <div className="flex gap-2">
                   <input type="number" placeholder={t('luxury.from')} value={filterPriceMin} onChange={e => setFilterPriceMin(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none placeholder-slate-600" />
+                    className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none placeholder:text-ink-3" />
                   <input type="number" placeholder={t('luxury.to')} value={filterPriceMax} onChange={e => setFilterPriceMax(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none placeholder-slate-600" />
+                    className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none placeholder:text-ink-3" />
                 </div>
               </div>
 
               {/* Year */}
               <div className="mb-5">
-                <label className="text-xs text-slate-400 font-medium mb-2 block">{t('car.spec_year')}</label>
+                <label className="text-xs text-ink-3 font-medium mb-2 block">{t('car.spec_year')}</label>
                 <div className="flex gap-2">
                   <input type="number" placeholder={t('luxury.from')} value={filterYearMin} onChange={e => setFilterYearMin(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none placeholder-slate-600" />
+                    className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none placeholder:text-ink-3" />
                   <input type="number" placeholder={t('luxury.to')} value={filterYearMax} onChange={e => setFilterYearMax(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none placeholder-slate-600" />
+                    className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none placeholder:text-ink-3" />
                 </div>
               </div>
 
               {/* Mileage */}
               <div className="mb-5">
-                <label className="text-xs text-slate-400 font-medium mb-2 block">{t('luxury.mileage_km')}</label>
+                <label className="text-xs text-ink-3 font-medium mb-2 block">{t('luxury.mileage_km')}</label>
                 <div className="flex gap-2">
                   <input type="number" placeholder={t('luxury.from')} value={filterMileageMin} onChange={e => setFilterMileageMin(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none placeholder-slate-600" />
+                    className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none placeholder:text-ink-3" />
                   <input type="number" placeholder={t('luxury.to')} value={filterMileageMax} onChange={e => setFilterMileageMax(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none placeholder-slate-600" />
+                    className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none placeholder:text-ink-3" />
                 </div>
               </div>
 
               {/* Fuel */}
               <div className="mb-6">
-                <label className="text-xs text-slate-400 font-medium mb-2 block">{t('car.spec_fuel')}</label>
+                <label className="text-xs text-ink-3 font-medium mb-2 block">{t('car.spec_fuel')}</label>
                 <select value={filterFuel} onChange={e => setFilterFuel(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 outline-none">
+                  className="w-full bg-raised border border-line text-ink text-sm rounded-xl px-3 py-2.5 outline-none">
                   <option value="">{t('home.any_fuel')}</option>
                   {['petrol','diesel','electric','hybrid','plugin_hybrid','gas'].map(k => <option key={k} value={k}>{t('fuel_types.' + k)}</option>)}
                 </select>
@@ -197,17 +197,17 @@ export default function LuxuryBrand() {
           {/* Cars grid */}
           <div className="flex-1">
             {isLoading ? (
-              <div className="text-center py-20 text-slate-400">{t('catalog.loading')}</div>
+              <div className="text-center py-20 text-ink-3">{t('catalog.loading')}</div>
             ) : filtered.length === 0 ? (
-              <div className="text-center py-20 text-slate-400">{t('luxury.no_cars')}</div>
+              <div className="text-center py-20 text-ink-3">{t('luxury.no_cars')}</div>
             ) : (
               <>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
                 {pagedCars.map(car => (
                   <Link key={car.id} to={`/LuxuryCarDetails?id=${car.id}`} className="group">
-                    <div className="bg-slate-900 rounded-2xl overflow-hidden hover:ring-1 hover:ring-emerald-500 transition-all duration-200">
+                    <div className="bg-surface rounded-2xl overflow-hidden hover:ring-1 hover:ring-emerald-500 transition-all duration-200">
                       {/* Image */}
-                      <div className="relative bg-slate-800 overflow-hidden" style={{ height: '180px' }}>
+                      <div className="relative bg-raised overflow-hidden" style={{ height: '180px' }}>
                         {car.image ? (
                           <img src={car.image} alt={`${car.brand} ${car.model}`}
                             className="w-full h-full object-cover transition-transform duration-300" />
@@ -226,12 +226,12 @@ export default function LuxuryBrand() {
 
                       {/* Info */}
                       <div className="p-4">
-                        <h3 className="font-bold text-white text-sm leading-tight mb-1">
+                        <h3 className="font-bold text-ink text-sm leading-tight mb-1">
                           {car.brand} {car.model}
-                          {car.subtitle && <span className="text-slate-400 font-normal"> {car.subtitle}</span>}
+                          {car.subtitle && <span className="text-ink-3 font-normal"> {car.subtitle}</span>}
                         </h3>
                         {car.price && (
-                          <p className="text-emerald-400 font-bold text-base mb-3">
+                          <p className="text-brand-text font-bold text-base mb-3">
                             {car.price.toLocaleString('ru-RU')} €
                           </p>
                         )}
@@ -239,17 +239,17 @@ export default function LuxuryBrand() {
                         {/* Specs badges */}
                         <div className="flex flex-wrap gap-1.5 mb-3">
                           {car.year && (
-                            <span className="flex items-center gap-1 text-xs text-slate-400 bg-slate-800 rounded-lg px-2 py-1">
+                            <span className="flex items-center gap-1 text-xs text-ink-3 bg-raised rounded-lg px-2 py-1">
                               <Calendar className="w-3 h-3" />{car.year}
                             </span>
                           )}
                           {car.mileage && (
-                            <span className="flex items-center gap-1 text-xs text-slate-400 bg-slate-800 rounded-lg px-2 py-1">
+                            <span className="flex items-center gap-1 text-xs text-ink-3 bg-raised rounded-lg px-2 py-1">
                               <Gauge className="w-3 h-3" />{car.mileage.toLocaleString('ru-RU')} {t('car.km')}
                             </span>
                           )}
                           {car.fuel_type && (
-                            <span className="flex items-center gap-1 text-xs text-slate-400 bg-slate-800 rounded-lg px-2 py-1">
+                            <span className="flex items-center gap-1 text-xs text-ink-3 bg-raised rounded-lg px-2 py-1">
                               <Fuel className="w-3 h-3" />{t('fuel_types.' + car.fuel_type, car.fuel_type)}
                             </span>
                           )}
@@ -257,7 +257,7 @@ export default function LuxuryBrand() {
 
                         {/* Location */}
                         {car.description && (
-                          <div className="flex items-center gap-1 text-xs text-slate-500">
+                          <div className="flex items-center gap-1 text-xs text-ink-3">
                             <MapPin className="w-3 h-3" />
                             <span className="truncate">{car.description}</span>
                           </div>

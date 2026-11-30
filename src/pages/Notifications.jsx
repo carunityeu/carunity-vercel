@@ -18,14 +18,14 @@ const typeConfig = {
   car_favorited: { icon: Heart, color: 'text-pink-500', bg: 'bg-pink-100 dark:bg-pink-900/30' },
   saved_search_match: { icon: Search, color: 'text-blue-500', bg: 'bg-blue-100 dark:bg-blue-900/30' },
   promotion_ending: { icon: Zap, color: 'text-amber-500', bg: 'bg-amber-100 dark:bg-amber-900/30' },
-  promotion_ended: { icon: ZapOff, color: 'text-slate-500', bg: 'bg-slate-100 dark:bg-slate-800' },
-  price_drop: { icon: Tag, color: 'text-emerald-500', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+  promotion_ended: { icon: ZapOff, color: 'text-ink-3', bg: 'bg-slate-100 dark:bg-slate-800' },
+  price_drop: { icon: Tag, color: 'text-brand-text', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
   new_message: { icon: MessageSquare, color: 'text-blue-500', bg: 'bg-blue-100 dark:bg-blue-900/30' },
   offer_received: { icon: Tag, color: 'text-purple-500', bg: 'bg-purple-100 dark:bg-purple-900/30' },
-  offer_accepted: { icon: CheckCheck, color: 'text-emerald-500', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+  offer_accepted: { icon: CheckCheck, color: 'text-brand-text', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
   view_decline: { icon: TrendingDown, color: 'text-amber-500', bg: 'bg-amber-100 dark:bg-amber-900/30' },
-  fast_sale_match: { icon: Zap, color: 'text-emerald-500', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
-  listing_expiring: { icon: Zap, color: 'text-emerald-500', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+  fast_sale_match: { icon: Zap, color: 'text-brand-text', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+  listing_expiring: { icon: Zap, color: 'text-brand-text', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
 };
 
 export default function Notifications() {
@@ -107,7 +107,7 @@ export default function Notifications() {
           </Button>
           <div className="flex-1 min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-500 flex-shrink-0" />
+              <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-brand-text flex-shrink-0" />
               {t('notifications.title')}
               {unreadCount > 0 && (
                 <span className="bg-red-500 text-white text-sm font-bold px-2 py-0.5 rounded-full">{unreadCount}</span>
@@ -156,7 +156,7 @@ export default function Notifications() {
             <div className="text-center py-16 sm:py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
               <Bell className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
               <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{t('notifications.empty_title')}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{t('notifications.empty_desc')}</p>
+              <p className="text-sm text-ink-3 dark:text-slate-400">{t('notifications.empty_desc')}</p>
             </div>
           ) : (
             <>
@@ -191,8 +191,8 @@ export default function Notifications() {
                          </p>
                          {!n.is_read && <div className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0 mt-1" />}
                         </div>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{translatedContent}</p>
-                      <p className="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                        <p className="text-sm text-ink-3 dark:text-slate-400 mt-0.5">{translatedContent}</p>
+                      <p className="text-xs text-ink-3 dark:text-slate-500 mt-1.5">
                         {formatDistanceToNow(new Date(n.created_date), { addSuffix: true, locale: dateFnsLocale })}
                       </p>
                     </div>
@@ -218,7 +218,7 @@ export default function Notifications() {
                   <div className="px-4 pb-3 flex items-center justify-end opacity-0 group-hover:opacity-100 transition-opacity -mt-1">
                     <button
                       onClick={() => deleteNotification.mutate(n.id)}
-                      className="text-xs text-slate-400 hover:text-red-500 dark:hover:text-red-400 flex items-center gap-1 transition-colors"
+                      className="text-xs text-ink-3 hover:text-red-500 dark:hover:text-red-400 flex items-center gap-1 transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       {t('notifications.delete')}

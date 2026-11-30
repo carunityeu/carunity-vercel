@@ -28,7 +28,7 @@ function renderBlocks(content) {
         <figure key={idx} className="my-6">
           <img src={block.url} alt={block.caption || ''} className="w-full rounded-xl object-cover max-h-[500px]" />
           {block.caption && (
-            <figcaption className="text-sm text-slate-400 mt-2 text-center">{block.caption}</figcaption>
+            <figcaption className="text-sm text-ink-3 mt-2 text-center">{block.caption}</figcaption>
           )}
         </figure>
       );
@@ -86,7 +86,7 @@ export default function ArticleDetail() {
   if (isLoading || !articleId) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
       </div>
     );
   }
@@ -94,7 +94,7 @@ export default function ArticleDetail() {
   if (!article) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-slate-500">{t('news.article_not_found')}</p>
+        <p className="text-ink-3">{t('news.article_not_found')}</p>
         <Link to="/AutoNews" className="text-emerald-600 hover:underline">← {t('news.back_to_news')}</Link>
       </div>
     );
@@ -106,7 +106,7 @@ export default function ArticleDetail() {
         {/* Back */}
         <button
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-slate-400 hover:text-slate-700 dark:hover:text-white mb-8 text-sm"
+          className="inline-flex items-center gap-2 text-ink-3 hover:text-slate-700 dark:hover:text-white mb-8 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           {t('news.title', 'Новости')}
@@ -129,8 +129,8 @@ export default function ArticleDetail() {
 
 
         {/* Meta */}
-        <div className="flex items-center gap-3 text-sm text-slate-400 mb-8 pb-4 border-b border-slate-100 dark:border-slate-800">
-          <span className="text-emerald-500 font-medium">{t('news.label')}</span>
+        <div className="flex items-center gap-3 text-sm text-ink-3 mb-8 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <span className="text-brand-text font-medium">{t('news.label')}</span>
           {article.published_at && (
             <span>{format(new Date(article.published_at), 'H:mm · d MMM yyyy', { locale: dateLocale })}</span>
           )}
@@ -173,12 +173,12 @@ export default function ArticleDetail() {
                     {car.images?.[0] ? (
                       <img src={car.images[0]} alt={car.title} className="w-full h-full object-cover transition-transform duration-300" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-300 text-2xl">🚗</div>
+                      <div className="w-full h-full flex items-center justify-center text-ink-2 text-2xl">🚗</div>
                     )}
                   </div>
                   <p className="font-bold text-slate-900 dark:text-white text-sm">{new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : lang).format(car.price)} €</p>
-                  <p className="text-xs text-slate-500">{car.brand} {car.model} {car.year && `${car.year}–${new Date().getFullYear()}`}</p>
-                  {car.mileage != null && <p className="text-xs text-slate-400">{car.year} / {new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : lang).format(car.mileage)} {t('car.km')}</p>}
+                  <p className="text-xs text-ink-3">{car.brand} {car.model} {car.year && `${car.year}–${new Date().getFullYear()}`}</p>
+                  {car.mileage != null && <p className="text-xs text-ink-3">{car.year} / {new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : lang).format(car.mileage)} {t('car.km')}</p>}
                 </Link>
               ))}
             </div>
@@ -219,7 +219,7 @@ export default function ArticleDetail() {
                         : a.title}
                     </p>
                     {a.published_at && (
-                      <p className="text-xs text-slate-400 mt-1">{format(new Date(a.published_at), 'd MMM', { locale: dateLocale })}</p>
+                      <p className="text-xs text-ink-3 mt-1">{format(new Date(a.published_at), 'd MMM', { locale: dateLocale })}</p>
                     )}
                   </div>
                 </button>

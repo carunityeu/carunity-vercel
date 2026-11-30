@@ -280,7 +280,7 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
     if (user?.email) grantMainBonus(user.email, 'listing_created').catch(() => {});
   };
 
-  const baseCls = "h-11 bg-slate-100 dark:bg-slate-900 border-transparent dark:border-slate-700 text-slate-900 dark:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-slate-400";
+  const baseCls = "h-11 bg-slate-100 dark:bg-slate-900 border-transparent dark:border-slate-700 text-slate-900 dark:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-ink-3";
   const fieldClass = (field) => cn(baseCls, errors[field] && 'border-red-400 focus:border-red-400');
   const triggerClass = (field) => cn(baseCls, errors[field] && 'border-red-400');
   const FieldError = ({ field }) => errors[field] ? <p className="text-xs text-red-500 mt-1">{errors[field]}</p> : null;
@@ -377,10 +377,10 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
               return (
                 <React.Fragment key={s.num}>
                   <div className="flex flex-col items-center">
-                    <div className={cn("w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-all", step >= s.num ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-400")}>
+                    <div className={cn("w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-all", step >= s.num ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-ink-3")}>
                       {step > s.num ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : <Icon className="w-4 h-4 sm:w-5 sm:h-5" />}
                     </div>
-                    <span className={cn("text-[10px] sm:text-xs mt-1 sm:mt-2 text-center hidden sm:block", step >= s.num ? "text-slate-900 dark:text-white" : "text-slate-400")}>{t(s.titleKey)}</span>
+                    <span className={cn("text-[10px] sm:text-xs mt-1 sm:mt-2 text-center hidden sm:block", step >= s.num ? "text-slate-900 dark:text-white" : "text-ink-3")}>{t(s.titleKey)}</span>
                   </div>
                   {idx < steps.length - 1 && <div className={cn("flex-1 h-1 mx-1 sm:mx-2 rounded-full transition-colors", step > s.num ? "bg-emerald-500" : "bg-slate-100")} />}
                 </React.Fragment>
@@ -474,11 +474,11 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
                       </div>
                     ))}
                     <label className={`aspect-[4/3] rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50 transition-colors ${uploadingCount>0?'pointer-events-none opacity-60':''}`}>
-                      {uploadingCount > 0 ? <><Loader2 className="w-8 h-8 text-emerald-500 animate-spin mb-1" /><span className="text-xs text-slate-500">{t('listing.uploading')} {uploadingCount}...</span></> : <><Upload className="w-8 h-8 text-slate-400 mb-2" /><span className="text-sm text-slate-500">{t('listing.upload')}</span></>}
+                      {uploadingCount > 0 ? <><Loader2 className="w-8 h-8 text-brand-text animate-spin mb-1" /><span className="text-xs text-ink-3">{t('listing.uploading')} {uploadingCount}...</span></> : <><Upload className="w-8 h-8 text-ink-3 mb-2" /><span className="text-sm text-ink-3">{t('listing.upload')}</span></>}
                       <input type="file" accept="image/*" multiple className="hidden" onChange={handleImageSelect} />
                     </label>
                   </div>
-                  <p className="text-sm text-slate-500 mt-2">{t('listing.photos_hint')}</p>
+                  <p className="text-sm text-ink-3 mt-2">{t('listing.photos_hint')}</p>
                 </div>
                 {cropQueue.length > 0 && <ImageCropModal imageSrc={cropQueue[0].src} onDone={handleCropDone} onCancel={handleCropCancel} />}
                 <div>
@@ -493,22 +493,22 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
               <motion.div key="s4" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }} className="space-y-6">
                 {paymentSuccess ? (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-6"><Check className="w-12 h-12 text-emerald-500" /></div>
+                    <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-6"><Check className="w-12 h-12 text-brand-text" /></div>
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{t('listing.published_title')}</h2>
-                    <p className="text-slate-500 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
+                    <p className="text-ink-3 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
                     <button onClick={() => window.location.href = '/VehicleCatalog?type=' + (entityName?.toLowerCase() || '')} className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition-colors">{t('listing.view_listing')} →</button>
                   </div>
                 ) : (
                   <>
                     <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{t('listing.choose_plan')}</h2>
-                    <p className="text-slate-500 dark:text-slate-400 mb-6">{t('listing.choose_plan_desc')}</p>
+                    <p className="text-ink-3 dark:text-slate-400 mb-6">{t('listing.choose_plan_desc')}</p>
                     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                         <div className="text-lg font-bold text-slate-900 dark:text-white">{t('listing.base_plan')}</div>
                         <div className="text-xl font-bold text-slate-900 dark:text-white">{BASE_LISTING_PRICE}€ / 30 {t('listing.days')}</div>
                       </div>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">{t('listing.base_plan_desc')}</p>
-                      <ul className="space-y-1">{[t('listing.feat_1'),t('listing.feat_2'),t('listing.feat_3'),t('listing.feat_4'),t('listing.feat_5')].map(f => <li key={f} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><Check className="w-4 h-4 text-slate-400 flex-shrink-0" />{f}</li>)}</ul>
+                      <p className="text-sm text-ink-3 dark:text-slate-400 mb-3">{t('listing.base_plan_desc')}</p>
+                      <ul className="space-y-1">{[t('listing.feat_1'),t('listing.feat_2'),t('listing.feat_3'),t('listing.feat_4'),t('listing.feat_5')].map(f => <li key={f} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><Check className="w-4 h-4 text-ink-3 flex-shrink-0" />{f}</li>)}</ul>
                     </div>
                     <div className="pt-2">
                       <Button onClick={() => setPaymentSuccess(true)} className="w-full h-12 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-base gap-2">

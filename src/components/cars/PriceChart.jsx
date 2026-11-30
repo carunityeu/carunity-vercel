@@ -63,8 +63,8 @@ function buildChartData(pricesMap) {
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 shadow-xl text-xs">
-      <p className="text-slate-400 mb-1.5 font-medium">{label}</p>
+    <div className="bg-surface border border-line rounded-xl px-3 py-2.5 shadow-xl text-xs">
+      <p className="text-ink-3 mb-1.5 font-medium">{label}</p>
       {payload.map(entry => (
         <div key={entry.dataKey} className="flex items-center gap-2 mb-0.5">
           <span>{COUNTRY_FLAGS[entry.dataKey]}</span>
@@ -100,7 +100,7 @@ export default function PriceChart({ prices, currentPrice }) {
 
   return (
     <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-3">
+      <p className="text-xs font-semibold text-ink-3 dark:text-slate-400 uppercase tracking-wide mb-3">
         {t('pricing.chart_title', 'Динамика цен · 6 месяцев')}
       </p>
 
@@ -153,14 +153,14 @@ export default function PriceChart({ prices, currentPrice }) {
         {countryCodes.map(code => (
           <div key={code} className="flex items-center gap-1.5">
             <div className="w-3 h-0.5 rounded-full" style={{ backgroundColor: COUNTRY_COLORS[code] }} />
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-ink-3 dark:text-slate-400">
               {COUNTRY_FLAGS[code]} {t(`countries.${code.toLowerCase()}`, code)} — {pricesMap[code]?.toLocaleString('ru-RU')} €
             </span>
           </div>
         ))}
       </div>
 
-      <p className="text-[10px] text-slate-400 dark:text-slate-600 mt-2">
+      <p className="text-[10px] text-ink-3 dark:text-slate-600 mt-2">
         {t('pricing.chart_disclaimer', '* Тренд смоделирован на основе рыночных данных и носит ориентировочный характер')}
       </p>
     </div>

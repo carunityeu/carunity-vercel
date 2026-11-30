@@ -382,19 +382,19 @@ export default function Help() {
       {/* Hero */}
       <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-center">
-          <HelpCircle className="w-12 h-12 md:w-16 md:h-16 text-emerald-400 mx-auto mb-4 md:mb-6" />
+          <HelpCircle className="w-12 h-12 md:w-16 md:h-16 text-brand-text mx-auto mb-4 md:mb-6" />
           <h1 className="text-2xl md:text-4xl font-bold mb-3 md:mb-4">{c.hero_title}</h1>
-          <p className="text-slate-400 text-base md:text-lg mb-6 md:mb-8">{c.hero_subtitle}</p>
+          <p className="text-ink-3 text-base md:text-lg mb-6 md:mb-8">{c.hero_subtitle}</p>
           <div className="max-w-xl mx-auto">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-3" />
               <input
                 type="text"
                 placeholder={c.search_placeholder}
                 value={searchQuery}
                 maxLength={2000}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-10 h-12 md:h-14 text-base md:text-lg rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-400" />
+                className="w-full pl-12 pr-10 h-12 md:h-14 text-base md:text-lg rounded-xl bg-white/10 border border-white/20 text-ink placeholder:text-ink-3 focus:outline-none focus:border-emerald-400" />
             </div>
           </div>
         </div>
@@ -422,7 +422,7 @@ export default function Help() {
                 
                   <Icon
                   className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-1 md:mb-2 ${
-                  selectedCategory === id ? 'text-white' : 'text-emerald-500'}`
+                  selectedCategory === id ? 'text-ink' : 'text-brand-text'}`
                   } />
                 
                   <h3 className="font-medium text-xs md:text-sm leading-tight">{cat.title}</h3>
@@ -448,8 +448,8 @@ export default function Help() {
           <div className="p-4 sm:p-6 md:p-8">
               {!noPreparedAnswer ?
             <div className="py-6 text-center">
-                  <HelpCircle className="w-10 h-10 md:w-12 md:h-12 text-slate-300 mx-auto mb-4" />
-                  <p className="text-slate-500">{c.not_found}</p>
+                  <HelpCircle className="w-10 h-10 md:w-12 md:h-12 text-ink-2 mx-auto mb-4" />
+                  <p className="text-ink-3">{c.not_found}</p>
                 </div> :
 
             <motion.div
@@ -462,10 +462,10 @@ export default function Help() {
                     {c.ai_fallback}
                   </p>
                   <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50/60 p-4 dark:bg-emerald-900/20 md:p-5">
-                    <p className="mb-2 break-words text-xs text-slate-500 dark:text-slate-400">{trimmedQuery}</p>
+                    <p className="mb-2 break-words text-xs text-ink-3 dark:text-slate-400">{trimmedQuery}</p>
                     {aiLoading ?
                 <div role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                        <Loader2 className="h-4 w-4 shrink-0 animate-spin text-emerald-500" aria-hidden="true" />
+                        <Loader2 className="h-4 w-4 shrink-0 animate-spin text-brand-text" aria-hidden="true" />
                         {aiLabels.thinking}
                       </div> :
                 aiError ?
@@ -507,15 +507,15 @@ export default function Help() {
               href="mailto:info@carunity.eu"
               className="bg-white dark:bg-slate-700 p-5 md:p-6 rounded-2xl hover:shadow-lg transition-shadow border border-slate-100 dark:border-slate-600 block">
               
-              <Mail className="w-9 h-9 md:w-10 md:h-10 text-emerald-500 mx-auto mb-3" />
+              <Mail className="w-9 h-9 md:w-10 md:h-10 text-brand-text mx-auto mb-3" />
               <h3 className="font-semibold text-slate-900 dark:text-white mb-1">Email</h3>
-              <p className="text-slate-500 dark:text-slate-300 text-sm">info@carunity.eu</p>
+              <p className="text-ink-3 dark:text-slate-300 text-sm">info@carunity.eu</p>
             </a>
 
             <div className="bg-white dark:bg-slate-700 p-5 md:p-6 rounded-2xl border border-slate-100 dark:border-slate-600">
-              <MessageSquare className="w-9 h-9 md:w-10 md:h-10 text-emerald-500 mx-auto mb-3" />
+              <MessageSquare className="w-9 h-9 md:w-10 md:h-10 text-brand-text mx-auto mb-3" />
               <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{c.chat_label}</h3>
-              <p className="text-slate-500 dark:text-slate-300 text-sm">{c.chat_hours}</p>
+              <p className="text-ink-3 dark:text-slate-300 text-sm">{c.chat_hours}</p>
             </div>
           </div>
         </div>

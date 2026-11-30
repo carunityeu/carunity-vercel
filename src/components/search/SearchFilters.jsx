@@ -188,7 +188,7 @@ export default function SearchFilters({
           )}
         </div>
         {activeFiltersCount > 0 && (
-          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs sm:text-sm text-slate-500 hover:text-slate-700 gap-1 h-8 sm:h-9 px-2">
+          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs sm:text-sm text-ink-3 hover:text-slate-700 gap-1 h-8 sm:h-9 px-2">
             <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
             <span className="hidden sm:inline">{t('catalog.reset_all')}</span>
           </Button>
@@ -245,7 +245,7 @@ export default function SearchFilters({
                   setLocalFilters(newFilters);
                   if (onFiltersChange) onFiltersChange(newFilters);
                 }}
-                className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                className="text-xs text-ink-3 hover:text-slate-600 dark:hover:text-slate-300"
               >
                 {t('catalog.reset_all', 'Сбросить')}
               </button>
@@ -267,7 +267,7 @@ export default function SearchFilters({
                   <SelectItem key={model} value={model}>
                     <span className="flex w-full items-center justify-between gap-4 min-w-[200px]">
                       <span>{model}</span>
-                      {modelCounts[model] ? <span className="text-emerald-500 ml-auto">({modelCounts[model]})</span> : <span className="ml-auto text-transparent">(-)</span>}
+                      {modelCounts[model] ? <span className="text-brand-text ml-auto">({modelCounts[model]})</span> : <span className="ml-auto text-transparent">(-)</span>}
                     </span>
                   </SelectItem>
                 ))}

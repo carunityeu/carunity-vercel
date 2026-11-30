@@ -10,7 +10,7 @@ const DEALER_IMG = 'https://media.base44.com/images/public/6973f00466c3a37f3d8e7
 
 function SectionImage({ src, alt }) {
   return (
-    <div className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
+    <div className="rounded-2xl overflow-hidden bg-surface border border-line">
       <img src={src} alt={alt} className="w-full h-auto object-cover" loading="lazy" />
     </div>
   );
@@ -51,48 +51,48 @@ function FormatsSection({ t }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
       <div>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-emerald-400 mb-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-text mb-3">
           {t('advertising_info.formats_title')}
         </h1>
-        <p className="text-lg sm:text-xl font-semibold text-white mb-4">
+        <p className="text-lg sm:text-xl font-semibold text-ink mb-4">
           {t('advertising_info.formats_subtitle')}
         </p>
-        <p className="text-slate-400 leading-relaxed mb-6">
+        <p className="text-ink-3 leading-relaxed mb-6">
           {t('advertising_info.formats_body')}
         </p>
 
         <div className="space-y-4 mb-6">
           {plans.map((plan) => (
-            <div key={plan.id} className="rounded-xl border border-slate-800 bg-slate-900/50 p-5">
+            <div key={plan.id} className="rounded-xl border border-line bg-surface/50 p-5">
               <div className="flex items-center gap-2 mb-2">
-                <h3 className="text-lg font-bold text-white">{plan.title}</h3>
+                <h3 className="text-lg font-bold text-ink">{plan.title}</h3>
                 <AdFormatPreviewBadge type={plan.id} />
               </div>
-              <p className="text-xs text-emerald-400 font-semibold uppercase tracking-widest mb-3">{plan.subtitle}</p>
+              <p className="text-xs text-brand-text font-semibold uppercase tracking-widest mb-3">{plan.subtitle}</p>
               <div className="flex items-baseline gap-1 mb-3">
-                <span className="text-2xl font-bold text-white">{plan.price}€</span>
-                <span className="text-sm text-slate-500">/ {plan.period}</span>
+                <span className="text-2xl font-bold text-ink">{plan.price}€</span>
+                <span className="text-sm text-ink-3">/ {plan.period}</span>
               </div>
               <ul className="space-y-2 mb-3">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-slate-300">
-                    <Check className="shrink-0 w-4 h-4 text-emerald-500 mt-0.5" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-ink-2">
+                    <Check className="shrink-0 w-4 h-4 text-brand-text mt-0.5" />
                     {f}
                   </li>
                 ))}
                 {plan.note && (
-                  <li className="flex items-start gap-2 text-sm font-semibold text-emerald-400 uppercase tracking-wide">
-                    <Check className="shrink-0 w-4 h-4 text-emerald-500 mt-0.5" />
+                  <li className="flex items-start gap-2 text-sm font-semibold text-brand-text uppercase tracking-wide">
+                    <Check className="shrink-0 w-4 h-4 text-brand-text mt-0.5" />
                     {plan.note}
                   </li>
                 )}
               </ul>
-              <p className="text-xs text-slate-500"><span className="font-semibold text-slate-400">{t('advertising.for_whom')}:</span> {plan.for}</p>
+              <p className="text-xs text-ink-3"><span className="font-semibold text-ink-3">{t('advertising.for_whom')}:</span> {plan.for}</p>
             </div>
           ))}
         </div>
 
-        <p className="text-sm text-slate-500 mb-6">{t('advertising_info.formats_contact')}</p>
+        <p className="text-sm text-ink-3 mb-6">{t('advertising_info.formats_contact')}</p>
         <a
           href={`mailto:contact@carunity.eu?subject=${t('advertising.email_subject')}`}
           className="inline-flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-medium text-sm"
@@ -113,24 +113,24 @@ function TargetedSection({ t }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
       <div>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-emerald-400 mb-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-text mb-3">
           {t('advertising_info.targeted_title')}
         </h1>
-        <p className="text-lg sm:text-xl font-semibold text-white mb-4">
+        <p className="text-lg sm:text-xl font-semibold text-ink mb-4">
           {t('advertising_info.targeted_subtitle')}
         </p>
-        <p className="text-slate-400 leading-relaxed mb-6">
+        <p className="text-ink-3 leading-relaxed mb-6">
           {t('advertising_info.targeted_body')}
         </p>
         <ul className="space-y-3 mb-6">
           {items.map((item, i) => (
-            <li key={i} className="flex items-start gap-3 text-slate-300">
-              <Check className="shrink-0 w-5 h-5 text-emerald-500 mt-0.5" />
+            <li key={i} className="flex items-start gap-3 text-ink-2">
+              <Check className="shrink-0 w-5 h-5 text-brand-text mt-0.5" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <p className="text-sm text-slate-500 mb-6">{t('advertising_info.targeted_contact')}</p>
+        <p className="text-sm text-ink-3 mb-6">{t('advertising_info.targeted_contact')}</p>
         <a
           href={`mailto:contact@carunity.eu?subject=${t('advertising.email_subject')}`}
           className="inline-flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-medium text-sm"
@@ -154,34 +154,34 @@ function PricingSection({ t }) {
   ];
   return (
     <div>
-      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-emerald-400 mb-3">
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-text mb-3">
         {t('advertising_info.pricing_title')}
       </h1>
-      <p className="text-lg sm:text-xl font-semibold text-white mb-4">
+      <p className="text-lg sm:text-xl font-semibold text-ink mb-4">
         {t('advertising_info.pricing_subtitle')}
       </p>
-      <p className="text-slate-400 leading-relaxed mb-8 max-w-2xl">
+      <p className="text-ink-3 leading-relaxed mb-8 max-w-2xl">
         {t('advertising_info.pricing_body')}
       </p>
 
       {/* Table (desktop) */}
-      <div className="hidden sm:block overflow-x-auto rounded-xl border border-slate-800">
+      <div className="hidden sm:block overflow-x-auto rounded-xl border border-line">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-slate-900 text-left">
-              <th className="px-4 py-3 font-semibold text-slate-300">{t('advertising_info.pricing_col_format')}</th>
-              <th className="px-4 py-3 font-semibold text-slate-300">{t('advertising_info.pricing_col_specs')}</th>
-              <th className="px-4 py-3 font-semibold text-slate-300">{t('advertising_info.pricing_col_price')}</th>
-              <th className="px-4 py-3 font-semibold text-slate-300">{t('advertising_info.pricing_col_period')}</th>
+            <tr className="bg-surface text-left">
+              <th className="px-4 py-3 font-semibold text-ink-2">{t('advertising_info.pricing_col_format')}</th>
+              <th className="px-4 py-3 font-semibold text-ink-2">{t('advertising_info.pricing_col_specs')}</th>
+              <th className="px-4 py-3 font-semibold text-ink-2">{t('advertising_info.pricing_col_price')}</th>
+              <th className="px-4 py-3 font-semibold text-ink-2">{t('advertising_info.pricing_col_period')}</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <tr key={i} className="border-t border-slate-800 hover:bg-slate-900/50">
-                <td className="px-4 py-3 font-medium text-white">{row.format}</td>
-                <td className="px-4 py-3 text-slate-400">{row.specs}</td>
-                <td className="px-4 py-3 font-semibold text-emerald-400">{row.price}</td>
-                <td className="px-4 py-3 text-slate-400">{row.period}</td>
+              <tr key={i} className="border-t border-line hover:bg-surface/50">
+                <td className="px-4 py-3 font-medium text-ink">{row.format}</td>
+                <td className="px-4 py-3 text-ink-3">{row.specs}</td>
+                <td className="px-4 py-3 font-semibold text-brand-text">{row.price}</td>
+                <td className="px-4 py-3 text-ink-3">{row.period}</td>
               </tr>
             ))}
           </tbody>
@@ -191,12 +191,12 @@ function PricingSection({ t }) {
       {/* Cards (mobile) */}
       <div className="sm:hidden space-y-3">
         {rows.map((row, i) => (
-          <div key={i} className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-            <h3 className="font-bold text-white mb-1">{row.format}</h3>
-            <p className="text-xs text-slate-400 mb-2">{row.specs}</p>
+          <div key={i} className="rounded-xl border border-line bg-surface/50 p-4">
+            <h3 className="font-bold text-ink mb-1">{row.format}</h3>
+            <p className="text-xs text-ink-3 mb-2">{row.specs}</p>
             <div className="flex items-center justify-between">
-              <span className="text-lg font-bold text-emerald-400">{row.price}</span>
-              <span className="text-xs text-slate-500">{row.period}</span>
+              <span className="text-lg font-bold text-brand-text">{row.price}</span>
+              <span className="text-xs text-ink-3">{row.period}</span>
             </div>
           </div>
         ))}
@@ -220,26 +220,26 @@ function TargetingSection({ t }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
       <div>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-emerald-400 mb-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-text mb-3">
           {t('advertising_info.targeting_title')}
         </h1>
-        <p className="text-lg sm:text-xl font-semibold text-white mb-4">
+        <p className="text-lg sm:text-xl font-semibold text-ink mb-4">
           {t('advertising_info.targeting_subtitle')}
         </p>
-        <p className="text-slate-400 leading-relaxed mb-6">
+        <p className="text-ink-3 leading-relaxed mb-6">
           {t('advertising_info.targeting_body')}
         </p>
         <ul className="space-y-3 mb-6">
           {items.map((item, i) => (
-            <li key={i} className="flex items-start gap-3 text-slate-300">
-              <Check className="shrink-0 w-5 h-5 text-emerald-500 mt-0.5" />
+            <li key={i} className="flex items-start gap-3 text-ink-2">
+              <Check className="shrink-0 w-5 h-5 text-brand-text mt-0.5" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <p className="text-sm text-slate-500 mb-2">{t('advertising_info.targeting_closing_1')}</p>
-        <p className="text-sm text-slate-400 mb-1">{t('advertising_info.targeting_closing_2')}</p>
-        <p className="text-sm text-slate-400 mb-6">{t('advertising_info.targeting_closing_3')}</p>
+        <p className="text-sm text-ink-3 mb-2">{t('advertising_info.targeting_closing_1')}</p>
+        <p className="text-sm text-ink-3 mb-1">{t('advertising_info.targeting_closing_2')}</p>
+        <p className="text-sm text-ink-3 mb-6">{t('advertising_info.targeting_closing_3')}</p>
         <a
           href={`mailto:contact@carunity.eu?subject=${t('advertising.email_subject')}`}
           className="inline-flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-medium text-sm"
@@ -269,21 +269,21 @@ export default function AdvertisingInfo() {
   const content = sections[section];
   if (!content) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-page flex items-center justify-center">
         <div className="text-center">
-          <p className="text-slate-400 mb-4">404</p>
-          <Link to="/Advertising" className="text-emerald-400 hover:underline">{t('advertising_info.back')}</Link>
+          <p className="text-ink-3 mb-4">404</p>
+          <Link to="/Advertising" className="text-brand-text hover:underline">{t('advertising_info.back')}</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-page text-ink">
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-16 sm:pt-12 sm:pb-24">
         <Link
           to="/Advertising"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-sm text-ink-3 hover:text-brand-text transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           {t('advertising_info.back')}

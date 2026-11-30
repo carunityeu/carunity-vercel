@@ -102,7 +102,7 @@ export default function FAQ() {
                             {item.q}
                           </h3>
                           <ChevronDown
-                            className={`w-5 h-5 text-emerald-500 shrink-0 transition-transform ${openIndex === globalIdx ? 'rotate-180' : ''}`}
+                            className={`w-5 h-5 text-brand-text shrink-0 transition-transform ${openIndex === globalIdx ? 'rotate-180' : ''}`}
                           />
                         </button>
                         {openIndex === globalIdx && (

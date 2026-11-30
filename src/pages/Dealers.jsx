@@ -79,11 +79,11 @@ export default function Dealers() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Header */}
-      <div className="bg-slate-900 text-white">
+      <div className="bg-surface text-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors text-sm mb-4">
+            className="flex items-center gap-1.5 text-ink-3 hover:text-ink transition-colors text-sm mb-4">
             
             <ChevronLeft className="w-4 h-4" />
             {t('common.back', 'Назад')}
@@ -92,7 +92,7 @@ export default function Dealers() {
             <h1 className="text-2xl md:text-3xl font-bold mb-2">
               {t('dealers.title')}
             </h1>
-            <p className="text-slate-400">
+            <p className="text-ink-3">
               {t('dealers.subtitle', { count: data?.allTotal || 0 })}
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function Dealers() {
           {/* Search row */}
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-3" />
               <Input
                 placeholder={t('dealers.search_placeholder')}
                 value={searchQuery}
@@ -161,13 +161,13 @@ export default function Dealers() {
             {activeFiltersCount > 0 &&
             <button
               onClick={resetFilters}
-              className="flex items-center gap-1 h-9 px-3 rounded-lg text-sm text-slate-500 hover:text-red-500 transition-colors">
+              className="flex items-center gap-1 h-9 px-3 rounded-lg text-sm text-ink-3 hover:text-red-500 transition-colors">
               
                 <X className="w-3.5 h-3.5" />
                 {t('catalog.reset', 'Сбросить')}
               </button>
             }
-            <span className="ml-auto text-sm text-slate-400 hidden sm:block">
+            <span className="ml-auto text-sm text-ink-3 hidden sm:block">
               {total} {t('dealers.count_label', 'салонов')}
             </span>
           </div>
@@ -178,14 +178,14 @@ export default function Dealers() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {isLoading ?
         <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+            <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
           </div> :
         error ? <div className="py-12 text-center"><p className="text-muted-foreground mb-4">{t('dealers.load_error')}</p><Button variant="outline" onClick={() => refetch()}>{t('dealers.retry')}</Button></div> :
         total === 0 ?
         <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800">
             <Building2 className="w-14 h-14 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{t('dealers.not_found_title')}</h3>
-            <p className="text-slate-500 dark:text-slate-400 mb-4">{t('dealers.not_found_desc')}</p>
+            <p className="text-ink-3 dark:text-slate-400 mb-4">{t('dealers.not_found_desc')}</p>
             {activeFiltersCount > 0 &&
           <Button onClick={resetFilters} variant="outline" className="gap-2">
                 <SlidersHorizontal className="w-4 h-4" />
@@ -230,7 +230,7 @@ export default function Dealers() {
                       {dealer.logo ?
                     <img src={dealer.logo} alt={dealer.name} className="w-full h-full object-cover rounded-[10px]" /> :
 
-                    <Building2 className="w-7 h-7 text-slate-400" />
+                    <Building2 className="w-7 h-7 text-ink-3" />
                     }
                     </div>
 
@@ -240,8 +240,8 @@ export default function Dealers() {
                     </h3>
 
                     {/* Location */}
-                    <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 text-sm mt-1">
-                      <MapPin className="w-3.5 h-3.5 flex-shrink-0 text-emerald-500" />
+                    <div className="flex items-center gap-1 text-ink-3 dark:text-slate-400 text-sm mt-1">
+                      <MapPin className="w-3.5 h-3.5 flex-shrink-0 text-brand-text" />
                       <span className="truncate">
                         {cityTranslated}{countryTranslated ? `, ${countryTranslated}` : ''}
                       </span>
@@ -252,7 +252,7 @@ export default function Dealers() {
                     const lang = i18n.language?.split('-')[0];
                     const localizedDesc = dealer[`description_${lang}`] || dealer.description;
                     return localizedDesc ?
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2">
+                    <p className="text-xs text-ink-3 dark:text-slate-400 mt-2 line-clamp-2">
                           {localizedDesc}
                         </p> :
                     null;
@@ -261,21 +261,21 @@ export default function Dealers() {
                     {/* Stats */}
                     <div className="flex items-center gap-4 mt-2">
                       <div className="flex items-center gap-1.5">
-                        <Car className="w-4 h-4 text-emerald-500" />
+                        <Car className="w-4 h-4 text-brand-text" />
                         <span className="text-sm font-semibold text-slate-900 dark:text-white">
                           {carCounts[dealer.id] || 0}
                         </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                        <span className="text-xs text-ink-3 dark:text-slate-400">
                           {t('catalog.cars')}
                         </span>
                       </div>
                       {dealer.rating ?
                     <div className="flex items-center gap-1.5">
-                          <Star className="w-4 h-4 text-emerald-500 fill-emerald-500" />
+                          <Star className="w-4 h-4 text-brand-text fill-emerald-500" />
                           <span className="text-sm font-semibold text-slate-900 dark:text-white">
                             {dealer.rating.toFixed(1)}
                           </span>
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
+                          <span className="text-xs text-ink-3 dark:text-slate-400">
                             ({dealer.reviews_count || 0})
                           </span>
                         </div> :

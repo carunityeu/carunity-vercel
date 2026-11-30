@@ -132,7 +132,7 @@ export default function CarCard({ car, onFavoriteToggle, isFavorite = false }) {
               </> :
 
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-                <span className="text-slate-400 text-sm">{t('car.no_photo')}</span>
+                <span className="text-ink-3 text-sm">{t('car.no_photo')}</span>
               </div>
             }
             
@@ -172,9 +172,9 @@ export default function CarCard({ car, onFavoriteToggle, isFavorite = false }) {
                     {t('car.only_on_cu', 'Только на CU')}
                   </div>
                   {/* Tooltip */}
-                  <div className="absolute bottom-full left-0 mb-2 w-64 bg-slate-900 text-white rounded-xl shadow-2xl p-4 pointer-events-none opacity-0 group-hover/excl:opacity-100 transition-opacity duration-200 z-50">
+                  <div className="absolute bottom-full left-0 mb-2 w-64 bg-surface text-ink rounded-xl shadow-2xl p-4 pointer-events-none opacity-0 group-hover/excl:opacity-100 transition-opacity duration-200 z-50">
                     <p className="font-bold text-sm mb-2">{t('car.only_on_cu', 'Только на CU')}</p>
-                    <p className="text-slate-300 text-xs leading-relaxed">{t('car.only_on_cu_desc', 'Не пропустите — продавец указал, что объявление размещается только на CarUnity')}</p>
+                    <p className="text-ink-2 text-xs leading-relaxed">{t('car.only_on_cu_desc', 'Не пропустите — продавец указал, что объявление размещается только на CarUnity')}</p>
                   </div>
                 </div>
               }
@@ -201,7 +201,7 @@ export default function CarCard({ car, onFavoriteToggle, isFavorite = false }) {
                   {formatPrice(car.price)}
                 </p>
                 {car.original_price && car.original_price > car.price &&
-                <p className="text-sm text-slate-400 line-through leading-tight">
+                <p className="text-sm text-ink-3 line-through leading-tight">
                     {formatPrice(car.original_price)}
                   </p>
                 }
@@ -245,7 +245,7 @@ export default function CarCard({ car, onFavoriteToggle, isFavorite = false }) {
             </div>
 
             {/* Location */}
-            <div className="flex items-center gap-1 sm:gap-1.5 text-slate-400 text-xs sm:text-sm pt-2 sm:pt-3 border-t border-slate-100 dark:border-slate-800 line-clamp-1">
+            <div className="flex items-center gap-1 sm:gap-1.5 text-ink-3 text-xs sm:text-sm pt-2 sm:pt-3 border-t border-slate-100 dark:border-slate-800 line-clamp-1">
               <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
               <span className="truncate">{translateLocation(t, car.location, car.country)}</span>
             </div>

@@ -172,7 +172,7 @@ export default function ListingCard({ item, vehicleType = 'car', linkTo }) {
               </>
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-                <span className="text-slate-400 text-sm">{t('car.no_photo')}</span>
+                <span className="text-ink-3 text-sm">{t('car.no_photo')}</span>
               </div>
             )}
 
@@ -192,7 +192,7 @@ export default function ListingCard({ item, vehicleType = 'car', linkTo }) {
               className={cn(
                 'absolute top-2 sm:top-3 right-12 sm:right-14 w-8 h-8 sm:w-9 sm:h-9 rounded-full backdrop-blur-sm transition-all active:scale-95',
                 inCompare
-                  ? 'text-white hover:opacity-90'
+                  ? 'text-ink hover:opacity-90'
                   : 'bg-white/90 text-slate-600 hover:bg-white'
               )}
               style={inCompare ? { backgroundColor: 'rgba(5,150,105,0.9)' } : {}}
@@ -221,7 +221,7 @@ export default function ListingCard({ item, vehicleType = 'car', linkTo }) {
             <div className="absolute bottom-3 left-3 flex flex-col gap-2">
               {item.seller_type === 'dealer' && (
                 <Badge
-                  className="backdrop-blur-sm text-white border-0"
+                  className="backdrop-blur-sm text-ink border-0"
                   style={{ backgroundColor: 'rgba(5,150,105,0.85)' }}>
                   {t('car.dealer')}
                 </Badge>
@@ -240,7 +240,7 @@ export default function ListingCard({ item, vehicleType = 'car', linkTo }) {
               <div className="flex items-baseline gap-2 flex-wrap">
                 <p className="font-bold text-emerald-600 text-lg">{formatPrice(item.price)}</p>
                 {item.original_price && item.original_price > item.price && (
-                  <p className="text-sm text-slate-400 line-through leading-tight">
+                  <p className="text-sm text-ink-3 line-through leading-tight">
                     {formatPrice(item.original_price)}
                   </p>
                 )}
@@ -265,7 +265,7 @@ export default function ListingCard({ item, vehicleType = 'car', linkTo }) {
             )}
 
             {/* Location */}
-            <div className="mt-auto flex items-center gap-1 sm:gap-1.5 text-slate-400 text-xs sm:text-sm pt-2 sm:pt-3 border-t border-slate-100 dark:border-slate-800 line-clamp-1">
+            <div className="mt-auto flex items-center gap-1 sm:gap-1.5 text-ink-3 text-xs sm:text-sm pt-2 sm:pt-3 border-t border-slate-100 dark:border-slate-800 line-clamp-1">
               <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
               <span className="truncate">{translateLocation(t, item.location, item.country)}</span>
             </div>

@@ -56,30 +56,30 @@ export default function RenewalInsights({ car, onRenewed }) {
   ];
 
   return (
-    <div className="mt-3 rounded-lg border border-[#292a32] bg-[#101014] p-3">
-      <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500">{t('renewal.title')}</p>
+    <div className="mt-3 rounded-lg border border-line bg-page p-3">
+      <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-ink-3">{t('renewal.title')}</p>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {tiles.map((tile) => (
-          <div key={tile.label} className="rounded-md border border-[#292a32] bg-[#1b1b22] px-2 py-1.5 text-center">
-            <p className="text-sm font-semibold leading-none text-white">{tile.value}</p>
-            <p className="mt-1 text-[10px] leading-tight text-slate-500">{tile.label}</p>
+          <div key={tile.label} className="rounded-md border border-line bg-surface px-2 py-1.5 text-center">
+            <p className="text-sm font-semibold leading-none text-ink">{tile.value}</p>
+            <p className="mt-1 text-[10px] leading-tight text-ink-3">{tile.label}</p>
           </div>
         ))}
       </div>
       {stats?.range && (
         <div className="mt-2.5 space-y-1">
-          <p className="text-xs leading-relaxed text-slate-400">
+          <p className="text-xs leading-relaxed text-ink-3">
             {t('renewal.price_hint', {
               from: formatRangePart(stats.range[0], i18n.language),
               to: `${formatRangePart(stats.range[1], i18n.language)} €`,
             })}
           </p>
           {car.price > stats.range[1] && (
-            <p className="text-xs leading-relaxed text-emerald-400">{t('renewal.price_advice')}</p>
+            <p className="text-xs leading-relaxed text-brand-text">{t('renewal.price_advice')}</p>
           )}
         </div>
       )}
-      <p className="mt-2.5 text-xs font-medium leading-snug text-emerald-400">{t('renewal.bonus')}</p>
+      <p className="mt-2.5 text-xs font-medium leading-snug text-brand-text">{t('renewal.bonus')}</p>
       <Button
         onClick={handleRenew}
         disabled={renewing}

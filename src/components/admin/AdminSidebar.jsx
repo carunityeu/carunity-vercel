@@ -47,18 +47,18 @@ export default function AdminSidebar({ activeTab, onTabChange, pendingAppsCount,
 
       {/* Sidebar */}
       <aside className={cn(
-        "fixed top-0 left-0 h-full w-[220px] bg-[#101014] border-r border-[#292a32] z-40 flex flex-col transition-transform duration-300",
+        "fixed top-0 left-0 h-full w-[220px] bg-page border-r border-line z-40 flex flex-col transition-transform duration-300",
         isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       )}>
         {/* Logo */}
-        <div className="flex items-center justify-between px-4 py-4 border-b border-[#292a32]">
+        <div className="flex items-center justify-between px-4 py-4 border-b border-line">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center flex-shrink-0">
-              <span className="text-white font-black text-sm">CU</span>
+              <span className="text-ink font-black text-sm">CU</span>
             </div>
-            <span className="text-white font-bold text-base">CarUnity</span>
+            <span className="text-ink font-bold text-base">CarUnity</span>
           </Link>
-          <button onClick={onMobileClose} className="lg:hidden text-slate-400 hover:text-white p-1">
+          <button onClick={onMobileClose} className="lg:hidden text-ink-3 hover:text-ink p-1">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -72,8 +72,8 @@ export default function AdminSidebar({ activeTab, onTabChange, pendingAppsCount,
               className={cn(
                 "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors mb-0.5 text-left",
                 activeTab === item.key
-                  ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                  : "text-slate-400 hover:text-white hover:bg-white/5"
+                  ? "bg-emerald-500/20 text-brand-text border border-emerald-500/30"
+                  : "text-ink-3 hover:text-ink hover:bg-white/5"
               )}
             >
               <item.icon className="w-4 h-4 flex-shrink-0" />
@@ -89,9 +89,9 @@ export default function AdminSidebar({ activeTab, onTabChange, pendingAppsCount,
             </button>
           ))}
 
-          <div className="mt-3 pt-3 border-t border-[#292a32]">
+          <div className="mt-3 pt-3 border-t border-line">
             <Link to="/LuxuryAdmin" onClick={onMobileClose}>
-              <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+              <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-text hover:bg-emerald-500/10 transition-colors">
                 <Gem className="w-4 h-4 flex-shrink-0" />
                 <span>Люкс сегмент</span>
               </button>
@@ -100,14 +100,14 @@ export default function AdminSidebar({ activeTab, onTabChange, pendingAppsCount,
         </nav>
 
         {/* User */}
-        <div className="p-3 border-t border-[#292a32]">
+        <div className="p-3 border-t border-line">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center flex-shrink-0">
-              <span className="text-emerald-400 font-bold text-sm">{initials}</span>
+              <span className="text-brand-text font-bold text-sm">{initials}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-white text-sm font-medium truncate">{user?.full_name || 'Admin'}</p>
-              <p className="text-slate-500 text-xs truncate">{user?.email || ''}</p>
+              <p className="text-ink text-sm font-medium truncate">{user?.full_name || 'Admin'}</p>
+              <p className="text-ink-3 text-xs truncate">{user?.email || ''}</p>
             </div>
           </div>
         </div>

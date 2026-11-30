@@ -251,10 +251,10 @@ export default function CreateListing() {
       <div className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center max-w-md">
           <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-6 mx-auto">
-            <Check className="w-12 h-12 text-emerald-500" />
+            <Check className="w-12 h-12 text-brand-text" />
           </div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{t('listing.published_title')}</h2>
-          <p className="text-slate-500 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
+          <p className="text-ink-3 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
           <button onClick={() => window.location.href = createPageUrl(user?.user_type === 'dealer' ? 'DealerDashboard' : 'Dashboard')} className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition-colors">
             {t('listing.view_listing')} →
           </button>

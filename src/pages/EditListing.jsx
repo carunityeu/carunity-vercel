@@ -253,7 +253,7 @@ export default function EditListing() {
   if (isLoading || !form) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
       </div>
     );
   }
@@ -478,11 +478,11 @@ export default function EditListing() {
                 
                 <label className="aspect-square rounded-lg border-2 border-dashed border-slate-200 dark:border-slate-600 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/10 transition-colors">
                   {isUploading ? (
-                    <Loader2 className="w-6 h-6 text-slate-400 animate-spin" />
+                    <Loader2 className="w-6 h-6 text-ink-3 animate-spin" />
                   ) : (
                     <>
-                      <Upload className="w-6 h-6 text-slate-400 mb-1" />
-                      <span className="text-xs text-slate-500 dark:text-slate-400">Добавить</span>
+                      <Upload className="w-6 h-6 text-ink-3 mb-1" />
+                      <span className="text-xs text-ink-3 dark:text-slate-400">Добавить</span>
                     </>
                   )}
                   <input 
@@ -501,7 +501,7 @@ export default function EditListing() {
             <div>
               <Label className="text-slate-700 dark:text-slate-300 mb-2 block">Номерной знак</Label>
               <LicensePlateInput value={form.license_plate} onChange={v => updateForm('license_plate', v)} />
-              <p className="text-xs text-slate-400 mt-1">Будет скрыт до подтверждения капчи</p>
+              <p className="text-xs text-ink-3 mt-1">Будет скрыт до подтверждения капчи</p>
             </div>
 
             {/* Extra specs */}

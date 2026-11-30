@@ -41,11 +41,11 @@ export default function ExpiredSubscriptionDialog({ car, open, onClose, onMarkSo
             <>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-5 h-5 text-emerald-500" />
+                  <Clock className="w-5 h-5 text-brand-text" />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">Срок размещения истёк</h2>
-                  <p className="text-sm text-slate-500">30 дней активного размещения</p>
+                  <p className="text-sm text-ink-3">30 дней активного размещения</p>
                 </div>
               </div>
 
@@ -78,10 +78,10 @@ export default function ExpiredSubscriptionDialog({ car, open, onClose, onMarkSo
           {step === 'sold' && (
             <div className="text-center py-2">
               <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-emerald-500" />
+                <CheckCircle2 className="w-8 h-8 text-brand-text" />
               </div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Поздравляем! 🎉</h2>
-              <p className="text-slate-500 dark:text-slate-400 mb-6">Объявление помечено как «Продано». Спасибо, что воспользовались CarUnity!</p>
+              <p className="text-ink-3 dark:text-slate-400 mb-6">Объявление помечено как «Продано». Спасибо, что воспользовались CarUnity!</p>
               <Button onClick={onClose} className="w-full h-11 bg-emerald-500 hover:bg-emerald-600 text-white">
                 Отлично!
               </Button>
@@ -92,11 +92,11 @@ export default function ExpiredSubscriptionDialog({ car, open, onClose, onMarkSo
             <>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Tag className="w-5 h-5 text-emerald-500" />
+                  <Tag className="w-5 h-5 text-brand-text" />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">Специальное предложение</h2>
-                  <p className="text-sm text-slate-500">Только сейчас!</p>
+                  <p className="text-sm text-ink-3">Только сейчас!</p>
                 </div>
               </div>
 
@@ -106,18 +106,18 @@ export default function ExpiredSubscriptionDialog({ car, open, onClose, onMarkSo
 
               <div className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-700 rounded-xl p-4 mb-2">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm text-slate-400 line-through">9.99€ / 30 дней</span>
+                  <span className="text-sm text-ink-3 line-through">9.99€ / 30 дней</span>
                   <span className="text-xs bg-emerald-500 text-white px-2 py-0.5 rounded-full font-semibold">−30%</span>
                 </div>
-                <div className="text-2xl font-bold text-emerald-600">6.99€ <span className="text-sm font-normal text-slate-500">/ 30 дней</span></div>
+                <div className="text-2xl font-bold text-emerald-600">6.99€ <span className="text-sm font-normal text-ink-3">/ 30 дней</span></div>
               </div>
 
-              <p className="text-xs text-slate-400 mb-5">Предложение действует только сейчас. После закрытия скидка не применяется.</p>
+              <p className="text-xs text-ink-3 mb-5">Предложение действует только сейчас. После закрытия скидка не применяется.</p>
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button
                   variant="outline"
-                  className="flex-1 h-11 text-sm text-slate-500"
+                  className="flex-1 h-11 text-sm text-ink-3"
                   onClick={onClose}
                   disabled={isLoading}
                 >

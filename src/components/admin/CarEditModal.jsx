@@ -206,7 +206,7 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
 
   const Field = ({ label, children }) => (
     <div>
-      <label className="block text-xs font-medium text-slate-500 mb-1">{label}</label>
+      <label className="block text-xs font-medium text-ink-3 mb-1">{label}</label>
       {children}
     </div>
   );

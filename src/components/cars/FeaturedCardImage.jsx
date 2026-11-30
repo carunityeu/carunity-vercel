@@ -39,7 +39,7 @@ export default function FeaturedCardImage({ car }) {
   if (!images.length) {
     return (
       <div className="w-full h-full flex items-center justify-center">
-        <Car className="w-10 h-10 text-slate-400" />
+        <Car className="w-10 h-10 text-ink-3" />
       </div>
     );
   }

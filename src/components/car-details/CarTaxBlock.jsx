@@ -18,16 +18,16 @@ export default function CarTaxBlock() {
   const labels = TAX_LABELS[lang] || TAX_LABELS.ru;
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 md:p-6">
-      <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white md:mb-5">{labels.title}<ApproxTag /></h2>
+    <section className="rounded-2xl border border-line bg-surface p-5 md:p-6">
+      <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-ink md:mb-5">{labels.title}<ApproxTag /></h2>
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
-        <div className="rounded-xl bg-slate-950 px-4 py-4 sm:px-5 sm:py-5">
-          <p className="mb-2 text-xs font-medium text-slate-400 sm:text-sm">{labels.registration}</p>
-          <p className="text-lg font-bold text-white sm:text-xl">671,75 €</p>
+        <div className="rounded-xl bg-page px-4 py-4 sm:px-5 sm:py-5">
+          <p className="mb-2 text-xs font-medium text-ink-3 sm:text-sm">{labels.registration}</p>
+          <p className="text-lg font-bold text-ink sm:text-xl">671,75 €</p>
         </div>
-        <div className="rounded-xl bg-slate-950 px-4 py-4 sm:px-5 sm:py-5">
-          <p className="mb-2 text-xs font-medium text-slate-400 sm:text-sm">{labels.annual}</p>
-          <p className="text-lg font-bold text-white sm:text-xl">91 €</p>
+        <div className="rounded-xl bg-page px-4 py-4 sm:px-5 sm:py-5">
+          <p className="mb-2 text-xs font-medium text-ink-3 sm:text-sm">{labels.annual}</p>
+          <p className="text-lg font-bold text-ink sm:text-xl">91 €</p>
         </div>
       </div>
     </section>

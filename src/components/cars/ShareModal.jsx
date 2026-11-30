@@ -150,24 +150,24 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-slate-900 dark:bg-slate-900 border border-slate-700/60 rounded-2xl shadow-2xl mx-auto"
+            className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-slate-900 dark:bg-slate-900 border border-line/60 rounded-2xl shadow-2xl mx-auto"
           >
             {/* Header */}
-            <div className="sticky top-0 z-10 flex items-start gap-3 p-5 sm:p-6 border-b border-slate-700/50 bg-slate-900">
+            <div className="sticky top-0 z-10 flex items-start gap-3 p-5 sm:p-6 border-b border-line/50 bg-surface">
               <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <Share2 className="w-5 h-5 text-emerald-400" />
+                <Share2 className="w-5 h-5 text-brand-text" />
               </div>
               <div className="flex-1 min-w-0 pr-8">
-                <h2 className="text-base sm:text-lg font-semibold text-white leading-tight">
+                <h2 className="text-base sm:text-lg font-semibold text-ink leading-tight">
                   {t('share.title')}
                 </h2>
-                <p className="text-sm text-slate-400 mt-0.5">
+                <p className="text-sm text-ink-3 mt-0.5">
                   {t('share.subtitle')}
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-ink-3 hover:text-white hover:bg-raised transition-colors"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
@@ -177,7 +177,7 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
             {/* Body */}
             <div className="p-5 sm:p-6 space-y-5">
               {/* Listing Preview */}
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/50">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-raised/60 border border-line/50">
                 <div className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-slate-700">
                   {thumbnail ? (
                     <img
@@ -186,19 +186,19 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-500">
+                    <div className="w-full h-full flex items-center justify-center text-ink-3">
                       <Share2 className="w-6 h-6" />
                     </div>
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm sm:text-[15px] font-semibold text-white truncate">
+                  <p className="text-sm sm:text-[15px] font-semibold text-ink truncate">
                     {carTitle}
                   </p>
-                  <p className="text-base sm:text-lg font-bold text-emerald-400 mt-0.5">
+                  <p className="text-base sm:text-lg font-bold text-brand-text mt-0.5">
                     {carPrice}
                   </p>
-                  <p className="text-xs text-slate-500 mt-0.5">carunity.eu</p>
+                  <p className="text-xs text-ink-3 mt-0.5">carunity.eu</p>
                 </div>
               </div>
 
@@ -213,21 +213,21 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
                       className={`group flex flex-col items-center justify-center gap-2 p-3 sm:p-4 rounded-xl border transition-all ${
                         btn.active
                           ? 'bg-emerald-500/15 border-emerald-500/50'
-                          : 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800 hover:border-slate-600'
+                          : 'bg-raised/50 border-line/50 hover:bg-raised hover:border-slate-600'
                       }`}
                     >
                       <div
                         className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-colors ${
                           btn.active
                             ? 'bg-emerald-500 text-white'
-                            : 'bg-slate-700/70 text-slate-300 group-hover:text-white'
+                            : 'bg-slate-700/70 text-ink-2 group-hover:text-white'
                         }`}
                       >
                         <Icon className="w-5 h-5" />
                       </div>
                       <span
                         className={`text-xs text-center leading-tight ${
-                          btn.active ? 'text-emerald-400 font-medium' : 'text-slate-400'
+                          btn.active ? 'text-brand-text font-medium' : 'text-ink-3'
                         }`}
                       >
                         {btn.label}

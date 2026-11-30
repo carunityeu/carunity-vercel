@@ -20,9 +20,9 @@ export default function CarGallery({ images = [], title, index, onIndexChange, o
 
   return (
     <div>
-      <div className="relative aspect-[4/3] sm:aspect-[3/2] overflow-hidden rounded-2xl bg-slate-800">
+      <div className="relative aspect-[4/3] sm:aspect-[3/2] overflow-hidden rounded-2xl bg-raised">
         {images.length === 0 ? (
-          <div className="flex h-full w-full items-center justify-center text-slate-400">{t('car.no_photos')}</div>
+          <div className="flex h-full w-full items-center justify-center text-ink-3">{t('car.no_photos')}</div>
         ) : (
           <>
             {isAd ? (
@@ -34,11 +34,11 @@ export default function CarGallery({ images = [], title, index, onIndexChange, o
               <>
                 <button type="button" className={cn(ARROW, 'left-2 sm:left-4')} disabled={index === 0}
                   style={{ opacity: index === 0 ? 0.3 : 1 }} onClick={() => onIndexChange(Math.max(0, index - 1))}>
-                  <ChevronLeft className="h-5 w-5 text-white" />
+                  <ChevronLeft className="h-5 w-5 text-ink" />
                 </button>
                 <button type="button" className={cn(ARROW, 'right-2 sm:right-4')} disabled={index === total - 1}
                   style={{ opacity: index === total - 1 ? 0.3 : 1 }} onClick={() => onIndexChange(Math.min(total - 1, index + 1))}>
-                  <ChevronRight className="h-5 w-5 text-white" />
+                  <ChevronRight className="h-5 w-5 text-ink" />
                 </button>
               </>
             )}

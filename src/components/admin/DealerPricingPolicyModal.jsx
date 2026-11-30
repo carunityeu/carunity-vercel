@@ -75,9 +75,9 @@ export default function DealerPricingPolicyModal({ dealer, open, onOpenChange })
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#1b1b22] border-[#292a32]">
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-surface border-line">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg">
+          <DialogTitle className="text-ink text-lg">
             Ценовая политика — {dealer?.name}
           </DialogTitle>
         </DialogHeader>
@@ -90,15 +90,15 @@ export default function DealerPricingPolicyModal({ dealer, open, onOpenChange })
 
             return (
               <div key={service.id}>
-                {idx > 0 && <div className="h-px bg-[#292a32] my-3" />}
+                {idx > 0 && <div className="h-px bg-raised my-3" />}
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 py-2">
                   {/* Left: service info */}
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-white text-sm mb-1.5">{service.name}</p>
-                    <div className="space-y-0.5 text-xs text-slate-400">
-                      <p>Обычная цена: <span className="text-slate-200 font-medium">{service.basePrice.toFixed(2)} €</span></p>
-                      <p>Цена для компании: <span className={discount > 0 ? 'text-emerald-400 font-medium' : 'text-slate-200 font-medium'}>{currentPrice.toFixed(2)} €</span></p>
-                      <p>Скидка: <span className={discount > 0 ? 'text-emerald-400 font-medium' : 'text-slate-200 font-medium'}>{discount}%</span></p>
+                    <p className="font-semibold text-ink text-sm mb-1.5">{service.name}</p>
+                    <div className="space-y-0.5 text-xs text-ink-3">
+                      <p>Обычная цена: <span className="text-ink-2 font-medium">{service.basePrice.toFixed(2)} €</span></p>
+                      <p>Цена для компании: <span className={discount > 0 ? 'text-brand-text font-medium' : 'text-ink-2 font-medium'}>{currentPrice.toFixed(2)} €</span></p>
+                      <p>Скидка: <span className={discount > 0 ? 'text-brand-text font-medium' : 'text-ink-2 font-medium'}>{discount}%</span></p>
                     </div>
                   </div>
 
@@ -113,9 +113,9 @@ export default function DealerPricingPolicyModal({ dealer, open, onOpenChange })
                           value={entry.discount_percent || ''}
                           onChange={(e) => handleDiscountChange(service.id, e.target.value)}
                           placeholder="0"
-                          className="bg-[#101014] border-[#292a32] text-white text-sm h-9"
+                          className="bg-page border-line text-ink text-sm h-9"
                         />
-                        <span className="text-xs text-slate-500 mt-0.5 block">Скидка %</span>
+                        <span className="text-xs text-ink-3 mt-0.5 block">Скидка %</span>
                       </div>
                       <div className="flex-1">
                         <Input
@@ -125,9 +125,9 @@ export default function DealerPricingPolicyModal({ dealer, open, onOpenChange })
                           value={entry.custom_price || ''}
                           onChange={(e) => handlePriceChange(service.id, e.target.value)}
                           placeholder={service.basePrice.toFixed(2)}
-                          className="bg-[#101014] border-[#292a32] text-white text-sm h-9"
+                          className="bg-page border-line text-ink text-sm h-9"
                         />
-                        <span className="text-xs text-slate-500 mt-0.5 block">EUR</span>
+                        <span className="text-xs text-ink-3 mt-0.5 block">EUR</span>
                       </div>
                     </div>
                     <Button

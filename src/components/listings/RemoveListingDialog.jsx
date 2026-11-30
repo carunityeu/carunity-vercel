@@ -53,7 +53,7 @@ export default function RemoveListingDialog({ car, open, onClose, onConfirm }) {
           <DialogTitle className="text-slate-900 dark:text-white">
             {t('remove_listing.title')}
           </DialogTitle>
-          <DialogDescription className="text-slate-500 dark:text-slate-400">
+          <DialogDescription className="text-ink-3 dark:text-slate-400">
             <span className="font-medium text-slate-700 dark:text-slate-300">{car.brand} {car.model} {car.year}</span>
           </DialogDescription>
         </DialogHeader>

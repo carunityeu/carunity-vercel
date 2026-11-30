@@ -6,7 +6,7 @@ import { entities } from '@/api/entities';
 import { translateNotification } from '@/utils/notificationI18n';
 import { cn } from '@/lib/utils';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 
 export default function CabinetNotifications({ user }) {
   const { t, i18n } = useTranslation();
@@ -39,11 +39,11 @@ export default function CabinetNotifications({ user }) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-white sm:text-lg">{t('notifications.title')}</h2>
+        <h2 className="text-base font-semibold text-ink sm:text-lg">{t('notifications.title')}</h2>
         <button
           type="button"
           onClick={() => navigate('/Notifications')}
-          className="text-sm text-emerald-400 transition-colors hover:text-emerald-300"
+          className="text-sm text-brand-text transition-colors hover:text-brand-text"
         >
           {t('account.view_all')}
         </button>
@@ -62,10 +62,10 @@ export default function CabinetNotifications({ user }) {
                 !notification.is_read && 'border-emerald-500/25'
               )}
             >
-              <p className={cn('text-[13px] leading-snug sm:text-sm', notification.is_read ? 'font-medium text-slate-300' : 'font-semibold text-white')}>
+              <p className={cn('text-[13px] leading-snug sm:text-sm', notification.is_read ? 'font-medium text-ink-2' : 'font-semibold text-ink')}>
                 {title}
               </p>
-              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">{content}</p>
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-3">{content}</p>
             </button>
           );
         })}

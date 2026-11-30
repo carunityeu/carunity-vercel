@@ -41,21 +41,21 @@ export default function SocialLinksEditor({ form, onChange }) {
     <div className="space-y-2.5">
       {/* Already filled links */}
       {filled.map(({ key, label, placeholder, Icon }) => (
-        <div key={key} className="flex items-center gap-3 p-2 rounded-xl border border-[#292a32] bg-[#101014]">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#292a32] text-slate-300"><Icon /></div>
-          <span className="text-sm font-medium text-slate-300 w-24 flex-shrink-0">{label}</span>
-          <Input value={form[key] || ''} onChange={e => onChange(key, e.target.value)} placeholder={placeholder} className="flex-1 h-8 text-sm bg-[#1b1b22] border-[#292a32] text-white" />
-          <button type="button" onClick={() => onChange(key, '')} className="text-slate-500 hover:text-red-400 flex-shrink-0 p-1"><X className="w-4 h-4" /></button>
+        <div key={key} className="flex items-center gap-3 p-2 rounded-xl border border-line bg-page">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-raised text-ink-2"><Icon /></div>
+          <span className="text-sm font-medium text-ink-2 w-24 flex-shrink-0">{label}</span>
+          <Input value={form[key] || ''} onChange={e => onChange(key, e.target.value)} placeholder={placeholder} className="flex-1 h-8 text-sm bg-surface border-line text-ink" />
+          <button type="button" onClick={() => onChange(key, '')} className="text-ink-3 hover:text-red-400 flex-shrink-0 p-1"><X className="w-4 h-4" /></button>
         </div>
       ))}
 
       {/* Currently editing (empty) */}
       {editingRows.map(({ key, label, placeholder, Icon }) => (
-        <div key={key} className="flex items-center gap-3 p-2 rounded-xl border border-[#292a32] bg-[#101014]">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#292a32] text-slate-400"><Icon /></div>
-          <span className="text-sm font-medium text-slate-400 w-24 flex-shrink-0">{label}</span>
-          <Input value={form[key] || ''} onChange={e => onChange(key, e.target.value)} placeholder={placeholder} className="flex-1 h-8 text-sm bg-[#1b1b22] border-[#292a32] text-white" autoFocus />
-          <button type="button" onClick={() => stopEdit(key)} className="text-slate-500 hover:text-red-400 flex-shrink-0 p-1"><X className="w-4 h-4" /></button>
+        <div key={key} className="flex items-center gap-3 p-2 rounded-xl border border-line bg-page">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-raised text-ink-3"><Icon /></div>
+          <span className="text-sm font-medium text-ink-3 w-24 flex-shrink-0">{label}</span>
+          <Input value={form[key] || ''} onChange={e => onChange(key, e.target.value)} placeholder={placeholder} className="flex-1 h-8 text-sm bg-surface border-line text-ink" autoFocus />
+          <button type="button" onClick={() => stopEdit(key)} className="text-ink-3 hover:text-red-400 flex-shrink-0 p-1"><X className="w-4 h-4" /></button>
         </div>
       ))}
 
@@ -63,13 +63,13 @@ export default function SocialLinksEditor({ form, onChange }) {
       {available.length > 0 && (
         <div className="pt-1">
           <Select onValueChange={(v) => { startEdit(v); }}>
-            <SelectTrigger className="min-h-9 h-auto gap-2 bg-[#101014] border-dashed border-[#292a32] text-slate-400 hover:border-emerald-500/40 text-sm [&>svg]:shrink-0">
+            <SelectTrigger className="min-h-9 h-auto gap-2 bg-page border-dashed border-line text-ink-3 hover:border-emerald-500/40 text-sm [&>svg]:shrink-0">
               <div className="flex min-w-0 items-center gap-2 text-left"><Plus className="h-4 w-4 shrink-0" /><span className="min-w-0 whitespace-normal">{filled.length === 0 && editing.length === 0 ? t('dealer.add_social', 'Add social network') : t('dealer.add_more', 'Add more')}</span></div>
             </SelectTrigger>
-            <SelectContent className="bg-[#1b1b22] border-[#292a32] text-white">
+            <SelectContent className="bg-surface border-line text-ink">
               {available.map(({ key, label, Icon }) => (
-                <SelectItem key={key} value={key} className="text-white focus:bg-[#292a32]">
-                  <span className="flex items-center gap-2"><Icon /><span className="text-slate-300">{label}</span></span>
+                <SelectItem key={key} value={key} className="text-ink focus:bg-raised">
+                  <span className="flex items-center gap-2"><Icon /><span className="text-ink-2">{label}</span></span>
                 </SelectItem>
               ))}
             </SelectContent>

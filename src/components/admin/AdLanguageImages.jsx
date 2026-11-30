@@ -19,12 +19,12 @@ export default function AdLanguageImages({
   return (
     <div className="p-4">
       {images.length === 0 ? (
-        <p className="text-slate-500 text-xs text-center py-4">{emptyText}</p>
+        <p className="text-ink-3 text-xs text-center py-4">{emptyText}</p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-3">
           {images.map((img, i) => (
-            <div key={i} className="relative group bg-[#101014] border border-[#292a32] rounded-lg overflow-hidden">
-              <div className={cn("relative bg-[#292a32]", isHero ? "aspect-[16/10]" : "aspect-[4/3]")}>
+            <div key={i} className="relative group bg-page border border-line rounded-lg overflow-hidden">
+              <div className={cn("relative bg-raised", isHero ? "aspect-[16/10]" : "aspect-[4/3]")}>
                 <img src={img.url} alt={img.alt || ''} className="w-full h-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 bg-black/80 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   <Input
@@ -35,7 +35,7 @@ export default function AdLanguageImages({
                         onImageLink(i, e.target.value);
                       }
                     }}
-                    className="h-7 text-[10px] bg-[#101014] border-[#292a32] text-white"
+                    className="h-7 text-[10px] bg-page border-line text-ink"
                   />
                 </div>
               </div>
@@ -43,7 +43,7 @@ export default function AdLanguageImages({
                 onClick={() => onRemoveImage(i)}
                 className="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-500/80 hover:bg-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
               >
-                <Trash2 className="w-3 h-3 text-white" />
+                <Trash2 className="w-3 h-3 text-ink" />
               </button>
               {img.link && (
                 <a href={img.link} target="_blank" rel="noopener noreferrer"
@@ -68,7 +68,7 @@ export default function AdLanguageImages({
                 e.target.value = '';
               }}
             />
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-[#292a32] text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-colors">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-line text-ink-3 hover:text-brand-text hover:border-emerald-500/40 text-xs transition-colors">
               {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
               Добавить изображение
             </div>
@@ -76,8 +76,8 @@ export default function AdLanguageImages({
         )}
 
         {images.length > 0 && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#292a32] bg-[#101014] flex-1 min-w-[200px]">
-            <span className="text-xs text-slate-500 whitespace-nowrap">Общая ссылка:</span>
+          <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-line bg-page flex-1 min-w-[200px]">
+            <span className="text-xs text-ink-3 whitespace-nowrap">Общая ссылка:</span>
             <Input
               placeholder="https://..."
               defaultValue={linkUrl || ''}
@@ -86,7 +86,7 @@ export default function AdLanguageImages({
                   onLinkUrl(e.target.value);
                 }
               }}
-              className="h-7 text-xs bg-transparent border-0 text-white px-0"
+              className="h-7 text-xs bg-transparent border-0 text-ink px-0"
             />
           </div>
         )}

@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ThemeSwitch from '@/components/ThemeSwitch';
 
 export const LANGUAGES = [
   { code: 'ru', label: 'RU — Русский', flag: '🇷🇺' },
@@ -12,7 +13,7 @@ export const LANGUAGES = [
 ];
 
 // placement: 'top' opens upward (footer), 'bottom' opens downward (header)
-export function LanguageSwitcherDropdown({ buttonClassName, placement = 'top' }) {
+export function LanguageSwitcherDropdown({ buttonClassName, placement = 'top', withTheme = false }) {
   const { i18n } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const currentLang = i18n.language?.slice(0, 2) || 'ru';
@@ -48,6 +49,7 @@ export function LanguageSwitcherDropdown({ buttonClassName, placement = 'top' })
                 {currentLang === lang.code && <Check className="w-3.5 h-3.5 text-brand-text" />}
               </button>
             ))}
+            {withTheme && <div className="mt-1 border-t border-line px-2 pb-1 pt-2"><ThemeSwitch compact /></div>}
           </div>
         </>
       )}

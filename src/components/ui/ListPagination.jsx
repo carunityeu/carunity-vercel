@@ -33,7 +33,7 @@ export default function ListPagination({ page = 1, totalPages = 1, onPageChange,
 
   return (
     <nav aria-label="pagination" className={cn('mt-8 flex flex-col items-center gap-3', className)}>
-      <span className="text-xs text-slate-500 dark:text-slate-400 sm:hidden">
+      <span className="text-xs text-ink-3 dark:text-slate-400 sm:hidden">
         {t('pagination.page_of', { page, total: totalPages })}
       </span>
 
@@ -43,7 +43,7 @@ export default function ListPagination({ page = 1, totalPages = 1, onPageChange,
           size="sm"
           disabled={page === 1}
           onClick={() => goTo(page - 1)}
-          className="h-10 flex-1 gap-1.5 border-[#292a32] text-slate-200 hover:bg-[#292a32] hover:text-white sm:h-9 sm:flex-none"
+          className="h-10 flex-1 gap-1.5 border-line text-ink-2 hover:bg-raised hover:text-ink sm:h-9 sm:flex-none"
         >
           <ChevronLeft className="w-4 h-4" />
           {t('pagination.prev')}
@@ -61,7 +61,7 @@ export default function ListPagination({ page = 1, totalPages = 1, onPageChange,
                   'h-9 min-w-9 rounded-lg px-2 text-sm font-medium transition-colors',
                   item === page
                     ? 'bg-emerald-500 text-white'
-                    : 'text-slate-400 hover:bg-[#292a32] hover:text-white'
+                    : 'text-ink-3 hover:bg-raised hover:text-ink'
                 )}
               >
                 {item}
@@ -77,7 +77,7 @@ export default function ListPagination({ page = 1, totalPages = 1, onPageChange,
           size="sm"
           disabled={page === totalPages}
           onClick={() => goTo(page + 1)}
-          className="h-10 flex-1 gap-1.5 border-[#292a32] text-slate-200 hover:bg-[#292a32] hover:text-white sm:h-9 sm:flex-none"
+          className="h-10 flex-1 gap-1.5 border-line text-ink-2 hover:bg-raised hover:text-ink sm:h-9 sm:flex-none"
         >
           {t('pagination.next')}
           <ChevronRight className="w-4 h-4" />

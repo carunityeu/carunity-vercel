@@ -79,12 +79,12 @@ ${description}`,
             </span>
           )}
         </div>
-        {isOpen ? <ChevronUp className="w-4 h-4 text-slate-400 flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-400 flex-shrink-0" />}
+        {isOpen ? <ChevronUp className="w-4 h-4 text-ink-3 flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-ink-3 flex-shrink-0" />}
       </button>
 
       {isOpen && (
         <div className="p-4 space-y-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-ink-3 dark:text-slate-400">
             {t('descriptionTranslator.hint', 'AI переведёт описание сразу на все языки. Покупатели увидят описание на своём языке.')}
           </p>
 
@@ -104,7 +104,7 @@ ${description}`,
                 >
                   <span>{lang.flag}</span>
                   <span className="flex-1">{lang.label}</span>
-                  {isDone && <Check className="w-3 h-3 text-emerald-500 flex-shrink-0" />}
+                  {isDone && <Check className="w-3 h-3 text-brand-text flex-shrink-0" />}
                 </div>
               );
             })}
@@ -127,7 +127,7 @@ ${description}`,
           {/* Preview translations */}
           {doneCount > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+              <p className="text-xs font-medium text-ink-3 dark:text-slate-400 uppercase tracking-wide">
                 {t('descriptionTranslator.preview', 'Предпросмотр перевода')}
               </p>
               <div className="flex gap-1.5 flex-wrap">

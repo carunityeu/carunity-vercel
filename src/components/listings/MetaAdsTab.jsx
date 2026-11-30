@@ -54,27 +54,27 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
     return (
       <div className="flex flex-col items-center justify-center py-8 px-5 text-center">
         <div className="w-16 h-16 rounded-full bg-emerald-500/15 flex items-center justify-center mb-4">
-          <Check className="w-8 h-8 text-emerald-400" />
+          <Check className="w-8 h-8 text-brand-text" />
         </div>
-        <h2 className="text-lg font-bold text-white mb-2">{t('meta_ads.success_title', 'Заказ принят!')}</h2>
-        <p className="text-slate-400 text-sm mb-3">{success.packageName}</p>
-        <p className="text-2xl font-bold text-white mb-3">{success.price}€</p>
-        <div className="bg-[#101014] border border-[#292a32] rounded-xl p-3 mb-5 w-full max-w-xs">
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-1.5">
+        <h2 className="text-lg font-bold text-ink mb-2">{t('meta_ads.success_title', 'Заказ принят!')}</h2>
+        <p className="text-ink-3 text-sm mb-3">{success.packageName}</p>
+        <p className="text-2xl font-bold text-ink mb-3">{success.price}€</p>
+        <div className="bg-page border border-line rounded-xl p-3 mb-5 w-full max-w-xs">
+          <div className="flex items-center gap-2 text-xs text-ink-3 mb-1.5">
             <Facebook className="w-3.5 h-3.5 text-blue-400" />
-            <span>{t('meta_ads.meta_budget', 'Бюджет Meta Ads')}: <span className="text-white font-semibold">{success.metaBudget}€</span></span>
+            <span>{t('meta_ads.meta_budget', 'Бюджет Meta Ads')}: <span className="text-ink font-semibold">{success.metaBudget}€</span></span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Rocket className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="flex items-center gap-2 text-xs text-ink-3">
+            <Rocket className="w-3.5 h-3.5 text-brand-text" />
             <span>{t('meta_ads.platform_active', 'Платформенное продвижение активировано')}</span>
           </div>
           {success.platformUntil && (
-            <p className="text-[11px] text-emerald-400 mt-1.5 ml-5">
+            <p className="text-[11px] text-brand-text mt-1.5 ml-5">
               {t('meta_ads.active_until', 'Активно до')}: {formatDate(success.platformUntil, i18n)}
             </p>
           )}
         </div>
-        <p className="text-xs text-slate-500 mb-5 max-w-xs">
+        <p className="text-xs text-ink-3 mb-5 max-w-xs">
           {t('meta_ads.fulfillment_note', 'Наша команда настроит и запустит рекламу в Facebook и Instagram в течение 24 часов. Вы получите уведомление о запуске.')}
         </p>
         <Button onClick={onClose} className="bg-emerald-500 hover:bg-emerald-600 px-8">
@@ -93,12 +93,12 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
             <Facebook className="w-4 h-4 text-blue-400" />
             <Instagram className="w-4 h-4 text-pink-400" />
           </div>
-          <h3 className="font-semibold text-white text-sm">{t('meta_ads.section_title', 'Реклама в Facebook и Instagram')}</h3>
+          <h3 className="font-semibold text-ink text-sm">{t('meta_ads.section_title', 'Реклама в Facebook и Instagram')}</h3>
         </div>
-        <p className="text-xs text-slate-400 leading-relaxed">
+        <p className="text-xs text-ink-3 leading-relaxed">
           {t('meta_ads.section_desc', 'Мы настроим и запустим рекламу вашего автомобиля в Facebook и Instagram. Рекламу увидят тысячи потенциальных покупателей в Балтии.')}
         </p>
-        <p className="mt-1 text-[11px] text-slate-500">{t('meta_ads.forecast_note', 'Охват — прогноз: фактическое число показов зависит от аукциона Meta.')}</p>
+        <p className="mt-1 text-[11px] text-ink-3">{t('meta_ads.forecast_note', 'Охват — прогноз: фактическое число показов зависит от аукциона Meta.')}</p>
       </div>
 
       {/* Package cards */}
@@ -113,7 +113,7 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
                 "w-full rounded-xl border p-3.5 sm:p-4 text-left transition-all relative",
                 isSelected
                   ? "border-emerald-500 bg-emerald-500/10 ring-1 ring-emerald-500/50"
-                  : "border-[#292a32] bg-[#101014] hover:border-[#292a32]"
+                  : "border-line bg-page hover:border-line"
               )}
             >
               {pkg.highlight && (
@@ -128,36 +128,36 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
                   ) : pkg.id === 'meta_premium' ? (
                     <Sparkles className="w-4 h-4 text-purple-400 flex-shrink-0" />
                   ) : (
-                    <Rocket className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <Rocket className="w-4 h-4 text-brand-text flex-shrink-0" />
                   )}
-                  <span className="font-bold text-white text-sm">{pkg.name}</span>
+                  <span className="font-bold text-ink text-sm">{pkg.name}</span>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <div className="text-white font-bold text-base sm:text-lg">{pkg.price}€</div>
+                  <div className="text-ink font-bold text-base sm:text-lg">{pkg.price}€</div>
                 </div>
               </div>
               {/* What's included */}
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <div className="flex items-center gap-1.5 text-[11px] text-ink-3">
                   <Facebook className="w-3 h-3 text-blue-400 flex-shrink-0" />
                   <span>{pkg.metaBudget}€</span>
-                  <span className="text-slate-500">— {t('meta_ads.meta_budget_label', 'реклама в Meta')}</span>
+                  <span className="text-ink-3">— {t('meta_ads.meta_budget_label', 'реклама в Meta')}</span>
                 </div>
                 {pkg.platformPromotionType === 'boost' && pkg.boostDays > 0 && (
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                    <Rocket className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+                  <div className="flex items-center gap-1.5 text-[11px] text-ink-3">
+                    <Rocket className="w-3 h-3 text-brand-text flex-shrink-0" />
                     <span>{t('promote.boost_title', 'Буст')} {pkg.boostDays} {t('promote.days_word', 'дней')}</span>
-                    <span className="text-slate-500">({pkg.boostPrice}€)</span>
+                    <span className="text-ink-3">({pkg.boostPrice}€)</span>
                   </div>
                 )}
                 {pkg.platformPromotionType === 'top_spot' && pkg.topSpotDays > 0 && (
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                  <div className="flex items-center gap-1.5 text-[11px] text-ink-3">
                     <Star className="w-3 h-3 text-amber-400 flex-shrink-0" />
                     <span>TOP Spot {pkg.topSpotDays} {t('promote.days_word', 'дней')}</span>
-                    <span className="text-slate-500">({pkg.topSpotPrice}€)</span>
+                    <span className="text-ink-3">({pkg.topSpotPrice}€)</span>
                   </div>
                 )}
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <div className="flex items-center gap-1.5 text-[11px] text-ink-3">
                   <Check className="w-3 h-3 text-emerald-500/60 flex-shrink-0" />
                   <span>CarUnity {t('meta_ads.service_fee', 'услуга')}</span>
                 </div>
@@ -168,10 +168,10 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
       </div>
 
       {/* Total + pay */}
-      <div className="pt-3 border-t border-[#292a32] space-y-3">
+      <div className="pt-3 border-t border-line space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-slate-400 text-sm">{t('promote.total', 'Итого')}</span>
-          <span className="text-2xl font-bold text-white">{selectedPackage ? `${selectedPackage.price}€` : '—'}</span>
+          <span className="text-ink-3 text-sm">{t('promote.total', 'Итого')}</span>
+          <span className="text-2xl font-bold text-ink">{selectedPackage ? `${selectedPackage.price}€` : '—'}</span>
         </div>
         <Button
           onClick={handlePurchase}
@@ -184,7 +184,7 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
             <><Zap className="w-4 h-4" /> {t('meta_ads.order_activate', 'Заказать и активировать')}</>
           )}
         </Button>
-        <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5">
+        <p className="text-[11px] text-ink-3 text-center flex items-center justify-center gap-1.5">
           <Check className="w-3 h-3 text-emerald-500/60" />
           {t('meta_ads.fulfillment_hint', 'Платформенное продвижение активируется сразу, реклама в Meta — в течение 24 часов')}
         </p>

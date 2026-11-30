@@ -9,12 +9,12 @@ import { ru, enUS, et, lv, lt } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import DiscountTag from '@/components/cars/DiscountTag';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 const localeMap = { ru, en: enUS, et, lv, lt };
 
 function FilterChip({ icon: Icon, label }) {
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-slate-300 bg-[#292a32] border border-[#292a32] rounded-md px-2 py-1">
+    <span className="inline-flex items-center gap-1 text-xs text-ink-2 bg-raised border border-line rounded-md px-2 py-1">
 
       <span className="truncate max-w-[140px]">{label}</span>
     </span>
@@ -82,8 +82,8 @@ export default function SavedSearchesTab({ savedSearches, onDelete, onToggleIamL
     return (
       <div className={cn(CARD, 'rounded-xl p-8 sm:p-10 text-center')}>
 
-        <h3 className="text-lg font-semibold text-white mb-2">{t('dashboard.no_searches_title')}</h3>
-        <p className="text-slate-500 text-sm mb-6">{t('dashboard.no_searches_desc')}</p>
+        <h3 className="text-lg font-semibold text-ink mb-2">{t('dashboard.no_searches_title')}</h3>
+        <p className="text-ink-3 text-sm mb-6">{t('dashboard.no_searches_desc')}</p>
         <Link to={createPageUrl('Catalog')}>
           <Button variant="outline" className="bg-secondary text-foreground hover:bg-accent">{t('dashboard.go_catalog')}</Button>
         </Link>
@@ -93,11 +93,11 @@ export default function SavedSearchesTab({ savedSearches, onDelete, onToggleIamL
 
   return (
     <div className="space-y-3">
-      <div className="p-3 bg-[#292a32] border border-[#292a32] rounded-xl flex items-start gap-3">
-        <Bell className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+      <div className="p-3 bg-raised border border-line rounded-xl flex items-start gap-3">
+        <Bell className="w-5 h-5 text-brand-text flex-shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm text-white font-medium">{t('dashboard.iam_looking_title')}</p>
-          <p className="text-xs text-slate-400 mt-0.5">{t('dashboard.iam_looking_desc')}</p>
+          <p className="text-sm text-ink font-medium">{t('dashboard.iam_looking_title')}</p>
+          <p className="text-xs text-ink-3 mt-0.5">{t('dashboard.iam_looking_desc')}</p>
         </div>
       </div>
       {savedSearches.map((search) => {
@@ -110,16 +110,16 @@ export default function SavedSearchesTab({ savedSearches, onDelete, onToggleIamL
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-medium text-white text-sm break-words">{search.name?.replace(/,\s*[\d\s.,]*[–-][\d\s.,]*€\s*$/, '').trim() || t('dashboard.saved_search')}</h3>
+                    <h3 className="font-medium text-ink text-sm break-words">{search.name?.replace(/,\s*[\d\s.,]*[–-][\d\s.,]*€\s*$/, '').trim() || t('dashboard.saved_search')}</h3>
                     {(search.filters?.priceFrom || search.filters?.priceTo) && <DiscountTag label={chips.find(chip => chip.label.includes('€'))?.label} />}
                     {search.is_i_am_looking && (
-                      <span className="inline-flex items-center gap-1 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-md px-1.5 py-0.5 flex-shrink-0">
+                      <span className="inline-flex items-center gap-1 text-xs text-brand-text bg-emerald-500/10 border border-emerald-500/30 rounded-md px-1.5 py-0.5 flex-shrink-0">
                         <Bell className="w-3 h-3" />
                         <span className="hidden sm:inline">{t('dashboard.iam_looking_badge')}</span>
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">{formatDate(search.created_date)}</p>
+                  <p className="text-xs text-ink-3 mt-0.5">{formatDate(search.created_date)}</p>
                 </div>
               </div>
               <div className="flex gap-1.5 flex-shrink-0">

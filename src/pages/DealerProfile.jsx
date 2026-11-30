@@ -91,7 +91,7 @@ export default function DealerProfile() {
 
   if (isLoading) return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+      <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
     </div>
   );
 

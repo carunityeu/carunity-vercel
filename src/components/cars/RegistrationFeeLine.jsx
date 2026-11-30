@@ -12,7 +12,7 @@ export default function RegistrationFeeLine({ car }) {
 
   return (
     <p
-      className="mt-1 text-right text-[11px] leading-tight text-slate-500 dark:text-slate-400 sm:text-xs"
+      className="mt-1 text-right text-[11px] leading-tight text-ink-3 dark:text-slate-400 sm:text-xs"
       title={labels.hint}
     >
       <span className="whitespace-nowrap">{labels.short}</span>{' '}

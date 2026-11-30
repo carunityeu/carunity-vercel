@@ -19,7 +19,7 @@ export default function AdvertisingFormats() {
               src={image}
               alt={t(`advertising.plan_${id}_title`)}
               loading="lazy"
-              className="aspect-[16/10] w-full bg-[#16181c] object-contain"
+              className="aspect-[16/10] w-full bg-raised object-contain"
             />
           </div>
           <div className="pr-promotion-copy">

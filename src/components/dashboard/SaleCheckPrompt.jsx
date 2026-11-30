@@ -35,8 +35,8 @@ export default function SaleCheckPrompt({ car, sellerEmail, daysLeft, onAnswered
 
   return (
     <div className="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3">
-      <p className="text-[13px] font-semibold leading-snug text-white">{t('renewal.sold_check_title')}</p>
-      <p className="mt-1 text-xs leading-relaxed text-slate-400">
+      <p className="text-[13px] font-semibold leading-snug text-ink">{t('renewal.sold_check_title')}</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-3">
         {daysLeft > 0
           ? t('renewal.sold_check_desc', { days: daysLeft })
           : t('renewal.sold_check_desc_expired')}
@@ -53,7 +53,7 @@ export default function SaleCheckPrompt({ car, sellerEmail, daysLeft, onAnswered
           onClick={() => respond('not_sold')}
           disabled={!!saving}
           variant="outline"
-          className="h-8 w-full px-3 text-xs font-medium text-slate-300 bg-transparent border-[#292a32] hover:bg-[#1b1b22] hover:text-white disabled:opacity-60 sm:w-auto"
+          className="h-8 w-full px-3 text-xs font-medium text-ink-2 bg-transparent border-line hover:bg-surface hover:text-ink disabled:opacity-60 sm:w-auto"
         >
           {t('renewal.sold_check_no')}
         </Button>

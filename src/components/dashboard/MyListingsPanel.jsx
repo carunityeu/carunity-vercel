@@ -29,7 +29,7 @@ import SaleCheckPrompt from '@/components/dashboard/SaleCheckPrompt';
 import { cn } from '@/lib/utils';
 import ListPagination from '@/components/ui/ListPagination';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 
 export default function MyListingsPanel({ user, cars = [], isLoading = false, locale }) {
   const { t, i18n } = useTranslation();
@@ -80,9 +80,9 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
   const money = (value) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value || 0);
 
   const statusStyles = {
-    active: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25',
+    active: 'bg-emerald-500/15 text-brand-text border border-emerald-500/25',
     pending: 'bg-amber-500/15 text-amber-400 border border-amber-500/25',
-    sold: 'bg-slate-500/15 text-slate-400 border border-slate-500/25',
+    sold: 'bg-slate-500/15 text-ink-3 border border-slate-500/25',
     rejected: 'bg-red-500/15 text-red-400 border border-red-500/25'
   };
 
@@ -154,16 +154,16 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
   return (
     <div className="space-y-4">
       <AlertDialog open={showCooldownDialog} onOpenChange={setShowCooldownDialog}>
-        <AlertDialogContent className="bg-[#1b1b22] border-[#292a32]">
+        <AlertDialogContent className="bg-surface border-line">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-white">{t('dashboard.cooldown_title')}</AlertDialogTitle>
+            <AlertDialogTitle className="text-ink">{t('dashboard.cooldown_title')}</AlertDialogTitle>
             <AlertDialogDescription asChild>
-              <div className="space-y-2 text-sm text-slate-400">
+              <div className="space-y-2 text-sm text-ink-3">
                 <p>🕐 {t('dashboard.cooldown_desc')}</p>
                 {cooldownCar?.price_updated_at && (
                   <>
-                    <p>{t('dashboard.cooldown_changed')}: <strong className="text-slate-200">{formatDateTime(cooldownCar.price_updated_at)}</strong></p>
-                    <p>{t('dashboard.cooldown_unlock')}: <strong className="text-slate-200">{getUnlockDate(cooldownCar.price_updated_at)}</strong></p>
+                    <p>{t('dashboard.cooldown_changed')}: <strong className="text-ink-2">{formatDateTime(cooldownCar.price_updated_at)}</strong></p>
+                    <p>{t('dashboard.cooldown_unlock')}: <strong className="text-ink-2">{getUnlockDate(cooldownCar.price_updated_at)}</strong></p>
                   </>
                 )}
               </div>
@@ -178,11 +178,11 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
       </AlertDialog>
 
       <AlertDialog open={showPriceConfirm} onOpenChange={setShowPriceConfirm}>
-        <AlertDialogContent className="bg-[#1b1b22] border-[#292a32]">
+        <AlertDialogContent className="bg-surface border-line">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-white">{t('dashboard.confirm_price_title')}</AlertDialogTitle>
+            <AlertDialogTitle className="text-ink">{t('dashboard.confirm_price_title')}</AlertDialogTitle>
             <AlertDialogDescription asChild>
-              <div className="space-y-2 text-sm text-slate-400">
+              <div className="space-y-2 text-sm text-ink-3">
                 <p>{t('dashboard.confirm_price_desc', { from: pendingPriceCar ? money(pendingPriceCar.price) : '', to: newPrice ? money(parseFloat(newPrice)) : '' })}</p>
                 <p>⏱ {t('dashboard.confirm_price_cooldown')}</p>
                 {isPriceIncrease && <p>📈 {t('dashboard.confirm_price_increase')}</p>}
@@ -190,7 +190,7 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="bg-[#292a32] border-[#292a32] text-white">{t('dashboard.cancel')}</AlertDialogCancel>
+            <AlertDialogCancel className="bg-raised border-line text-ink">{t('dashboard.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-secondary hover:bg-accent border border-border text-foreground"
               onClick={() => { setShowPriceConfirm(false); handleSavePrice(pendingPriceCar); }}
@@ -223,7 +223,7 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
       />
 
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl sm:text-2xl font-bold text-white">{t('account.nav_listings')}</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-ink">{t('account.nav_listings')}</h1>
         <Button
           onClick={() => setPromotePickerOpen(true)}
           className="gap-2 bg-secondary border border-border text-foreground hover:bg-accent text-sm h-9 px-3"
@@ -235,15 +235,15 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
 
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-7 h-7 animate-spin text-emerald-500" />
+          <Loader2 className="w-7 h-7 animate-spin text-brand-text" />
         </div>
       ) : cars.length === 0 ? (
         <div className={cn(CARD, 'rounded-xl p-10 text-center')}>
-          <div className="w-14 h-14 bg-[#292a32] rounded-full flex items-center justify-center mx-auto mb-4">
-            <Car className="w-7 h-7 text-slate-500" />
+          <div className="w-14 h-14 bg-raised rounded-full flex items-center justify-center mx-auto mb-4">
+            <Car className="w-7 h-7 text-ink-3" />
           </div>
-          <h3 className="text-lg font-semibold text-white mb-2">{t('dashboard.no_listings_title')}</h3>
-          <p className="text-slate-500 mb-6">{t('dashboard.no_listings_desc')}</p>
+          <h3 className="text-lg font-semibold text-ink mb-2">{t('dashboard.no_listings_title')}</h3>
+          <p className="text-ink-3 mb-6">{t('dashboard.no_listings_desc')}</p>
           <Link to="/CreateListing">
             <Button className="gap-2 bg-secondary hover:bg-accent border border-border text-foreground">
               <Plus className="w-4 h-4" />
@@ -255,14 +255,14 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: t('dashboard.total'), value: cars.length, color: 'text-white' },
-              { label: t('dashboard.status_active'), value: cars.filter((c) => c.status === 'active').length, color: 'text-emerald-400' },
-              { label: t('dashboard.status_sold'), value: cars.filter((c) => c.status === 'sold').length, color: 'text-slate-400' },
+              { label: t('dashboard.total'), value: cars.length, color: 'text-ink' },
+              { label: t('dashboard.status_active'), value: cars.filter((c) => c.status === 'active').length, color: 'text-brand-text' },
+              { label: t('dashboard.status_sold'), value: cars.filter((c) => c.status === 'sold').length, color: 'text-ink-3' },
               { label: t('dashboard.status_pending'), value: cars.filter((c) => c.status === 'pending').length, color: 'text-foreground' }
             ].map((stat, index) => (
               <div key={index} className={cn(CARD, 'rounded-xl p-3 text-center')}>
                 <p className={cn('text-xl sm:text-2xl font-bold', stat.color)}>{stat.value}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{stat.label}</p>
+                <p className="text-xs text-ink-3 mt-0.5">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -280,7 +280,7 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
               const showRenewal = isPrivateListing && car.status === 'active' && daysLeft <= 7 && !showSaleCheck;
               return (
                 <div key={car.id} className={cn(CARD, 'rounded-xl p-4 flex flex-col sm:flex-row gap-4', isCarExpired && 'opacity-70')}>
-                  <div className="w-full sm:w-36 h-24 rounded-lg overflow-hidden bg-[#292a32] flex-shrink-0">
+                  <div className="w-full sm:w-36 h-24 rounded-lg overflow-hidden bg-raised flex-shrink-0">
                     {car.images?.[0] ? (
                       <img src={car.images[0]} alt={car.title} className="w-full h-full object-cover" />
                     ) : (
@@ -289,14 +289,14 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className={cn('font-semibold text-sm sm:text-base', isCarExpired ? 'text-slate-500' : 'text-white')}>
+                      <h3 className={cn('font-semibold text-sm sm:text-base', isCarExpired ? 'text-ink-3' : 'text-ink')}>
                         {car.brand} {car.model} {car.year}
                       </h3>
                       <Badge className={cn(statusStyles[car.status] || statusStyles.pending, 'text-xs')}>
                         {t('dashboard.status_' + car.status, car.status)}
                       </Badge>
                       {isPromotionActive(car) && (
-                        <Badge className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-xs gap-1">
+                        <Badge className="bg-emerald-500/15 text-brand-text border border-emerald-500/25 text-xs gap-1">
                           <Sparkles className="w-3 h-3" />
                           {t('promote.premium_until_short', 'Премиум')} {new Date(car.promotion_until).toLocaleDateString(carLocale)}
                         </Badge>
@@ -305,17 +305,17 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
                     {car.original_price && car.original_price > car.price && (
                       <p className="text-xs text-slate-600 line-through mt-0.5">{money(car.original_price)}</p>
                     )}
-                    <p className="text-lg font-bold text-emerald-400 mt-0.5">{money(car.price)}</p>
+                    <p className="text-lg font-bold text-brand-text mt-0.5">{money(car.price)}</p>
                     {editPriceCarId === car.id && (
                       <div className="flex items-center gap-2 mt-2">
                         <Input
                           type="number"
                           value={newPrice}
                           onChange={(event) => setNewPrice(event.target.value)}
-                          className="h-8 w-28 text-sm bg-[#101014] border-[#292a32] text-white"
+                          className="h-8 w-28 text-sm bg-page border-line text-ink"
                           autoFocus
                         />
-                        <span className="text-sm text-slate-500">EUR</span>
+                        <span className="text-sm text-ink-3">EUR</span>
                         <Button
                           size="sm"
                           variant="ghost"
@@ -325,12 +325,12 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
                         >
                           {savingPrice ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                         </Button>
-                        <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-slate-500" onClick={() => setEditPriceCarId(null)}>
+                        <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-ink-3" onClick={() => setEditPriceCarId(null)}>
                           <X className="w-4 h-4" />
                         </Button>
                       </div>
                     )}
-                    <div className="flex items-center gap-4 mt-2 text-xs text-slate-500 flex-wrap">
+                    <div className="flex items-center gap-4 mt-2 text-xs text-ink-3 flex-wrap">
                       <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {car.views_count || 0} {t('car.views')}</span>
                       <span>{new Date(car.created_date).toLocaleDateString(carLocale)}</span>
                       <span className={cn('flex items-center gap-1', isCarExpired && 'text-slate-600')}>

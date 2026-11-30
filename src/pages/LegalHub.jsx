@@ -29,11 +29,11 @@ const cards = [
 
 export default function LegalHub() {
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 py-16">
+    <div className="min-h-screen bg-page flex flex-col items-center justify-center px-4 py-16">
       <div className="max-w-5xl w-full">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-white mb-3">Правовая информация</h1>
-          <p className="text-slate-400 text-lg">Выберите раздел, который вас интересует</p>
+          <h1 className="text-4xl font-bold text-ink mb-3">Правовая информация</h1>
+          <p className="text-ink-3 text-lg">Выберите раздел, который вас интересует</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {cards.map((card) => (
@@ -54,7 +54,7 @@ export default function LegalHub() {
               {/* Content */}
               <div className="relative z-10 p-6">
                 <h2 className="text-white text-xl font-bold mb-2 leading-snug">{card.title}</h2>
-                <p className="text-slate-300 text-sm mb-5 leading-relaxed">{card.description}</p>
+                <p className="text-white/80 text-sm mb-5 leading-relaxed">{card.description}</p>
                 <span className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
                   {card.button}
                   <ArrowRight className="w-4 h-4" />

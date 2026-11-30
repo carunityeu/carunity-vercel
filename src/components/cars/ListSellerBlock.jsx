@@ -44,7 +44,7 @@ export default function ListSellerBlock({ dealer }) {
           {dealer.name}
         </span>
         {place && (
-          <span className="block text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+          <span className="block text-[11px] sm:text-xs text-ink-3 dark:text-slate-400 truncate">
             {place}
           </span>
         )}
@@ -64,7 +64,7 @@ export default function ListSellerBlock({ dealer }) {
           ))}
         </span>
         {reviews > 0 && (
-          <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">({reviews})</span>
+          <span className="text-xs text-ink-3 dark:text-slate-400 whitespace-nowrap">({reviews})</span>
         )}
       </span>
     </button>

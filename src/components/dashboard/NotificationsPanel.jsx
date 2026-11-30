@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Check, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
+const CARD = 'bg-surface border border-line';
 
 export default function NotificationsPanel({ user, onUserUpdate }) {
   const { t } = useTranslation();
@@ -40,14 +40,14 @@ export default function NotificationsPanel({ user, onUserUpdate }) {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl sm:text-2xl font-bold text-white">{t('account.nav_notifications')}</h1>
+      <h1 className="text-xl sm:text-2xl font-bold text-ink">{t('account.nav_notifications')}</h1>
 
       <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
         <div className="divide-y divide-border">
           {toggles.map((item) => (
             <div key={item.key} className="flex items-center justify-between gap-5 py-5">
               <div className="min-w-0">
-                <div className="font-medium text-white text-sm">{item.label}</div>
+                <div className="font-medium text-ink text-sm">{item.label}</div>
                 <div className="text-sm leading-relaxed text-muted-foreground mt-1 max-w-md">{item.desc}</div>
               </div>
               <Switch

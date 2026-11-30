@@ -57,7 +57,7 @@ export default function AutoNews() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <button
           onClick={handleBack}
-          className="flex items-center gap-1.5 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-6"
+          className="flex items-center gap-1.5 text-ink-3 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-6"
         >
           <ChevronLeft className="w-4 h-4" />
           {t('common.back', 'Назад')}
@@ -73,9 +73,9 @@ export default function AutoNews() {
         <AdBanner size="billboard" slot="news-list-top" className="mb-6" />
 
         {isLoading ? (
-          <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+          <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
         ) : articles.length === 0 ? (
-          <div className="text-center py-20 text-slate-500">{t('news.no_articles', 'No articles yet')}</div>
+          <div className="text-center py-20 text-ink-3">{t('news.no_articles', 'No articles yet')}</div>
         ) : (
           <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -94,15 +94,15 @@ export default function AutoNews() {
                 </div>
                 <div className="p-4 flex flex-col flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs text-emerald-500 font-medium">{t('news.label')}</span>
+                    <span className="text-xs text-brand-text font-medium">{t('news.label')}</span>
                     {article.published_at && (
-                      <span className="text-xs text-slate-400">{format(new Date(article.published_at), 'd MMM yyyy', { locale: dateLocale })}</span>
+                      <span className="text-xs text-ink-3">{format(new Date(article.published_at), 'd MMM yyyy', { locale: dateLocale })}</span>
                     )}
                   </div>
                   <h2 className="font-semibold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2 leading-snug mb-2 flex-1">
                     {getTitle(article)}
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{getPreview(article)}</p>
+                  <p className="text-sm text-ink-3 dark:text-slate-400 line-clamp-2">{getPreview(article)}</p>
                 </div>
               </Link>
             ))}

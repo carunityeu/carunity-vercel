@@ -133,12 +133,12 @@ export default function MakeOfferModal({
             className="text-center py-12"
           >
             <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-              <Clock className="w-12 h-12 text-slate-400 animate-pulse" />
+              <Clock className="w-12 h-12 text-ink-3 animate-pulse" />
             </div>
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
               {t('offer.sent_title', 'Предложение отправлено')}
             </h3>
-            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-xs mx-auto">
+            <p className="text-ink-3 dark:text-slate-400 text-sm max-w-xs mx-auto">
               {t('offer.sent_text', 'Продавец получит его в сообщениях. Ответ придёт в уведомления и в чат.')}
             </p>
             <Button 
@@ -159,12 +159,12 @@ export default function MakeOfferModal({
             className="text-center py-12"
           >
             <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
-              <Check className="w-12 h-12 text-emerald-500" />
+              <Check className="w-12 h-12 text-brand-text" />
             </div>
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
               {t('offer.accepted_title', 'Продавец принял ваше предложение')}
             </h3>
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
+            <p className="text-ink-3 dark:text-slate-400 text-sm">
               {t('offer.accepted_text', 'Согласованная цена')}
             </p>
             <p className="text-2xl font-bold text-emerald-600 mt-2">
@@ -199,7 +199,7 @@ export default function MakeOfferModal({
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
               {t('offer.rejected_title', 'Продавец отклонил предложение')}
             </h3>
-            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-xs mx-auto">
+            <p className="text-ink-3 dark:text-slate-400 text-sm max-w-xs mx-auto">
               {t('offer.rejected_text', 'Вы можете предложить другую цену или написать продавцу.')}
             </p>
             <Button 
@@ -219,7 +219,7 @@ export default function MakeOfferModal({
           <>
             <DialogHeader className="pb-3 border-b dark:border-slate-700">
               <DialogTitle className="text-center">{t('offer.title', 'Предложить цену')}</DialogTitle>
-              <p className="text-sm text-slate-500 dark:text-slate-400 text-center mt-1">
+              <p className="text-sm text-ink-3 dark:text-slate-400 text-center mt-1">
                 {t('offer.seller_price', 'Цена продавца')}: <strong>€{formatPrice(car?.price || 0)}</strong>
               </p>
             </DialogHeader>
@@ -227,7 +227,7 @@ export default function MakeOfferModal({
             <div className="py-4 space-y-4">
               {/* Input */}
               <div>
-                <label className="text-sm text-slate-500 mb-1 block">{t('offer.your_offer', 'Ваше предложение')} (€)</label>
+                <label className="text-sm text-ink-3 mb-1 block">{t('offer.your_offer', 'Ваше предложение')} (€)</label>
                 <input
                   type="number"
                   value={offerAmount}
@@ -248,7 +248,7 @@ export default function MakeOfferModal({
                       className="py-2 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-center"
                     >
                       <div className="font-medium">€{formatPrice(amount)}</div>
-                      <div className="text-xs text-slate-400">-{Math.round((1-pct)*100)}%</div>
+                      <div className="text-xs text-ink-3">-{Math.round((1-pct)*100)}%</div>
                     </button>
                   );
                 })}

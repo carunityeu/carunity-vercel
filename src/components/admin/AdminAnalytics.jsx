@@ -17,8 +17,8 @@ const COLORS = ['#10b981', '#34d399', '#6ee7b7', '#059669', '#047857', '#475569'
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-[#292a32] border border-[#292a32] rounded-lg p-3 text-xs shadow-xl">
-      <p className="text-slate-400 mb-1">{label}</p>
+    <div className="bg-raised border border-line rounded-lg p-3 text-xs shadow-xl">
+      <p className="text-ink-3 mb-1">{label}</p>
       {payload.map((p, i) => (
         <p key={i} style={{ color: p.color }}>{p.name}: <span className="font-bold">{p.value?.toLocaleString('ru-RU')}</span></p>
       ))}
@@ -110,11 +110,11 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h2 className="text-white font-bold text-lg">Аналитика платформы</h2>
-        <div className="flex gap-1 bg-[#1b1b22] border border-[#292a32] rounded-xl p-1">
+        <h2 className="text-ink font-bold text-lg">Аналитика платформы</h2>
+        <div className="flex gap-1 bg-surface border border-line rounded-xl p-1">
           {[7, 14, 30, 90].map(d => (
             <button key={d} onClick={() => setPeriod(d)}
-              className={cn("px-3 py-1.5 rounded-lg text-xs font-medium transition-colors", period === d ? 'bg-emerald-500 text-white' : 'text-slate-400 hover:text-white')}
+              className={cn("px-3 py-1.5 rounded-lg text-xs font-medium transition-colors", period === d ? 'bg-emerald-500 text-white' : 'text-ink-3 hover:text-ink')}
             >{d}д</button>
           ))}
         </div>
@@ -123,14 +123,14 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
       {/* KPI cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {kpis.map((kpi, i) => (
-          <div key={i} className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-3 sm:p-4">
+          <div key={i} className="bg-surface border border-line rounded-2xl p-3 sm:p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-[#292a32] flex items-center justify-center flex-shrink-0">
-                <kpi.icon className="w-4 h-4 text-emerald-400" />
+              <div className="w-8 h-8 rounded-lg bg-raised flex items-center justify-center flex-shrink-0">
+                <kpi.icon className="w-4 h-4 text-brand-text" />
               </div>
             </div>
-            <div className="text-xl sm:text-2xl font-bold text-white leading-none">{kpi.value}</div>
-            <div className="text-slate-400 text-xs mt-1">{kpi.label}</div>
+            <div className="text-xl sm:text-2xl font-bold text-ink leading-none">{kpi.value}</div>
+            <div className="text-ink-3 text-xs mt-1">{kpi.label}</div>
             <div className="text-slate-600 text-xs">{kpi.sub}</div>
           </div>
         ))}
@@ -145,8 +145,8 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
       />
 
       {/* Activity chart */}
-      <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-4 sm:p-5">
-        <h3 className="text-white font-semibold text-sm mb-3">Активность за {period} дней</h3>
+      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+        <h3 className="text-ink font-semibold text-sm mb-3">Активность за {period} дней</h3>
         <div className="h-40">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={dailyActivity} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
@@ -172,10 +172,10 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
 
       {/* Row: Brands + Status funnel + Fuel */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-4 sm:p-5">
-          <h3 className="text-white font-semibold text-sm mb-3">Топ марок</h3>
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+          <h3 className="text-ink font-semibold text-sm mb-3">Топ марок</h3>
           {brandData.length === 0 ? (
-            <p className="text-slate-500 text-sm text-center py-6">Нет данных</p>
+            <p className="text-ink-3 text-sm text-center py-6">Нет данных</p>
           ) : (
             <div className="space-y-2.5">
               {brandData.map((b, i) => {
@@ -185,10 +185,10 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
                     <span className="text-slate-600 text-xs w-4 tabular-nums">{i + 1}</span>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-slate-300 truncate">{b.name}</span>
-                        <span className="text-slate-400 ml-2">{b.value}</span>
+                        <span className="text-ink-2 truncate">{b.name}</span>
+                        <span className="text-ink-3 ml-2">{b.value}</span>
                       </div>
-                      <div className="h-1.5 bg-[#292a32] rounded-full">
+                      <div className="h-1.5 bg-raised rounded-full">
                         <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: COLORS[i % COLORS.length] }} />
                       </div>
                     </div>
@@ -199,8 +199,8 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
           )}
         </div>
 
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-4 sm:p-5">
-          <h3 className="text-white font-semibold text-sm mb-3">Воронка объявлений</h3>
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+          <h3 className="text-ink font-semibold text-sm mb-3">Воронка объявлений</h3>
           <div className="space-y-2.5">
             {statusFunnel.map((item) => {
               const pct = statusFunnel[0].value ? Math.round((item.value / statusFunnel[0].value) * 100) : 0;
@@ -209,10 +209,10 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
                   <div className="w-2.5 h-2.5 rounded-sm flex-shrink-0" style={{ backgroundColor: item.color }} />
                   <div className="flex-1">
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-300">{item.name}</span>
-                      <span className="text-white font-semibold">{item.value}</span>
+                      <span className="text-ink-2">{item.name}</span>
+                      <span className="text-ink font-semibold">{item.value}</span>
                     </div>
-                    <div className="h-1.5 bg-[#292a32] rounded-full">
+                    <div className="h-1.5 bg-raised rounded-full">
                       <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: item.color }} />
                     </div>
                   </div>
@@ -220,16 +220,16 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
               );
             })}
           </div>
-          <div className="mt-3 pt-3 border-t border-[#292a32] flex justify-between text-xs">
-            <span className="text-slate-500">Средняя цена</span>
-            <span className="text-emerald-400 font-bold">{avgPrice ? formatPrice(avgPrice) : '—'}</span>
+          <div className="mt-3 pt-3 border-t border-line flex justify-between text-xs">
+            <span className="text-ink-3">Средняя цена</span>
+            <span className="text-brand-text font-bold">{avgPrice ? formatPrice(avgPrice) : '—'}</span>
           </div>
         </div>
 
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-4 sm:p-5">
-          <h3 className="text-white font-semibold text-sm mb-3">Тип топлива</h3>
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+          <h3 className="text-ink font-semibold text-sm mb-3">Тип топлива</h3>
           {fuelData.length === 0 ? (
-            <p className="text-slate-500 text-sm text-center py-6">Нет данных</p>
+            <p className="text-ink-3 text-sm text-center py-6">Нет данных</p>
           ) : (
             <>
               <div className="h-32">
@@ -246,7 +246,7 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
                 {fuelData.map((item, i) => (
                   <div key={item.name} className="flex items-center gap-1.5">
                     <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
-                    <span className="text-xs text-slate-400 truncate">{item.name}</span>
+                    <span className="text-xs text-ink-3 truncate">{item.name}</span>
                     <span className="text-xs text-slate-600 ml-auto">{item.value}</span>
                   </div>
                 ))}
@@ -258,9 +258,9 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
 
       {/* Row: Year chart + Lead statuses */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-4 sm:p-5">
-          <h3 className="text-white font-semibold text-sm mb-3">Распределение по годам</h3>
-          {yearData.length === 0 ? <p className="text-slate-500 text-sm text-center py-6">Нет данных</p> : (
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+          <h3 className="text-ink font-semibold text-sm mb-3">Распределение по годам</h3>
+          {yearData.length === 0 ? <p className="text-ink-3 text-sm text-center py-6">Нет данных</p> : (
             <div className="h-40">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={yearData} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
@@ -280,9 +280,9 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
           )}
         </div>
 
-        <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-4 sm:p-5">
-          <h3 className="text-white font-semibold text-sm mb-3">Статусы лидов</h3>
-          {leadStatus.length === 0 ? <p className="text-slate-500 text-sm text-center py-6">Нет лидов</p> : (
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+          <h3 className="text-ink font-semibold text-sm mb-3">Статусы лидов</h3>
+          {leadStatus.length === 0 ? <p className="text-ink-3 text-sm text-center py-6">Нет лидов</p> : (
             <div className="h-32">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -297,10 +297,10 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
           <div className="space-y-1 mt-2">
             {leadStatus.map((item, i) => (
               <div key={item.name} className="flex items-center justify-between text-xs">
-                <span className="flex items-center gap-1.5 text-slate-400">
+                <span className="flex items-center gap-1.5 text-ink-3">
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />{item.name}
                 </span>
-                <span className="text-white font-semibold">{item.value}</span>
+                <span className="text-ink font-semibold">{item.value}</span>
               </div>
             ))}
           </div>
@@ -315,10 +315,10 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
           { label: 'Premium дилеров', value: dealers.filter(d => d.subscription_type === 'premium').length, sub: 'из ' + dealers.length, icon: Star },
           { label: 'Новых за период', value: recentCars.length + recentDealers.length, sub: `за ${period}д`, icon: Users },
         ].map((item, i) => (
-          <div key={i} className="bg-[#1b1b22] border border-[#292a32] rounded-xl p-3">
-            <item.icon className="w-4 h-4 text-slate-400 mb-2" />
-            <div className="text-white font-bold text-lg">{item.value}</div>
-            <div className="text-slate-400 text-xs">{item.label}</div>
+          <div key={i} className="bg-surface border border-line rounded-xl p-3">
+            <item.icon className="w-4 h-4 text-ink-3 mb-2" />
+            <div className="text-ink font-bold text-lg">{item.value}</div>
+            <div className="text-ink-3 text-xs">{item.label}</div>
             <div className="text-slate-600 text-xs">{item.sub}</div>
           </div>
         ))}

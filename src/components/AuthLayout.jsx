@@ -10,9 +10,9 @@ export default function AuthLayout({ title, subtitle, footer, children, referenc
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const suffix = safeReturnTo() !== '/' ? '?returnTo=' + encodeURIComponent(safeReturnTo()) : '';
-  if (reference) return <div className="dark auth-reference min-h-screen bg-background text-foreground px-4 py-6 sm:py-10">
+  if (reference) return <div className="auth-reference min-h-screen bg-background text-foreground px-4 py-6 sm:py-10">
     <Link to="/" className="auth-logo" aria-label="CarUnity">
-      <img src={LOGO_URL} alt="CarUnity" />
+      <img src={LOGO_URL} alt="CarUnity" className="cu-logo" />
     </Link>
     <div className="auth-shell">
       <div className="auth-column">
@@ -37,7 +37,7 @@ export default function AuthLayout({ title, subtitle, footer, children, referenc
       <div className="w-full max-w-sm">
         <div className="text-center mb-5">
           <Link to="/" aria-label="CarUnity">
-            <img src={LOGO_URL} alt="CarUnity" className="h-9 w-auto mx-auto" />
+            <img src={LOGO_URL} alt="CarUnity" className="cu-logo h-9 w-auto mx-auto" />
           </Link>
           {title && <h1 className="text-lg font-bold tracking-tight text-foreground mt-3">{title}</h1>}
           {subtitle && <p className="text-muted-foreground text-sm mt-1">{subtitle}</p>}

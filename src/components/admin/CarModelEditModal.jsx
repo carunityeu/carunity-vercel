@@ -109,34 +109,34 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
           {/* Basic info */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs text-slate-500 mb-1 block">Марка *</Label>
+              <Label className="text-xs text-ink-3 mb-1 block">Марка *</Label>
               <Input value={form.brand} onChange={e => setForm(f => ({ ...f, brand: e.target.value }))} placeholder="BMW" />
             </div>
             <div>
-              <Label className="text-xs text-slate-500 mb-1 block">Модель *</Label>
+              <Label className="text-xs text-ink-3 mb-1 block">Модель *</Label>
               <Input value={form.model} onChange={e => setForm(f => ({ ...f, model: e.target.value }))} placeholder="X5" />
             </div>
           </div>
 
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Заголовок *</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Заголовок *</Label>
             <Input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="BMW X5" />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs text-slate-500 mb-1 block">Годы выпуска</Label>
+              <Label className="text-xs text-ink-3 mb-1 block">Годы выпуска</Label>
               <Input value={form.years} onChange={e => setForm(f => ({ ...f, years: e.target.value }))} placeholder="2006–2013" />
             </div>
             <div>
-              <Label className="text-xs text-slate-500 mb-1 block">Оценка (1–10)</Label>
+              <Label className="text-xs text-ink-3 mb-1 block">Оценка (1–10)</Label>
               <Input type="number" min="1" max="10" step="0.1" value={form.user_rating} onChange={e => setForm(f => ({ ...f, user_rating: e.target.value }))} placeholder="8.5" />
             </div>
           </div>
 
           {/* Cover image */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Главное изображение</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Главное изображение</Label>
             <div className="flex gap-2">
               <Input value={form.cover_image} onChange={e => setForm(f => ({ ...f, cover_image: e.target.value }))} placeholder="https://..." className="flex-1" />
               <label className="cursor-pointer">
@@ -153,19 +153,19 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
 
           {/* Short description */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Краткое описание (для карточки)</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Краткое описание (для карточки)</Label>
             <Textarea value={form.short_description} onChange={e => setForm(f => ({ ...f, short_description: e.target.value }))} rows={2} placeholder="Короткое описание для превью..." />
           </div>
 
           {/* Full description */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Полное описание / история</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Полное описание / история</Label>
             <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={6} placeholder="Подробная информация о модели..." />
           </div>
 
           {/* Body types */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Типы кузова</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Типы кузова</Label>
             <div className="flex gap-2 mb-2">
               <Input value={newBodyType} onChange={e => setNewBodyType(e.target.value)} placeholder="Седан" onKeyDown={e => e.key === 'Enter' && addItem('body_types', newBodyType, setNewBodyType)} />
               <Button type="button" variant="outline" size="sm" onClick={() => addItem('body_types', newBodyType, setNewBodyType)}>
@@ -176,7 +176,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
               {form.body_types.map((bt, i) => (
                 <span key={i} className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg text-sm">
                   {bt}
-                  <button onClick={() => removeItem('body_types', i)}><X className="w-3 h-3 text-slate-400 hover:text-red-500" /></button>
+                  <button onClick={() => removeItem('body_types', i)}><X className="w-3 h-3 text-ink-3 hover:text-red-500" /></button>
                 </span>
               ))}
             </div>
@@ -184,7 +184,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
 
           {/* Pros */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Достоинства</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Достоинства</Label>
             <div className="flex gap-2 mb-2">
               <Input value={newPro} onChange={e => setNewPro(e.target.value)} placeholder="Добавить достоинство" onKeyDown={e => e.key === 'Enter' && addItem('pros', newPro, setNewPro)} />
               <Button type="button" variant="outline" size="sm" onClick={() => addItem('pros', newPro, setNewPro)}>
@@ -195,7 +195,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
               {form.pros.map((p, i) => (
                 <li key={i} className="flex items-center justify-between text-sm bg-emerald-50 dark:bg-emerald-900/20 px-3 py-1.5 rounded-lg">
                   <span className="text-slate-700 dark:text-slate-300">✓ {p}</span>
-                  <button onClick={() => removeItem('pros', i)}><X className="w-3.5 h-3.5 text-slate-400 hover:text-red-500" /></button>
+                  <button onClick={() => removeItem('pros', i)}><X className="w-3.5 h-3.5 text-ink-3 hover:text-red-500" /></button>
                 </li>
               ))}
             </ul>
@@ -203,7 +203,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
 
           {/* Cons */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Недостатки</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Недостатки</Label>
             <div className="flex gap-2 mb-2">
               <Input value={newCon} onChange={e => setNewCon(e.target.value)} placeholder="Добавить недостаток" onKeyDown={e => e.key === 'Enter' && addItem('cons', newCon, setNewCon)} />
               <Button type="button" variant="outline" size="sm" onClick={() => addItem('cons', newCon, setNewCon)}>
@@ -214,7 +214,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
               {form.cons.map((c, i) => (
                 <li key={i} className="flex items-center justify-between text-sm bg-red-50 dark:bg-red-900/20 px-3 py-1.5 rounded-lg">
                   <span className="text-slate-700 dark:text-slate-300">✗ {c}</span>
-                  <button onClick={() => removeItem('cons', i)}><X className="w-3.5 h-3.5 text-slate-400 hover:text-red-500" /></button>
+                  <button onClick={() => removeItem('cons', i)}><X className="w-3.5 h-3.5 text-ink-3 hover:text-red-500" /></button>
                 </li>
               ))}
             </ul>
@@ -222,7 +222,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
 
           {/* Gallery */}
           <div>
-            <Label className="text-xs text-slate-500 mb-1 block">Галерея (URL)</Label>
+            <Label className="text-xs text-ink-3 mb-1 block">Галерея (URL)</Label>
             <div className="flex gap-2 mb-2">
               <Input value={newGalleryUrl} onChange={e => setNewGalleryUrl(e.target.value)} placeholder="https://..." onKeyDown={e => e.key === 'Enter' && addItem('gallery_images', newGalleryUrl, setNewGalleryUrl)} />
               <Button type="button" variant="outline" size="sm" onClick={() => addItem('gallery_images', newGalleryUrl, setNewGalleryUrl)}>

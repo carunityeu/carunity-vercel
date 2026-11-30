@@ -120,8 +120,8 @@ export default function Dashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
       </div>
     );
   }
@@ -162,7 +162,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-page">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
         <div className="lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-6 lg:items-start">
           <UserSidebar

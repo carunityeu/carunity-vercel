@@ -23,7 +23,7 @@ export default function FilterActionButtons({ onSearch, onReset }) {
       <Link
         to="/DetailedSearch"
         title={t('home.extended_search')}
-        className="h-10 px-3 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-xl flex-shrink-0">
+        className="h-10 px-3 flex items-center justify-center text-ink-3 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-xl flex-shrink-0">
         
         <SlidersHorizontal className="w-4 h-4" />
       </Link>
@@ -32,7 +32,7 @@ export default function FilterActionButtons({ onSearch, onReset }) {
         variant="ghost"
         onClick={onReset}
         title={t('catalog.reset_filters')}
-        className="h-10 px-3 text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl whitespace-nowrap flex-shrink-0">
+        className="h-10 px-3 text-ink-3 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl whitespace-nowrap flex-shrink-0">
         
         <X className="w-3.5 h-3.5" />
       </Button>

@@ -80,25 +80,25 @@ export default function MotorcycleModels() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-6"
+          className="flex items-center gap-1.5 text-ink-3 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm mb-6"
         >
           <ChevronLeft className="w-4 h-4" />
           {t('common.back', 'Назад')}
         </button>
 
         <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
-          <Bike className="w-7 h-7 text-emerald-500" />
+          <Bike className="w-7 h-7 text-brand-text" />
           {brandTitle
             ? `${t('moto_models.title_brand', 'Мотоциклы')} ${brandTitle}`
             : t('moto_models.title_all', 'Все мотоциклы')}
         </h1>
-        <p className="text-slate-500 dark:text-slate-400 mb-6">
+        <p className="text-ink-3 dark:text-slate-400 mb-6">
           {filtered.length} {t('moto_models.count', 'моделей')}
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
             <Input
               placeholder={t('moto_models.search_placeholder', 'Поиск по модели...')}
               value={search}
@@ -118,17 +118,17 @@ export default function MotorcycleModels() {
                   <option key={cat} value={cat}>{cat}</option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-4 h-4 text-ink-3 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           )}
         </div>
 
         {isLoading ? (
           <div className="flex justify-center py-16">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+            <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-16 text-slate-400">
+          <div className="text-center py-16 text-ink-3">
             <Bike className="w-12 h-12 mx-auto mb-3 opacity-30" />
             <p>{t('moto_models.not_found', 'Модели не найдены')}</p>
           </div>
@@ -153,13 +153,13 @@ export default function MotorcycleModels() {
                     {model.rating > 0 && (
                       <div className="bg-slate-100 dark:bg-slate-700 rounded-lg px-2 py-1 text-center flex-shrink-0">
                         <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{model.rating.toFixed(1)}</span>
-                        <span className="text-[10px] text-slate-400 block leading-none">/5</span>
+                        <span className="text-[10px] text-ink-3 block leading-none">/5</span>
                       </div>
                     )}
                   </div>
 
                   {model.year_start && (
-                    <p className="text-xs text-slate-400 mb-3 flex items-center gap-1">
+                    <p className="text-xs text-ink-3 mb-3 flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {model.year_start}{model.year_end && model.year_end !== model.year_start ? ` — ${model.year_end}` : ''}
                     </p>
@@ -167,25 +167,25 @@ export default function MotorcycleModels() {
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {model.displacement_cc > 0 && (
-                      <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                        <Gauge className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex items-center gap-1 text-ink-3 dark:text-slate-400">
+                        <Gauge className="w-3.5 h-3.5 text-ink-3" />
                         <span>{Math.round(model.displacement_cc)} {t('moto_specs.cc', 'куб.см')}</span>
                       </div>
                     )}
                     {model.power_hp > 0 && (
-                      <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                        <Zap className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex items-center gap-1 text-ink-3 dark:text-slate-400">
+                        <Zap className="w-3.5 h-3.5 text-ink-3" />
                         <span>{Math.round(model.power_hp)} {t('moto_specs.hp', 'л.с.')}</span>
                       </div>
                     )}
                     {model.dry_weight_kg > 0 && (
-                      <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                        <Cog className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex items-center gap-1 text-ink-3 dark:text-slate-400">
+                        <Cog className="w-3.5 h-3.5 text-ink-3" />
                         <span>{Math.round(model.dry_weight_kg)} {t('moto_specs.kg', 'кг')}</span>
                       </div>
                     )}
                     {model.cooling_system && (
-                      <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-1 text-ink-3 dark:text-slate-400">
                         <span className="w-3.5 h-3.5" />
                         <span>{model.cooling_system}</span>
                       </div>

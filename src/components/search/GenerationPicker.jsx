@@ -601,7 +601,7 @@ export default function GenerationPicker({ brand, model, selected = [], onChange
 
   if (!brand || !model || generations.length === 0) {
     return (
-      <div className="text-sm text-slate-400 dark:text-slate-500 italic py-1">
+      <div className="text-sm text-ink-3 dark:text-slate-500 italic py-1">
         {!brand ? 'Сначала выберите марку и модель' : !model ? 'Выберите модель' : 'Поколения не найдены'}
       </div>
     );
@@ -628,7 +628,7 @@ export default function GenerationPicker({ brand, model, selected = [], onChange
             className="text-sm text-slate-600 dark:text-slate-400 cursor-pointer flex items-center gap-1.5"
           >
             <span className="font-medium text-slate-800 dark:text-slate-200">{gen.code}</span>
-            <span className="text-slate-400 dark:text-slate-500 text-xs">({gen.years})</span>
+            <span className="text-ink-3 dark:text-slate-500 text-xs">({gen.years})</span>
           </label>
         </div>
       ))}

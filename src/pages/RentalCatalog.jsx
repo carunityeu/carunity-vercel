@@ -79,20 +79,20 @@ export default function RentalCatalog() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors text-sm mb-6"
+            className="flex items-center gap-1.5 text-ink-2 hover:text-ink transition-colors text-sm mb-6"
           >
             <ChevronLeft className="w-4 h-4" />
             {t('common.back', 'Назад')}
           </button>
           <div className="max-w-2xl">
-            <Badge className="mb-4 bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
+            <Badge className="mb-4 bg-emerald-500/20 text-brand-text border-emerald-500/30">
               <Car className="w-3 h-3 mr-1" />
               Аренда автомобилей
             </Badge>
             <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
-              Аренда авто <span className="text-emerald-400">без лишних сложностей</span>
+              Аренда авто <span className="text-brand-text">без лишних сложностей</span>
             </h1>
-            <p className="text-slate-300 text-lg mb-8">
+            <p className="text-ink-2 text-lg mb-8">
               Более 500 автомобилей в наличии. Страховка включена, без залога для постоянных клиентов.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -100,7 +100,7 @@ export default function RentalCatalog() {
                 <Phone className="w-5 h-5" />
                 +371 2000 0000
               </Button>
-              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 gap-2 h-12">
+              <Button size="lg" variant="outline" className="border-white/30 text-ink hover:bg-white/10 gap-2 h-12">
                 Смотреть автомобили
                 <ArrowRight className="w-5 h-5" />
               </Button>
@@ -124,7 +124,7 @@ export default function RentalCatalog() {
                 <benefit.icon className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="font-semibold text-slate-900 dark:text-white text-sm">{benefit.title}</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{benefit.description}</p>
+              <p className="text-xs text-ink-3 dark:text-slate-400 mt-1">{benefit.description}</p>
             </motion.div>
           ))}
         </div>
@@ -134,7 +134,7 @@ export default function RentalCatalog() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
             <Input
               placeholder="Поиск по марке или модели..."
               value={searchQuery}
@@ -160,13 +160,13 @@ export default function RentalCatalog() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
         {isLoading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+            <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
           </div>
         ) : filteredCars.length === 0 ? (
           <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
-            <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+            <Car className="w-16 h-16 text-ink-2 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">Автомобили не найдены</h3>
-            <p className="text-slate-500 dark:text-slate-400">Попробуйте изменить параметры поиска</p>
+            <p className="text-ink-3 dark:text-slate-400">Попробуйте изменить параметры поиска</p>
           </div>
         ) : (
           <>
@@ -185,12 +185,12 @@ export default function RentalCatalog() {
                     <img src={car.images[0]} alt={car.title} className="w-full h-full object-cover transition-transform duration-500" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <Car className="w-12 h-12 text-slate-300" />
+                      <Car className="w-12 h-12 text-ink-2" />
                     </div>
                   )}
                   {car.category && (
                     <div className="absolute top-3 left-3">
-                      <Badge className="bg-slate-900/80 text-white border-0 backdrop-blur-sm">
+                      <Badge className="bg-surface/80 text-ink border-0 backdrop-blur-sm">
                         {categoryLabels[car.category] || car.category}
                       </Badge>
                     </div>
@@ -201,10 +201,10 @@ export default function RentalCatalog() {
                 <div className="p-5">
                   <h3 className="font-semibold text-lg text-slate-900 dark:text-white">{car.brand} {car.model}</h3>
                   <p className="text-2xl font-bold text-emerald-600 mt-1">
-                    {car.price_per_day}€<span className="text-sm font-normal text-slate-400">/день</span>
+                    {car.price_per_day}€<span className="text-sm font-normal text-ink-3">/день</span>
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 mt-3 text-sm text-slate-500 dark:text-slate-400">
+                  <div className="grid grid-cols-2 gap-2 mt-3 text-sm text-ink-3 dark:text-slate-400">
                     {car.fuel_type && (
                       <div className="flex items-center gap-1.5">
                         <Fuel className="w-4 h-4" />
@@ -263,7 +263,7 @@ export default function RentalCatalog() {
                   {item.step}
                 </div>
                 <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h3>
-                <p className="text-slate-500 dark:text-slate-400">{item.description}</p>
+                <p className="text-ink-3 dark:text-slate-400">{item.description}</p>
               </div>
             ))}
           </div>

@@ -161,4 +161,4 @@
  .pr-shell { padding:0 14px; }
  .pr-plan,.pr-standard,.pr-promotion { padding:22px 18px; }
  .pr-billing button { gap:4px; font-size:12px; padding:8px 6px; }
-}
+}:root:not(.dark) .pr-billing span { color: var(--pricing-accent); background: #ffffff; }

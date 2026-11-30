@@ -13,8 +13,8 @@ export default function DealerTeamAssignments({ employees, cars, companyEmail, o
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg font-semibold text-white">{t('dealerEmployees.team_title')}</h2>
-        <p className="text-sm text-slate-500">{t('dealerEmployees.team_hint')}</p>
+        <h2 className="text-lg font-semibold text-ink">{t('dealerEmployees.team_title')}</h2>
+        <p className="text-sm text-ink-3">{t('dealerEmployees.team_hint')}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -25,21 +25,21 @@ export default function DealerTeamAssignments({ employees, cars, companyEmail, o
               <button type="button" key={index} onClick={() => setSelected(index)} aria-label={`${t('dealerEmployees.edit')}: ${employee.name || t('dealerEmployees.employee')}`} className="flex min-w-0 items-start gap-3 rounded-xl border border-border bg-background p-3 text-left hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {employee.photo
                   ? <img src={employee.photo} alt="" className="h-11 w-11 shrink-0 rounded-full border border-border object-cover" />
-                  : <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card"><User className="h-5 w-5 text-slate-500" /></div>}
+                  : <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card"><User className="h-5 w-5 text-ink-3" /></div>}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-white">{employee.name || t('dealerEmployees.employee')}</p>
-                  {employee.position && <p className="truncate text-xs text-slate-400">{employee.position}</p>}
+                  <p className="truncate text-sm font-semibold text-ink">{employee.name || t('dealerEmployees.employee')}</p>
+                  {employee.position && <p className="truncate text-xs text-ink-3">{employee.position}</p>}
                   {employee.email && (
-                    <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-slate-500">
+                    <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-ink-3">
                       <Mail className="h-3 w-3 shrink-0" /> <span className="truncate">{employee.email}</span>
                     </p>
                   )}
                   {phones.length > 0 && (
-                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-slate-500">
+                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-ink-3">
                       <Phone className="h-3 w-3 shrink-0" /> <span className="truncate" dir="ltr">{phones.join(', ')}</span>
                     </p>
                   )}
-                  <p className="mt-1.5 text-[11px] text-emerald-400">
+                  <p className="mt-1.5 text-[11px] text-brand-text">
                     {t('dealerEmployees.assigned_count', { count: assigned })}
                   </p>
                 </div>

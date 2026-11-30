@@ -246,32 +246,32 @@ export default function AdminPanel() {
   const pendingApps = applications.filter(a => a.status === 'pending');
 
   const statusColors = {
-    active: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30',
-    pending: 'bg-slate-500/20 text-slate-400 border border-slate-500/30',
-    sold: 'bg-slate-500/20 text-slate-400 border border-slate-500/30',
-    rejected: 'bg-slate-500/20 text-slate-400 border border-slate-500/30'
+    active: 'bg-emerald-500/20 text-brand-text border border-emerald-500/30',
+    pending: 'bg-slate-500/20 text-ink-3 border border-slate-500/30',
+    sold: 'bg-slate-500/20 text-ink-3 border border-slate-500/30',
+    rejected: 'bg-slate-500/20 text-ink-3 border border-slate-500/30'
   };
 
   const appStatusColors = {
-    pending: 'bg-slate-500/20 text-slate-400',
-    approved: 'bg-emerald-500/20 text-emerald-400',
-    rejected: 'bg-slate-500/20 text-slate-400'
+    pending: 'bg-slate-500/20 text-ink-3',
+    approved: 'bg-emerald-500/20 text-brand-text',
+    rejected: 'bg-slate-500/20 text-ink-3'
   };
 
   if (isLoading) return (
-    <div className="min-h-screen bg-[#101014] flex items-center justify-center">
-      <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+    <div className="min-h-screen bg-page flex items-center justify-center">
+      <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
     </div>
   );
 
   if (!isAdmin) return (
-    <div className="min-h-screen bg-[#101014] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-page flex items-center justify-center p-6">
       <div className="text-center space-y-4 max-w-sm">
         <h1 className="text-6xl font-light text-slate-700">403</h1>
         <div className="h-px w-16 bg-slate-700 mx-auto" />
-        <h2 className="text-xl font-medium text-slate-300">Доступ запрещён</h2>
-        <p className="text-slate-500 text-sm">У вас нет прав для просмотра этой страницы.</p>
-        <button onClick={() => window.location.href = '/'} className="mt-4 inline-flex items-center px-4 py-2 text-sm font-medium text-slate-300 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition-colors">
+        <h2 className="text-xl font-medium text-ink-2">Доступ запрещён</h2>
+        <p className="text-ink-3 text-sm">У вас нет прав для просмотра этой страницы.</p>
+        <button onClick={() => window.location.href = '/'} className="mt-4 inline-flex items-center px-4 py-2 text-sm font-medium text-ink-2 bg-raised border border-line rounded-lg hover:bg-raised transition-colors">
           ← На главную
         </button>
       </div>
@@ -287,7 +287,7 @@ export default function AdminPanel() {
   };
 
   return (
-    <div className="bg-[#101014] flex min-h-screen">
+    <div className="bg-page flex min-h-screen">
       {/* Sidebar */}
       <AdminSidebar
         activeTab={activeTab}
@@ -303,25 +303,25 @@ export default function AdminPanel() {
       {/* Main content */}
       <div className="flex-1 lg:ml-[220px] min-w-0 flex flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 bg-[#101014]/90 backdrop-blur border-b border-[#292a32] px-4 sm:px-6 py-3 flex items-center gap-4">
+        <header className="sticky top-0 z-30 bg-page/90 backdrop-blur border-b border-line px-4 sm:px-6 py-3 flex items-center gap-4">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-ink-3 hover:text-ink"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           <div className="flex-1 min-w-0">
-            <h1 className="text-white font-bold text-lg leading-none">
+            <h1 className="text-ink font-bold text-lg leading-none">
               Добро пожаловать, {user?.full_name?.split(' ')[0] || 'Admin'}
             </h1>
-            <p className="text-slate-500 text-xs mt-0.5">Вот что происходит на платформе сегодня.</p>
+            <p className="text-ink-3 text-xs mt-0.5">Вот что происходит на платформе сегодня.</p>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('cars')}
-              className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-[#292a32] text-slate-300 hover:border-slate-500 text-sm transition-colors"
+              className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-line text-ink-2 hover:border-slate-500 text-sm transition-colors"
             >
               <Plus className="w-4 h-4" /> Добавить объявление
             </button>
@@ -331,11 +331,11 @@ export default function AdminPanel() {
             >
               <Zap className="w-4 h-4" /> AI Match
             </button>
-            <button className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-[#292a32] text-slate-300 hover:border-slate-500 text-sm transition-colors">
+            <button className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-line text-ink-2 hover:border-slate-500 text-sm transition-colors">
               <Mail className="w-4 h-4" /> Отправить рассылку
             </button>
             <div className="relative">
-              <button className="w-9 h-9 rounded-lg border border-[#292a32] flex items-center justify-center text-slate-400 hover:text-white">
+              <button className="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-ink-3 hover:text-ink">
                 <Bell className="w-4 h-4" />
               </button>
               {reports.length > 0 && (
@@ -350,10 +350,10 @@ export default function AdminPanel() {
         {/* Page content */}
         <main className="flex-1 p-4 sm:p-6 overflow-x-hidden">
           {/* Breadcrumb */}
-          <div className="mb-5 text-sm text-slate-500">
+          <div className="mb-5 text-sm text-ink-3">
             <span className="text-slate-600">Admin</span>
             <span className="mx-2 text-slate-700">/</span>
-            <span className="text-slate-300">{tabLabels[activeTab] || activeTab}</span>
+            <span className="text-ink-2">{tabLabels[activeTab] || activeTab}</span>
           </div>
 
           {/* ACTIVITY FEED */}
@@ -389,39 +389,39 @@ export default function AdminPanel() {
 
           {/* CARS */}
           {activeTab === 'cars' && (
-            <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl">
-              <div className="p-4 border-b border-[#292a32]">
+            <div className="bg-surface border border-line rounded-2xl">
+              <div className="p-4 border-b border-line">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <Input placeholder="Поиск по марке, модели, автору..." value={searchCars} onChange={(e) => setSearchCars(e.target.value)} className="pl-9 bg-[#101014] border-[#292a32] text-white placeholder:text-slate-600" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
+                  <Input placeholder="Поиск по марке, модели, автору..." value={searchCars} onChange={(e) => setSearchCars(e.target.value)} className="pl-9 bg-page border-line text-ink placeholder:text-slate-600" />
                 </div>
               </div>
               {loadingCars ? (
-                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
               ) : (
-                <div className="divide-y divide-[#292a32]">
+                <div className="divide-y divide-line">
                   {pagedAdminCars.map(car => (
                     <div key={car.id} className="p-4 flex flex-col md:flex-row gap-4 items-start md:items-center">
-                      <div className="w-full md:w-32 h-20 rounded-lg overflow-hidden bg-[#292a32] flex-shrink-0">
-                        {car.images?.[0] ? <img src={car.images[0]} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-slate-500"><Car className="w-6 h-6" /></div>}
+                      <div className="w-full md:w-32 h-20 rounded-lg overflow-hidden bg-raised flex-shrink-0">
+                        {car.images?.[0] ? <img src={car.images[0]} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-ink-3"><Car className="w-6 h-6" /></div>}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <h3 className="font-medium text-white">{car.brand} {car.model} {car.year}</h3>
+                          <h3 className="font-medium text-ink">{car.brand} {car.model} {car.year}</h3>
                           <Badge className={statusColors[car.status]}>{car.status}</Badge>
-                          {car.is_premium && <Badge className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Premium</Badge>}
+                          {car.is_premium && <Badge className="bg-emerald-500/20 text-brand-text border border-emerald-500/30">Premium</Badge>}
                         </div>
-                        <p className="text-emerald-400 font-semibold">{formatPrice(car.price)}</p>
-                        <p className="text-xs text-slate-500 mt-1">от: {car.created_by}</p>
+                        <p className="text-brand-text font-semibold">{formatPrice(car.price)}</p>
+                        <p className="text-xs text-ink-3 mt-1">от: {car.created_by}</p>
                       </div>
                       <div className="flex gap-2 flex-wrap items-center">
                         <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-500/10 border border-slate-500/20">
-                          <span className="text-xs text-slate-400 font-medium">Битая</span>
+                          <span className="text-xs text-ink-3 font-medium">Битая</span>
                           <Switch checked={!!car.is_damaged} onCheckedChange={(v) => updateCar.mutate({ id: car.id, data: { is_damaged: v } })} className="scale-75" />
                         </div>
                         <Select value={car.status} onValueChange={(v) => updateCar.mutate({ id: car.id, data: { status: v } })}>
-                          <SelectTrigger className="w-36 h-8 text-xs bg-[#292a32] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-                          <SelectContent className="bg-[#292a32] border-[#292a32]">
+                          <SelectTrigger className="w-36 h-8 text-xs bg-raised border-line text-ink"><SelectValue /></SelectTrigger>
+                          <SelectContent className="bg-raised border-line">
                             <SelectItem value="active">Активно</SelectItem>
                             <SelectItem value="pending">На модерации</SelectItem>
                             <SelectItem value="sold">Продано</SelectItem>
@@ -429,28 +429,28 @@ export default function AdminPanel() {
                           </SelectContent>
                         </Select>
                         <Select value={car.seller_type || 'private'} onValueChange={(v) => updateCar.mutate({ id: car.id, data: { seller_type: v } })}>
-                          <SelectTrigger className="w-28 h-8 text-xs bg-[#292a32] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-                          <SelectContent className="bg-[#292a32] border-[#292a32]">
+                          <SelectTrigger className="w-28 h-8 text-xs bg-raised border-line text-ink"><SelectValue /></SelectTrigger>
+                          <SelectContent className="bg-raised border-line">
                             <SelectItem value="private">Частник</SelectItem>
                             <SelectItem value="dealer">Дилер</SelectItem>
                           </SelectContent>
                         </Select>
-                        <Button variant="outline" size="sm" onClick={() => setEditingCar(car)} className="border-[#292a32] text-slate-300 hover:bg-[#292a32]"><Edit2 className="w-4 h-4" /></Button>
-                        <Link to={createPageUrl('CarDetails') + `?id=${car.id}`}><Button variant="outline" size="sm" className="border-[#292a32] text-slate-300 hover:bg-[#292a32]"><Eye className="w-4 h-4" /></Button></Link>
+                        <Button variant="outline" size="sm" onClick={() => setEditingCar(car)} className="border-line text-ink-2 hover:bg-raised"><Edit2 className="w-4 h-4" /></Button>
+                        <Link to={createPageUrl('CarDetails') + `?id=${car.id}`}><Button variant="outline" size="sm" className="border-line text-ink-2 hover:bg-raised"><Eye className="w-4 h-4" /></Button></Link>
                         <AlertDialog>
                           <AlertDialogTrigger asChild><Button variant="outline" size="sm" className="border-red-500/30 text-red-400 hover:bg-red-500/10"><Trash2 className="w-4 h-4" /></Button></AlertDialogTrigger>
-                          <AlertDialogContent className="bg-[#1b1b22] border-[#292a32]">
-                            <AlertDialogHeader><AlertDialogTitle className="text-white">Удалить объявление?</AlertDialogTitle><AlertDialogDescription className="text-slate-400">Действие нельзя отменить.</AlertDialogDescription></AlertDialogHeader>
-                            <AlertDialogFooter><AlertDialogCancel className="bg-[#292a32] border-[#292a32] text-white">Отмена</AlertDialogCancel><AlertDialogAction onClick={() => deleteCar.mutate(car.id)} className="bg-red-600 hover:bg-red-700">Удалить</AlertDialogAction></AlertDialogFooter>
+                          <AlertDialogContent className="bg-surface border-line">
+                            <AlertDialogHeader><AlertDialogTitle className="text-ink">Удалить объявление?</AlertDialogTitle><AlertDialogDescription className="text-ink-3">Действие нельзя отменить.</AlertDialogDescription></AlertDialogHeader>
+                            <AlertDialogFooter><AlertDialogCancel className="bg-raised border-line text-ink">Отмена</AlertDialogCancel><AlertDialogAction onClick={() => deleteCar.mutate(car.id)} className="bg-red-600 hover:bg-red-700">Удалить</AlertDialogAction></AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
                       </div>
                     </div>
                   ))}
-                  {filteredCars.length === 0 && <div className="p-12 text-center text-slate-500">Ничего не найдено</div>}
+                  {filteredCars.length === 0 && <div className="p-12 text-center text-ink-3">Ничего не найдено</div>}
                 </div>
               )}
-              <div className="p-4 border-t border-[#292a32]">
+              <div className="p-4 border-t border-line">
                 <ListPagination className="mt-0" page={carsPage} totalPages={carsTotalPages} onPageChange={setCarsPage} />
               </div>
             </div>
@@ -461,70 +461,70 @@ export default function AdminPanel() {
 
           {/* DEALERS */}
           {activeTab === 'dealers' && (
-            <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl">
-              <div className="p-4 border-b border-[#292a32] flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+            <div className="bg-surface border border-line rounded-2xl">
+              <div className="p-4 border-b border-line flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
                 <div className="relative flex-1 max-w-md">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <Input placeholder="Поиск по названию, email, городу..." value={searchDealers} onChange={(e) => setSearchDealers(e.target.value)} className="pl-9 bg-[#101014] border-[#292a32] text-white placeholder:text-slate-600" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
+                  <Input placeholder="Поиск по названию, email, городу..." value={searchDealers} onChange={(e) => setSearchDealers(e.target.value)} className="pl-9 bg-page border-line text-ink placeholder:text-slate-600" />
                 </div>
-                <span className="text-xs text-slate-500 whitespace-nowrap">Всего: {dealers.length}</span>
+                <span className="text-xs text-ink-3 whitespace-nowrap">Всего: {dealers.length}</span>
               </div>
               {loadingDealers ? (
-                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
               ) : (
-                <div className="divide-y divide-[#292a32]">
+                <div className="divide-y divide-line">
                   {pagedAdminDealers.map(dealer => (
                     <div key={dealer.id} className="p-4 sm:p-5 flex flex-col md:flex-row gap-4 items-start md:items-center">
-                      <div className="w-12 h-12 rounded-xl bg-[#292a32] flex items-center justify-center flex-shrink-0">
-                        {dealer.logo ? <img src={dealer.logo} alt="" className="w-full h-full object-cover rounded-xl" /> : <Building2 className="w-6 h-6 text-slate-400" />}
+                      <div className="w-12 h-12 rounded-xl bg-raised flex items-center justify-center flex-shrink-0">
+                        {dealer.logo ? <img src={dealer.logo} alt="" className="w-full h-full object-cover rounded-xl" /> : <Building2 className="w-6 h-6 text-ink-3" />}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-white">{dealer.name}</h3>
-                          {dealer.is_verified && <Badge className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 gap-1"><CheckCircle className="w-3 h-3" /> Верифицирован</Badge>}
-                          <Badge className="bg-[#292a32] text-slate-400">{dealer.subscription_type}</Badge>
+                          <h3 className="font-semibold text-ink">{dealer.name}</h3>
+                          {dealer.is_verified && <Badge className="bg-emerald-500/20 text-brand-text border border-emerald-500/30 gap-1"><CheckCircle className="w-3 h-3" /> Верифицирован</Badge>}
+                          <Badge className="bg-raised text-ink-3">{dealer.subscription_type}</Badge>
                           {dealer.custom_pricing?.length > 0 && <Badge className="bg-amber-500/15 text-amber-400 border border-amber-500/30 gap-1"><DollarSign className="w-3 h-3" /> {dealer.custom_pricing.length} скидок</Badge>}
                         </div>
-                        <p className="text-sm text-slate-400 truncate">{dealer.city}{dealer.country && `, ${dealer.country}`} · {dealer.owner_email}</p>
+                        <p className="text-sm text-ink-3 truncate">{dealer.city}{dealer.country && `, ${dealer.country}`} · {dealer.owner_email}</p>
                       </div>
                       <div className="flex gap-2 flex-wrap items-center">
                         <Select value={dealer.subscription_type || 'starter'} onValueChange={(v) => updateDealer.mutate({ id: dealer.id, data: { subscription_type: v } })}>
-                          <SelectTrigger className="w-36 h-8 text-xs bg-[#292a32] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-                          <SelectContent className="bg-[#292a32] border-[#292a32]">
+                          <SelectTrigger className="w-36 h-8 text-xs bg-raised border-line text-ink"><SelectValue /></SelectTrigger>
+                          <SelectContent className="bg-raised border-line">
                             <SelectItem value="starter">Starter</SelectItem>
                             <SelectItem value="pro">Pro</SelectItem>
                             <SelectItem value="premium">Premium</SelectItem>
                           </SelectContent>
                         </Select>
-                        <label className="flex items-center gap-1.5 text-xs text-slate-400" title="Подписка активна до">
+                        <label className="flex items-center gap-1.5 text-xs text-ink-3" title="Подписка активна до">
                           до
                           <Input type="date" value={dealer.subscription_until ? dealer.subscription_until.slice(0, 10) : ''}
                             onChange={(e) => updateDealer.mutate({ id: dealer.id, data: { subscription_until: e.target.value ? new Date(e.target.value + 'T23:59:59').toISOString() : null } })}
-                            className="h-8 w-[140px] bg-[#292a32] border-[#292a32] text-white text-xs" />
+                            className="h-8 w-[140px] bg-raised border-line text-ink text-xs" />
                         </label>
-                        <Button size="sm" variant="outline" onClick={() => updateDealer.mutate({ id: dealer.id, data: { is_verified: !dealer.is_verified } })} className="border-[#292a32] text-slate-300 text-xs">
+                        <Button size="sm" variant="outline" onClick={() => updateDealer.mutate({ id: dealer.id, data: { is_verified: !dealer.is_verified } })} className="border-line text-ink-2 text-xs">
                           {dealer.is_verified ? 'Снять' : 'Верифицировать'}
                         </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button size="sm" variant="outline" className="border-[#292a32] text-slate-300 hover:bg-[#292a32] h-8 w-8 p-0">
+                            <Button size="sm" variant="outline" className="border-line text-ink-2 hover:bg-raised h-8 w-8 p-0">
                               <MoreVertical className="w-4 h-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="bg-[#292a32] border-[#292a32] text-slate-200 w-56">
-                            <DropdownMenuItem asChild className="cursor-pointer hover:bg-[#292a32] focus:bg-[#292a32]">
+                          <DropdownMenuContent align="end" className="bg-raised border-line text-ink-2 w-56">
+                            <DropdownMenuItem asChild className="cursor-pointer hover:bg-raised focus:bg-raised">
                               <Link to={createPageUrl('DealerProfile') + `?id=${dealer.id}`} className="flex items-center gap-2">
-                                <ExternalLink className="w-4 h-4 text-slate-400" /> Страница дилера
+                                <ExternalLink className="w-4 h-4 text-ink-3" /> Страница дилера
                               </Link>
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="cursor-pointer hover:bg-[#292a32] focus:bg-[#292a32] flex items-center gap-2" onClick={() => impersonateDealer(dealer)}>
-                              <UserCog className="w-4 h-4 text-emerald-400" /> Войти как {dealer.owner_email}
+                            <DropdownMenuItem className="cursor-pointer hover:bg-raised focus:bg-raised flex items-center gap-2" onClick={() => impersonateDealer(dealer)}>
+                              <UserCog className="w-4 h-4 text-brand-text" /> Войти как {dealer.owner_email}
                             </DropdownMenuItem>
-                            <DropdownMenuSeparator className="bg-[#292a32]" />
-                            <DropdownMenuItem className="cursor-pointer hover:bg-[#292a32] focus:bg-[#292a32] flex items-center gap-2" onClick={() => setPricingDealer(dealer)}>
+                            <DropdownMenuSeparator className="bg-raised" />
+                            <DropdownMenuItem className="cursor-pointer hover:bg-raised focus:bg-raised flex items-center gap-2" onClick={() => setPricingDealer(dealer)}>
                               <DollarSign className="w-4 h-4 text-amber-400" /> Ценовая политика
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="cursor-pointer hover:bg-[#292a32] focus:bg-[#292a32] flex items-center gap-2" onClick={() => setInvoiceDealer(dealer)}>
+                            <DropdownMenuItem className="cursor-pointer hover:bg-raised focus:bg-raised flex items-center gap-2" onClick={() => setInvoiceDealer(dealer)}>
                               <FileText className="w-4 h-4 text-sky-400" /> Выставить счёт
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -532,10 +532,10 @@ export default function AdminPanel() {
                       </div>
                     </div>
                   ))}
-                  {filteredDealers.length === 0 && <div className="p-12 text-center text-slate-500">{dealers.length === 0 ? 'Дилеров пока нет' : 'Ничего не найдено'}</div>}
+                  {filteredDealers.length === 0 && <div className="p-12 text-center text-ink-3">{dealers.length === 0 ? 'Дилеров пока нет' : 'Ничего не найдено'}</div>}
                 </div>
               )}
-              <div className="p-4 border-t border-[#292a32]">
+              <div className="p-4 border-t border-line">
                 <ListPagination className="mt-0" page={dealersPage} totalPages={dealersTotalPages} onPageChange={setDealersPage} />
               </div>
             </div>
@@ -543,40 +543,40 @@ export default function AdminPanel() {
 
           {/* MODELS */}
           {activeTab === 'models' && (
-            <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl">
-              <div className="p-4 border-b border-[#292a32] flex justify-between items-center">
-                <h3 className="font-semibold text-white">Обзоры моделей автомобилей</h3>
+            <div className="bg-surface border border-line rounded-2xl">
+              <div className="p-4 border-b border-line flex justify-between items-center">
+                <h3 className="font-semibold text-ink">Обзоры моделей автомобилей</h3>
                 <Button size="sm" className="bg-emerald-500 hover:bg-emerald-600 gap-2" onClick={() => { setEditingModel(null); setShowModelModal(true); }}>
                   <Plus className="w-4 h-4" /> Добавить обзор
                 </Button>
               </div>
               {loadingModels ? (
-                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
               ) : carModels.length === 0 ? (
-                <div className="p-12 text-center text-slate-500"><BookOpen className="w-12 h-12 mx-auto mb-3 opacity-30" /><p>Обзоров пока нет</p></div>
+                <div className="p-12 text-center text-ink-3"><BookOpen className="w-12 h-12 mx-auto mb-3 opacity-30" /><p>Обзоров пока нет</p></div>
               ) : (
-                <div className="divide-y divide-[#292a32]">
+                <div className="divide-y divide-line">
                   {carModels.map(model => (
                     <div key={model.id} className="p-4 flex flex-col md:flex-row gap-4 items-start md:items-center">
-                      <div className="w-full md:w-28 rounded-lg overflow-hidden bg-[#292a32] flex-shrink-0">
-                        {model.cover_image ? <img src={model.cover_image} alt="" className="w-full object-cover" style={{ height: '72px' }} /> : <div className="w-full flex items-center justify-center text-slate-500" style={{ height: '72px' }}><Car className="w-6 h-6" /></div>}
+                      <div className="w-full md:w-28 rounded-lg overflow-hidden bg-raised flex-shrink-0">
+                        {model.cover_image ? <img src={model.cover_image} alt="" className="w-full object-cover" style={{ height: '72px' }} /> : <div className="w-full flex items-center justify-center text-ink-3" style={{ height: '72px' }}><Car className="w-6 h-6" /></div>}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <h3 className="font-medium text-white">{model.title}</h3>
-                          <Badge className={model.is_published ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[#292a32] text-slate-500'}>{model.is_published ? 'Опубликовано' : 'Черновик'}</Badge>
-                          {model.user_rating > 0 && <Badge className="bg-emerald-500/20 text-emerald-400">{model.user_rating}/10</Badge>}
+                          <h3 className="font-medium text-ink">{model.title}</h3>
+                          <Badge className={model.is_published ? 'bg-emerald-500/20 text-brand-text' : 'bg-raised text-ink-3'}>{model.is_published ? 'Опубликовано' : 'Черновик'}</Badge>
+                          {model.user_rating > 0 && <Badge className="bg-emerald-500/20 text-brand-text">{model.user_rating}/10</Badge>}
                         </div>
-                        <p className="text-xs text-slate-500">{model.years && `${model.years} · `}{model.rating_votes || 0} голосов</p>
+                        <p className="text-xs text-ink-3">{model.years && `${model.years} · `}{model.rating_votes || 0} голосов</p>
                       </div>
                       <div className="flex gap-2">
-                        <Button variant="outline" size="sm" onClick={() => { setEditingModel(model); setShowModelModal(true); }} className="border-[#292a32] text-slate-300"><Edit2 className="w-4 h-4" /></Button>
-                        <Link to={`/CarModelDetails?id=${model.id}`}><Button variant="outline" size="sm" className="border-[#292a32] text-slate-300"><Eye className="w-4 h-4" /></Button></Link>
+                        <Button variant="outline" size="sm" onClick={() => { setEditingModel(model); setShowModelModal(true); }} className="border-line text-ink-2"><Edit2 className="w-4 h-4" /></Button>
+                        <Link to={`/CarModelDetails?id=${model.id}`}><Button variant="outline" size="sm" className="border-line text-ink-2"><Eye className="w-4 h-4" /></Button></Link>
                         <AlertDialog>
                           <AlertDialogTrigger asChild><Button variant="outline" size="sm" className="border-red-500/30 text-red-400"><Trash2 className="w-4 h-4" /></Button></AlertDialogTrigger>
-                          <AlertDialogContent className="bg-[#1b1b22] border-[#292a32]">
-                            <AlertDialogHeader><AlertDialogTitle className="text-white">Удалить обзор?</AlertDialogTitle><AlertDialogDescription className="text-slate-400">Действие нельзя отменить.</AlertDialogDescription></AlertDialogHeader>
-                            <AlertDialogFooter><AlertDialogCancel className="bg-[#292a32] border-[#292a32] text-white">Отмена</AlertDialogCancel><AlertDialogAction onClick={() => deleteModel.mutate(model.id)} className="bg-red-600 hover:bg-red-700">Удалить</AlertDialogAction></AlertDialogFooter>
+                          <AlertDialogContent className="bg-surface border-line">
+                            <AlertDialogHeader><AlertDialogTitle className="text-ink">Удалить обзор?</AlertDialogTitle><AlertDialogDescription className="text-ink-3">Действие нельзя отменить.</AlertDialogDescription></AlertDialogHeader>
+                            <AlertDialogFooter><AlertDialogCancel className="bg-raised border-line text-ink">Отмена</AlertDialogCancel><AlertDialogAction onClick={() => deleteModel.mutate(model.id)} className="bg-red-600 hover:bg-red-700">Удалить</AlertDialogAction></AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
                       </div>
@@ -604,17 +604,17 @@ export default function AdminPanel() {
 
           {/* MESSAGES */}
           {activeTab === 'messages' && (
-            <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl">
-              <div className="p-4 border-b border-[#292a32]">
+            <div className="bg-surface border border-line rounded-2xl">
+              <div className="p-4 border-b border-line">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <Input placeholder="Поиск по тексту, email отправителя..." value={searchMessages} onChange={(e) => setSearchMessages(e.target.value)} className="pl-9 bg-[#101014] border-[#292a32] text-white placeholder:text-slate-600" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
+                  <Input placeholder="Поиск по тексту, email отправителя..." value={searchMessages} onChange={(e) => setSearchMessages(e.target.value)} className="pl-9 bg-page border-line text-ink placeholder:text-slate-600" />
                 </div>
               </div>
               {loadingMessages ? (
-                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+                <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-text" /></div>
               ) : (
-                <div className="divide-y divide-[#292a32]">
+                <div className="divide-y divide-line">
                   {filteredMessages.map(msg => {
                     const isSpecial = msg.content?.startsWith('__OFFER');
                     const preview = isSpecial ? 'Сделка/предложение цены' : msg.content;
@@ -622,25 +622,25 @@ export default function AdminPanel() {
                       <div key={msg.id} className="p-4 flex flex-col md:flex-row gap-3 items-start md:items-center">
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="text-xs font-semibold text-slate-300">{msg.sender_email}</span>
+                            <span className="text-xs font-semibold text-ink-2">{msg.sender_email}</span>
                             <span className="text-xs text-slate-600">→</span>
-                            <span className="text-xs text-slate-500">{msg.receiver_email}</span>
+                            <span className="text-xs text-ink-3">{msg.receiver_email}</span>
                             <span className="text-xs text-slate-600">{new Date(msg.created_date).toLocaleString('ru-RU')}</span>
-                            {!msg.is_read && <Badge className="bg-emerald-500/20 text-emerald-400 text-xs">Не прочитано</Badge>}
+                            {!msg.is_read && <Badge className="bg-emerald-500/20 text-brand-text text-xs">Не прочитано</Badge>}
                           </div>
-                          <p className={cn("text-sm", isSpecial ? "text-slate-400 italic" : "text-slate-300")}>{preview}</p>
+                          <p className={cn("text-sm", isSpecial ? "text-ink-3 italic" : "text-ink-2")}>{preview}</p>
                         </div>
                         <AlertDialog>
                           <AlertDialogTrigger asChild><Button variant="outline" size="sm" className="border-red-500/30 text-red-400 flex-shrink-0"><Trash2 className="w-4 h-4" /></Button></AlertDialogTrigger>
-                          <AlertDialogContent className="bg-[#1b1b22] border-[#292a32]">
-                            <AlertDialogHeader><AlertDialogTitle className="text-white">Удалить сообщение?</AlertDialogTitle><AlertDialogDescription className="text-slate-400">Сообщение будет удалено для обоих участников чата.</AlertDialogDescription></AlertDialogHeader>
-                            <AlertDialogFooter><AlertDialogCancel className="bg-[#292a32] border-[#292a32] text-white">Отмена</AlertDialogCancel><AlertDialogAction onClick={() => deleteMessage.mutate(msg.id)} className="bg-red-600 hover:bg-red-700">Удалить</AlertDialogAction></AlertDialogFooter>
+                          <AlertDialogContent className="bg-surface border-line">
+                            <AlertDialogHeader><AlertDialogTitle className="text-ink">Удалить сообщение?</AlertDialogTitle><AlertDialogDescription className="text-ink-3">Сообщение будет удалено для обоих участников чата.</AlertDialogDescription></AlertDialogHeader>
+                            <AlertDialogFooter><AlertDialogCancel className="bg-raised border-line text-ink">Отмена</AlertDialogCancel><AlertDialogAction onClick={() => deleteMessage.mutate(msg.id)} className="bg-red-600 hover:bg-red-700">Удалить</AlertDialogAction></AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
                       </div>
                     );
                   })}
-                  {filteredMessages.length === 0 && <div className="p-12 text-center text-slate-500">Сообщений не найдено</div>}
+                  {filteredMessages.length === 0 && <div className="p-12 text-center text-ink-3">Сообщений не найдено</div>}
                 </div>
               )}
             </div>
@@ -648,41 +648,41 @@ export default function AdminPanel() {
 
           {/* DAMAGED (settings tab) */}
           {activeTab === 'settings' && (
-            <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-6">
-              <h3 className="text-white font-semibold mb-2">Настройки платформы</h3>
-              <p className="text-slate-500 text-sm">Раздел в разработке...</p>
+            <div className="bg-surface border border-line rounded-2xl p-6">
+              <h3 className="text-ink font-semibold mb-2">Настройки платформы</h3>
+              <p className="text-ink-3 text-sm">Раздел в разработке...</p>
               <div className="mt-6">
-                <h4 className="text-white font-medium mb-3 flex items-center gap-2"><Wrench className="w-4 h-4 text-emerald-400" /> Авто без статуса «Без ДТП»</h4>
+                <h4 className="text-ink font-medium mb-3 flex items-center gap-2"><Wrench className="w-4 h-4 text-brand-text" /> Авто без статуса «Без ДТП»</h4>
                 {loadingCars ? (
-                  <div className="p-8 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-emerald-500" /></div>
+                  <div className="p-8 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-brand-text" /></div>
                 ) : (
-                  <div className="divide-y divide-[#292a32] rounded-xl border border-[#292a32]">
+                  <div className="divide-y divide-line rounded-xl border border-line">
                     {allCars.filter(c => c.condition !== 'accident_free').map(car => (
                       <div key={car.id} className="p-4 flex flex-col md:flex-row gap-4 items-start md:items-center">
-                        <div className="w-full md:w-28 h-16 rounded-lg overflow-hidden bg-[#292a32] flex-shrink-0">
-                          {car.images?.[0] ? <img src={car.images[0]} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-slate-500"><Car className="w-5 h-5" /></div>}
+                        <div className="w-full md:w-28 h-16 rounded-lg overflow-hidden bg-raised flex-shrink-0">
+                          {car.images?.[0] ? <img src={car.images[0]} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-ink-3"><Car className="w-5 h-5" /></div>}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-medium text-white text-sm">{car.brand} {car.model} {car.year}</h3>
-                          <p className="text-emerald-400 text-sm">{formatPrice(car.price)}</p>
-                          <p className="text-xs text-slate-500">{car.created_by}</p>
+                          <h3 className="font-medium text-ink text-sm">{car.brand} {car.model} {car.year}</h3>
+                          <p className="text-brand-text text-sm">{formatPrice(car.price)}</p>
+                          <p className="text-xs text-ink-3">{car.created_by}</p>
                         </div>
                         <div className="flex gap-2 flex-wrap">
                           <Select value={car.status} onValueChange={(v) => updateCar.mutate({ id: car.id, data: { status: v } })}>
-                            <SelectTrigger className="w-36 h-8 text-xs bg-[#101014] border-[#292a32] text-white"><SelectValue /></SelectTrigger>
-                            <SelectContent className="bg-[#292a32] border-[#292a32]">
+                            <SelectTrigger className="w-36 h-8 text-xs bg-page border-line text-ink"><SelectValue /></SelectTrigger>
+                            <SelectContent className="bg-raised border-line">
                               <SelectItem value="active">Активно</SelectItem>
                               <SelectItem value="pending">На модерации</SelectItem>
                               <SelectItem value="sold">Продано</SelectItem>
                               <SelectItem value="rejected">Отклонено</SelectItem>
                             </SelectContent>
                           </Select>
-                          <Button variant="outline" size="sm" onClick={() => setEditingCar(car)} className="border-[#292a32] text-slate-300"><Edit2 className="w-4 h-4" /></Button>
+                          <Button variant="outline" size="sm" onClick={() => setEditingCar(car)} className="border-line text-ink-2"><Edit2 className="w-4 h-4" /></Button>
                         </div>
                       </div>
                     ))}
                     {allCars.filter(c => c.condition !== 'accident_free').length === 0 && (
-                      <div className="p-8 text-center text-slate-500">Все авто отмечены как «Без ДТП»</div>
+                      <div className="p-8 text-center text-ink-3">Все авто отмечены как «Без ДТП»</div>
                     )}
                   </div>
                 )}
@@ -692,30 +692,30 @@ export default function AdminPanel() {
 
           {/* Reports */}
           {activeTab === 'reports' && (
-            <div className="bg-[#1b1b22] border border-[#292a32] rounded-2xl p-6">
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-400" /> Жалобы ({reports.filter(r => r.status !== 'resolved').length} новых · {reports.length} всего)</h3>
+            <div className="bg-surface border border-line rounded-2xl p-6">
+              <h3 className="text-ink font-semibold mb-4 flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-400" /> Жалобы ({reports.filter(r => r.status !== 'resolved').length} новых · {reports.length} всего)</h3>
               {reports.length === 0 ? (
-                <div className="text-center py-12 text-slate-500">Жалоб нет</div>
+                <div className="text-center py-12 text-ink-3">Жалоб нет</div>
               ) : (
                 <div className="space-y-3">
                   {[...reports].sort((a, b) => (a.status === 'resolved') - (b.status === 'resolved')).map(r => (
-                    <div key={r.id} className={cn('p-4 rounded-xl bg-[#101014] border border-[#292a32] flex flex-col sm:flex-row sm:items-start gap-3', r.status === 'resolved' && 'opacity-60')}>
+                    <div key={r.id} className={cn('p-4 rounded-xl bg-page border border-line flex flex-col sm:flex-row sm:items-start gap-3', r.status === 'resolved' && 'opacity-60')}>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
                           <Badge className="bg-red-500/20 text-red-400">{r.reason}</Badge>
-                          <Badge className="bg-[#292a32] text-slate-400">{r.target_type}</Badge>
-                          {r.status === 'resolved' && <Badge className="bg-emerald-500/15 text-emerald-400">решено</Badge>}
-                          <span className="text-xs text-slate-500">{new Date(r.created_date).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                          <Badge className="bg-raised text-ink-3">{r.target_type}</Badge>
+                          {r.status === 'resolved' && <Badge className="bg-emerald-500/15 text-brand-text">решено</Badge>}
+                          <span className="text-xs text-ink-3">{new Date(r.created_date).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</span>
                         </div>
-                        <p className="text-slate-300 text-sm">{r.description || 'Без описания'}</p>
+                        <p className="text-ink-2 text-sm">{r.description || 'Без описания'}</p>
                         <p className="text-slate-600 text-xs mt-1">от: {r.reporter_email}</p>
                       </div>
                       <div className="flex flex-shrink-0 gap-2">
                         {r.target_type === 'car' && r.target_id && (
-                          <Link to={`/CarDetails?id=${r.target_id}`} target="_blank" className="inline-flex h-8 items-center gap-1 rounded-md border border-[#292a32] px-2.5 text-xs text-slate-300"><ExternalLink className="w-3.5 h-3.5" /> Объявление</Link>
+                          <Link to={`/CarDetails?id=${r.target_id}`} target="_blank" className="inline-flex h-8 items-center gap-1 rounded-md border border-line px-2.5 text-xs text-ink-2"><ExternalLink className="w-3.5 h-3.5" /> Объявление</Link>
                         )}
                         {r.status !== 'resolved' && (
-                          <Button size="sm" variant="outline" className="h-8 border-[#292a32] text-emerald-400 text-xs" onClick={() => updateReport.mutate({ id: r.id, data: { status: 'resolved' } })}>Решено</Button>
+                          <Button size="sm" variant="outline" className="h-8 border-line text-brand-text text-xs" onClick={() => updateReport.mutate({ id: r.id, data: { status: 'resolved' } })}>Решено</Button>
                         )}
                         <Button size="sm" variant="outline" className="h-8 border-red-500/30 text-red-300 text-xs" onClick={() => { if (window.confirm('Удалить жалобу?')) deleteReport.mutate(r.id); }}><Trash2 className="w-3.5 h-3.5" /></Button>
                       </div>

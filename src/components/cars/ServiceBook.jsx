@@ -238,14 +238,14 @@ ${text}`,
       : t('service.record_many', 'записей');
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 md:p-6">
+    <section className="rounded-2xl border border-line bg-surface p-5 md:p-6">
       {/* Header */}
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold leading-tight text-white md:text-xl">
+          <h2 className="text-lg font-bold leading-tight text-ink md:text-xl">
             {t('service.title', 'Сервисная книжка')}
           </h2>
-          <p className="mt-0.5 text-sm text-slate-400">{recordsCount} {recordsLabel}</p>
+          <p className="mt-0.5 text-sm text-ink-3">{recordsCount} {recordsLabel}</p>
         </div>
         {isOwner && (
           <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setEditingId(null); setForm(emptyForm); } }}>
@@ -340,8 +340,8 @@ ${text}`,
                     onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
                     className="resize-none"
                   />
-                  <p className="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
-                    <Languages className="w-3.5 h-3.5 text-emerald-500" />
+                  <p className="text-xs text-ink-3 mt-1.5 flex items-center gap-1.5">
+                    <Languages className="w-3.5 h-3.5 text-brand-text" />
                     {t('service.auto_translate_hint', 'При сохранении описание автоматически переводится на все 5 языков')}
                   </p>
                 </div>
@@ -363,7 +363,7 @@ ${text}`,
                       </div>
                     ))}
                     <label className="w-16 h-16 rounded-lg border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/10 transition-colors">
-                      {isUploading ? <Loader2 className="w-5 h-5 text-slate-400 animate-spin" /> : <Image className="w-5 h-5 text-slate-400" />}
+                      {isUploading ? <Loader2 className="w-5 h-5 text-ink-3 animate-spin" /> : <Image className="w-5 h-5 text-ink-3" />}
                       <input type="file" accept="image/*" multiple className="hidden" onChange={handleUpload} disabled={isUploading} />
                     </label>
                   </div>
@@ -386,7 +386,7 @@ ${text}`,
 
       {/* Records list */}
       {records.length === 0 ? (
-        <div className="py-8 text-center text-slate-500">
+        <div className="py-8 text-center text-ink-3">
           <Wrench className="mx-auto mb-2 h-10 w-10 opacity-30" />
           <p className="text-sm">{t('service.no_records', 'Записей пока нет')}</p>
           {isOwner && <p className="text-xs mt-1">{t('service.add_first', 'Добавьте первую запись об обслуживании')}</p>}
@@ -404,15 +404,15 @@ ${text}`,
               rec.workshop_name || null,
             ].filter(Boolean);
             return (
-              <div key={rec.id} className="flex items-start gap-3 rounded-xl bg-slate-800/60 p-4 md:gap-4">
+              <div key={rec.id} className="flex items-start gap-3 rounded-xl bg-raised/60 p-4 md:gap-4">
                 <div className="min-w-0 flex-1">
                   {rec.description && (
-                    <p className="text-base font-semibold leading-snug text-white">{getLocalizedDescription(rec)}</p>
+                    <p className="text-base font-semibold leading-snug text-ink">{getLocalizedDescription(rec)}</p>
                   )}
 
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     {pills.map((label, i) => (
-                      <span key={i} className="inline-flex items-center rounded-full bg-slate-950 px-3 py-1 text-xs text-slate-100 md:text-sm">
+                      <span key={i} className="inline-flex items-center rounded-full bg-page px-3 py-1 text-xs text-ink md:text-sm">
                         {label}
                       </span>
                     ))}
@@ -421,14 +421,14 @@ ${text}`,
                       <span className="ml-auto flex items-center gap-1">
                         <button
                           onClick={() => openEditDialog(rec)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-emerald-900/20 hover:text-emerald-400"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-emerald-900/20 hover:text-brand-text"
                           title={t('service.edit', 'Редактировать')}
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => setDeleteId(rec.id)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-900/20 hover:text-red-500"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-red-900/20 hover:text-red-500"
                           title={t('service.delete', 'Удалить')}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -441,11 +441,11 @@ ${text}`,
                 {rec.photos?.length > 0 && (
                   <button
                     onClick={() => setLightbox({ photos: rec.photos, index: 0 })}
-                    className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl border border-slate-700 transition-opacity hover:opacity-90 md:h-24 md:w-24"
+                    className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl border border-line transition-opacity hover:opacity-90 md:h-24 md:w-24"
                   >
                     <img src={rec.photos[0]} alt="" className="h-full w-full object-cover" />
                     {rec.photos.length > 1 && (
-                      <span className="absolute bottom-1 right-1 rounded-md bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                      <span className="absolute bottom-1 right-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white">
                         +{rec.photos.length - 1}
                       </span>
                     )}
@@ -458,7 +458,7 @@ ${text}`,
           {records.length > 3 && (
             <button
               onClick={() => setShowAll(!showAll)}
-              className="flex w-full items-center justify-center gap-1.5 py-2 text-sm text-slate-400 transition-colors hover:text-white"
+              className="flex w-full items-center justify-center gap-1.5 py-2 text-sm text-ink-3 transition-colors hover:text-ink"
             >
               {showAll
                 ? <><ChevronUp className="w-4 h-4" /> {t('service.collapse', 'Свернуть')}</>
@@ -507,7 +507,7 @@ ${text}`,
         <AlertDialogContent className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-slate-900 dark:text-white">{t('service.delete_confirm_title', 'Удалить запись?')}</AlertDialogTitle>
-            <AlertDialogDescription className="text-slate-500 dark:text-slate-400">
+            <AlertDialogDescription className="text-ink-3 dark:text-slate-400">
               {t('service.delete_confirm_desc', 'Это действие нельзя отменить. Запись будет удалена навсегда.')}
             </AlertDialogDescription>
           </AlertDialogHeader>

@@ -127,7 +127,7 @@ export default function AdminAds() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-text" />
       </div>
     );
   }
@@ -136,10 +136,10 @@ export default function AdminAds() {
     <div className="space-y-4">
       <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 mb-2">
         <div className="flex items-start gap-3">
-          <Settings2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+          <Settings2 className="w-5 h-5 text-brand-text flex-shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-white font-medium text-sm">Управление рекламными баннерами</h3>
-            <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+            <h3 className="text-ink font-medium text-sm">Управление рекламными баннерами</h3>
+            <p className="text-ink-3 text-xs mt-1 leading-relaxed">
               Вкладка «По умолчанию» — fallback для языков без локализации. Добавьте варианты для нужных языков — показывается вариант, соответствующий языку интерфейса пользователя. До {MAX_IMAGES} изображений на вариант, ротация при перезагрузке.
             </p>
           </div>
@@ -157,23 +157,23 @@ export default function AdminAds() {
         const maxImages = Math.max(1, slotDef.maxImages || MAX_IMAGES);
 
         return (
-          <div key={slotDef.slot} className="bg-[#1b1b22] border border-[#292a32] rounded-2xl">
+          <div key={slotDef.slot} className="bg-surface border border-line rounded-2xl">
             {/* Header */}
-            <div className="p-4 border-b border-[#292a32] flex items-center justify-between gap-3">
+            <div className="p-4 border-b border-line flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-white font-medium text-sm truncate">{slotDef.title}</h3>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400 uppercase">
+                  <h3 className="text-ink font-medium text-sm truncate">{slotDef.title}</h3>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-ink-3 uppercase">
                     {slotDef.format}
                   </span>
                 </div>
-                <p className="text-slate-500 text-xs mt-0.5 truncate">{slotDef.description}</p>
+                <p className="text-ink-3 text-xs mt-0.5 truncate">{slotDef.description}</p>
                 {slotDef.placement && (
                   <p className="text-emerald-500/80 text-[11px] mt-0.5 truncate">Показ: {slotDef.placement}</p>
                 )}
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
-                <span className="text-xs text-slate-500 hidden sm:block">
+                <span className="text-xs text-ink-3 hidden sm:block">
                   {images.length}/{maxImages}
                 </span>
                 <Switch
@@ -184,14 +184,14 @@ export default function AdminAds() {
             </div>
 
             {/* Language tabs — scrollable row + dropdown button kept outside overflow */}
-            <div className="flex items-center gap-1.5 px-3 sm:px-4 pt-3 pb-2 border-b border-[#292a32]">
+            <div className="flex items-center gap-1.5 px-3 sm:px-4 pt-3 pb-2 border-b border-line">
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide flex-1 min-w-0">
                 <button
                   onClick={() => setActiveLangBySlot(s => ({ ...s, [slotDef.slot]: null }))}
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ${
                     activeLang === null
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                      ? 'bg-emerald-500/20 text-brand-text border border-emerald-500/30'
+                      : 'text-ink-3 hover:text-ink-2 border border-transparent'
                   }`}
                 >
                   <Globe className="w-3.5 h-3.5" />
@@ -205,8 +205,8 @@ export default function AdminAds() {
                         onClick={() => setActiveLangBySlot(s => ({ ...s, [slotDef.slot]: loc.lang }))}
                         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ${
                           activeLang === loc.lang
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                            : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                            ? 'bg-emerald-500/20 text-brand-text border border-emerald-500/30'
+                            : 'text-ink-3 hover:text-ink-2 border border-transparent'
                         }`}
                       >
                         <span>{langDef?.flag}</span>
@@ -214,7 +214,7 @@ export default function AdminAds() {
                       </button>
                       <button
                         onClick={() => handleRemoveLang(slotDef.slot, slotDef.title, loc.lang)}
-                        className="ml-0.5 w-5 h-5 rounded-full hover:bg-red-500/20 flex items-center justify-center text-slate-500 hover:text-red-400"
+                        className="ml-0.5 w-5 h-5 rounded-full hover:bg-red-500/20 flex items-center justify-center text-ink-3 hover:text-red-400"
                         title="Удалить локализацию"
                       >
                         <X className="w-3 h-3" />
@@ -227,7 +227,7 @@ export default function AdminAds() {
                 <div className="relative flex-shrink-0">
                   <button
                     onClick={() => setLangMenuOpen(langMenuOpen === slotDef.slot ? null : slotDef.slot)}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap text-slate-400 hover:text-emerald-400 border border-dashed border-[#292a32] hover:border-emerald-500/40 transition-colors"
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap text-ink-3 hover:text-brand-text border border-dashed border-line hover:border-emerald-500/40 transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Язык
@@ -235,12 +235,12 @@ export default function AdminAds() {
                   {langMenuOpen === slotDef.slot && (
                     <>
                       <div className="fixed inset-0 z-40" onClick={() => setLangMenuOpen(null)} />
-                      <div className="absolute right-0 top-full mt-1 z-50 bg-[#101014] border border-[#292a32] rounded-lg shadow-2xl py-1 min-w-[150px]">
+                      <div className="absolute right-0 top-full mt-1 z-50 bg-page border border-line rounded-lg shadow-2xl py-1 min-w-[150px]">
                         {availableLangs.map(l => (
                           <button
                             key={l.code}
                             onClick={() => handleAddLang(slotDef.slot, slotDef.title, l.code)}
-                            className="flex items-center gap-2 w-full px-3 py-1.5 text-xs text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-300 text-left"
+                            className="flex items-center gap-2 w-full px-3 py-1.5 text-xs text-ink-2 hover:bg-emerald-500/10 hover:text-brand-text text-left"
                           >
                             <span>{l.flag}</span>
                             {l.label}

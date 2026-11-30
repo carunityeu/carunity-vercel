@@ -179,13 +179,13 @@ export default function LuxuryAdmin() {
         <div className="flex gap-2 mb-6 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 w-fit">
           <button
             onClick={() => setTab('brands')}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === 'brands' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === 'brands' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-ink-3 hover:text-slate-700'}`}
           >
             Марки
           </button>
           <button
             onClick={() => setTab('cars')}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === 'cars' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === 'cars' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-ink-3 hover:text-slate-700'}`}
           >
             Автомобили
           </button>
@@ -195,7 +195,7 @@ export default function LuxuryAdmin() {
         {tab === 'brands' && (
           <>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm text-slate-500">Марки отображаются на главной странице в виде плиток</p>
+              <p className="text-sm text-ink-3">Марки отображаются на главной странице в виде плиток</p>
               <Button onClick={() => { setBrandForm(emptyBrandForm); setEditBrandId(null); setShowBrandForm(true); }} className="gap-2 bg-emerald-500 hover:bg-emerald-600">
                 <Plus className="w-4 h-4" /> Добавить марку
               </Button>
@@ -274,7 +274,7 @@ export default function LuxuryAdmin() {
             )}
 
             {brandsLoading ? (
-              <div className="text-center py-12 text-slate-400">Загрузка...</div>
+              <div className="text-center py-12 text-ink-3">Загрузка...</div>
             ) : (
               <div className="space-y-3">
                 {brands.map(brand => (
@@ -285,7 +285,7 @@ export default function LuxuryAdmin() {
                       ) : (
                          <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg" />
                        )}
-                       <span className="text-xs text-slate-400 px-1">({brand.logo_width}px)</span>
+                       <span className="text-xs text-ink-3 px-1">({brand.logo_width}px)</span>
                       {brand.image ? (
                         <img src={brand.image} alt="" className="w-20 h-14 object-contain bg-slate-100 dark:bg-slate-700 rounded-xl p-1" />
                       ) : (
@@ -294,13 +294,13 @@ export default function LuxuryAdmin() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-slate-900 dark:text-white">{brand.name}</div>
-                      {brand.subtitle && <div className="text-sm text-slate-400">{brand.subtitle}</div>}
-                      <div className="text-xs text-slate-400 mt-0.5">→ /LuxuryBrand?brand={brand.name}</div>
+                      {brand.subtitle && <div className="text-sm text-ink-3">{brand.subtitle}</div>}
+                      <div className="text-xs text-ink-3 mt-0.5">→ /LuxuryBrand?brand={brand.name}</div>
                     </div>
                     <div className="flex items-center gap-2 flex-wrap justify-end">
                       <button
                         onClick={() => toggleBrand.mutate({ id: brand.id, val: !brand.is_published })}
-                        className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${brand.is_published ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
+                        className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${brand.is_published ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-ink-3'}`}
                       >
                         {brand.is_published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                         {brand.is_published ? 'Опубл.' : 'Скрыт'}
@@ -308,22 +308,22 @@ export default function LuxuryAdmin() {
                       <button
                         title="Показывать/скрыть название"
                         onClick={() => toggleBrand.mutate({ id: brand.id, val: brand.is_published, show_name: brand.show_name === false ? true : false })}
-                        className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${brand.show_name !== false ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500'}`}
+                        className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${brand.show_name !== false ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-ink-3'}`}
                       >
                         <Type className="w-3.5 h-3.5" />
                         {brand.show_name !== false ? 'Назв.' : 'Без назв.'}
                       </button>
-                      <button onClick={() => handleEditBrand(brand)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      <button onClick={() => handleEditBrand(brand)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-ink-3 hover:text-slate-900 dark:hover:text-white transition-colors">
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button onClick={() => removeBrand.mutate(brand.id)} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-slate-400 hover:text-red-500 transition-colors">
+                      <button onClick={() => removeBrand.mutate(brand.id)} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-ink-3 hover:text-red-500 transition-colors">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
                 ))}
                 {brands.length === 0 && (
-                  <div className="text-center py-12 text-slate-400">Нет марок. Добавьте первую!</div>
+                  <div className="text-center py-12 text-ink-3">Нет марок. Добавьте первую!</div>
                 )}
               </div>
             )}
@@ -334,7 +334,7 @@ export default function LuxuryAdmin() {
         {tab === 'cars' && (
           <>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm text-slate-500">Автомобили отображаются на страницах брендов</p>
+              <p className="text-sm text-ink-3">Автомобили отображаются на страницах брендов</p>
               <Button onClick={() => { setCarForm(emptyCarForm); setEditCarId(null); setShowCarForm(true); }} className="gap-2 bg-emerald-500 hover:bg-emerald-600">
                 <Plus className="w-4 h-4" /> Добавить авто
               </Button>
@@ -408,7 +408,7 @@ export default function LuxuryAdmin() {
                   />
                   <span className="text-sm font-semibold text-slate-900 dark:text-white min-w-fit">{carForm.logo_width || 48}px</span>
                   {carForm.logo && (
-                    <div className="flex items-center bg-slate-800 rounded-lg px-3 py-1.5">
+                    <div className="flex items-center bg-raised rounded-lg px-3 py-1.5">
                       <img src={carForm.logo} alt="preview" style={{ width: `${carForm.logo_width || 48}px`, height: '32px', filter: 'brightness(0) invert(1)' }} className="object-contain" />
                     </div>
                   )}
@@ -435,7 +435,7 @@ export default function LuxuryAdmin() {
             )}
 
             {carsLoading ? (
-              <div className="text-center py-12 text-slate-400">Загрузка...</div>
+              <div className="text-center py-12 text-ink-3">Загрузка...</div>
             ) : (
               <div className="space-y-3">
                 {cars.map(car => (
@@ -447,27 +447,27 @@ export default function LuxuryAdmin() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-slate-900 dark:text-white">{car.brand} {car.model}</div>
-                      <div className="text-sm text-slate-400">{car.subtitle} · {new Intl.NumberFormat('ru-RU').format(car.price)} €</div>
+                      <div className="text-sm text-ink-3">{car.subtitle} · {new Intl.NumberFormat('ru-RU').format(car.price)} €</div>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => toggleCar.mutate({ id: car.id, val: !car.is_published })}
-                        className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${car.is_published ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
+                        className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${car.is_published ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-ink-3'}`}
                       >
                         {car.is_published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                         {car.is_published ? 'Опубл.' : 'Скрыт'}
                       </button>
-                      <button onClick={() => handleEditCar(car)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      <button onClick={() => handleEditCar(car)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-ink-3 hover:text-slate-900 dark:hover:text-white transition-colors">
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button onClick={() => removeCar.mutate(car.id)} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-slate-400 hover:text-red-500 transition-colors">
+                      <button onClick={() => removeCar.mutate(car.id)} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-ink-3 hover:text-red-500 transition-colors">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
                 ))}
                 {cars.length === 0 && (
-                  <div className="text-center py-12 text-slate-400">Нет автомобилей. Добавьте первый!</div>
+                  <div className="text-center py-12 text-ink-3">Нет автомобилей. Добавьте первый!</div>
                 )}
               </div>
             )}

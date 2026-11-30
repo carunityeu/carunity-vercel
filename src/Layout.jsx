@@ -3,6 +3,7 @@ import Header from '@/components/ui/Header';
 import Footer from '@/components/ui/Footer';
 import QuickNavBar from '@/components/ui/QuickNavBar';
 import CookieBanner from '@/components/ui/CookieBanner';
+import { applyTheme, watchSystemTheme } from '@/lib/theme';
 import ConsentGate from '@/components/auth/ConsentGate';
 import { CompareProvider } from '@/components/compare/CompareContext';
 import CompareBar from '@/components/compare/CompareBar';
@@ -35,16 +36,16 @@ export default function Layout({ children, currentPageName }) {
 
 
   useEffect(() => {
-    // Dark theme is now the default; light theme is disabled
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
+    // Light / dark / device theme (lib/theme.js); index.html already applied it before paint
+    applyTheme();
+    const stopWatching = watchSystemTheme();
     // Capture referral code from URL (?ref=CU-XXXXXX)
     import('@/lib/referralUtils').then(m => m.captureReferralCode());
 
     // Listen for valuation open event (from nav bar)
     const handleOpenValuation = openValuation;
     window.addEventListener('open-valuation', handleOpenValuation);
-    return () => window.removeEventListener('open-valuation', handleOpenValuation);
+    return () => { window.removeEventListener('open-valuation', handleOpenValuation); stopWatching(); };
   }, []);
 
   const isMessagesPage = currentPageName === 'Messages';

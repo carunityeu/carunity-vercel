@@ -47,13 +47,13 @@ export default function VehicleTypeSelector({ currentType = 'car' }) {
                   : 'hover:bg-slate-200 dark:hover:bg-slate-800'
               }`}
             >
-              <img src={img} alt={t(labelKey)} className="w-8 h-5 object-contain" style={{ mixBlendMode: 'screen' }} />
+              <img src={img} alt={t(labelKey)} className="w-8 h-5 object-contain mix-blend-screen" />
             </button>
           ))}
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-transparent text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all"
+            className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-transparent text-ink-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all"
           >
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`} />
           </button>
@@ -72,7 +72,7 @@ export default function VehicleTypeSelector({ currentType = 'car' }) {
                     : 'hover:bg-slate-200 dark:hover:bg-slate-800'
                 }`}
               >
-                <img src={img} alt={t(labelKey)} className="w-8 h-5 object-contain" style={{ mixBlendMode: 'screen' }} />
+                <img src={img} alt={t(labelKey)} className="w-8 h-5 object-contain mix-blend-screen" />
               </button>
             ))}
             <div className="px-2 py-1.5 w-[calc(theme(spacing.2)*2+14px)]" />

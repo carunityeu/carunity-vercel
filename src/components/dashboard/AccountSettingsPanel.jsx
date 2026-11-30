@@ -13,9 +13,9 @@ import { translateCountry } from '@/utils/locationUtils';
 import { COUNTRIES } from '@/lib/countries';
 import { LANGUAGES } from '@/components/ui/LanguageSwitcherMenu';
 
-const CARD = 'bg-[#1b1b22] border border-[#292a32]';
-const OUTLINE_BTN = 'w-full sm:w-auto h-8 flex-shrink-0 bg-transparent border-[#3a3b45] text-slate-200 hover:bg-[#292a32]';
-const INPUT = 'h-9 bg-[#101014] border-[#292a32] text-white';
+const CARD = 'bg-surface border border-line';
+const OUTLINE_BTN = 'w-full sm:w-auto h-8 flex-shrink-0 bg-transparent border-line text-ink-2 hover:bg-raised';
+const INPUT = 'h-9 bg-page border-line text-ink';
 
 const NAME_RE = /^[\p{L}][\p{L}\s'.-]{1,59}$/u;
 const CITY_RE = /^[\p{L}][\p{L}\s'.-]{1,59}$/u;
@@ -24,7 +24,7 @@ const phoneDigits = (value) => (value || '').replace(/[^\d]/g, '');
 function Section({ title, children }) {
   return (
     <section className={cn(CARD, 'rounded-xl p-4 sm:p-5')}>
-      <h2 className="text-base font-semibold text-white mb-1">{title}</h2>
+      <h2 className="text-base font-semibold text-ink mb-1">{title}</h2>
       <div>{children}</div>
     </section>
   );
@@ -44,11 +44,11 @@ function LanguageSetting({ user, onUserUpdate }) {
   };
   return (
     <Section title={t('account.language_title', 'Язык')}>
-      <p className="mt-1 text-sm text-slate-400">{t('account.language_desc', 'На этом языке открывается сайт и приходят письма.')}</p>
+      <p className="mt-1 text-sm text-ink-3">{t('account.language_desc', 'На этом языке открывается сайт и приходят письма.')}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {LANGUAGES.map((l) => (
           <button key={l.code} type="button" onClick={() => choose(l.code)} aria-pressed={value === l.code}
-            className={cn('flex h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-medium', value === l.code ? 'bg-emerald-500 text-white' : 'bg-[#292a32] text-slate-300')}>
+            className={cn('flex h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-medium', value === l.code ? 'bg-emerald-500 text-white' : 'bg-raised text-ink-2')}>
             <span>{l.flag}</span>{l.label.split(' — ')[1] || l.label}
           </button>
         ))}
@@ -73,7 +73,7 @@ function DeleteAccount() {
   };
   return (
     <Section title={t('account.delete_title', 'Удаление аккаунта')}>
-      <p className="mt-1 text-sm text-slate-400">{t('account.delete_desc', 'Аккаунт, ваши объявления, избранное и сохранённые поиски будут удалены без возможности восстановления.')}</p>
+      <p className="mt-1 text-sm text-ink-3">{t('account.delete_desc', 'Аккаунт, ваши объявления, избранное и сохранённые поиски будут удалены без возможности восстановления.')}</p>
       {!open ? (
         <Button variant="outline" className="mt-3 h-9 border-red-500/40 bg-transparent text-red-300 hover:bg-red-500/10" onClick={() => setOpen(true)}>
           {t('account.delete_btn', 'Удалить аккаунт')}
@@ -83,7 +83,7 @@ function DeleteAccount() {
           <p className="text-sm text-red-200">{t('account.delete_confirm', 'Точно удалить аккаунт? Это действие нельзя отменить.')}</p>
           {error && <p className="text-sm text-red-300">{error}</p>}
           <div className="flex gap-2">
-            <Button variant="outline" className="h-9 border-[#3a3b45] bg-transparent text-slate-200" disabled={busy} onClick={() => { setOpen(false); setError(''); }}>{t('dashboard.cancel', 'Отмена')}</Button>
+            <Button variant="outline" className="h-9 border-line bg-transparent text-ink-2" disabled={busy} onClick={() => { setOpen(false); setError(''); }}>{t('dashboard.cancel', 'Отмена')}</Button>
             <Button className="h-9 bg-red-600 text-white hover:bg-red-700" disabled={busy} onClick={run}>
               {busy && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />}{t('account.delete_final', 'Удалить навсегда')}
             </Button>
@@ -96,11 +96,11 @@ function DeleteAccount() {
 
 function Row({ label, value, action, children }) {
   return (
-    <div className="py-3 border-b border-[#292a32] last:border-0 last:pb-0">
+    <div className="py-3 border-b border-line last:border-0 last:pb-0">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-slate-400">{label}</p>
-          <div className="text-sm text-white mt-1 break-words">{children || value}</div>
+          <p className="text-xs text-ink-3">{label}</p>
+          <div className="text-sm text-ink mt-1 break-words">{children || value}</div>
         </div>
         {action}
       </div>
@@ -245,13 +245,13 @@ export default function AccountSettingsPanel({ user, onUserUpdate, locale }) {
         <Button
           size="sm"
           variant="ghost"
-          className="h-9 w-9 p-0 text-emerald-400 flex-shrink-0"
+          className="h-9 w-9 p-0 text-brand-text flex-shrink-0"
           disabled={savingField}
           onClick={() => saveField(field)}
         >
           {savingField ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
         </Button>
-        <Button size="sm" variant="ghost" className="h-9 w-9 p-0 text-slate-500 flex-shrink-0" onClick={() => { setEditingField(null); setFieldError(''); }}>
+        <Button size="sm" variant="ghost" className="h-9 w-9 p-0 text-ink-3 flex-shrink-0" onClick={() => { setEditingField(null); setFieldError(''); }}>
           <X className="w-4 h-4" />
         </Button>
       </div>
@@ -269,8 +269,8 @@ export default function AccountSettingsPanel({ user, onUserUpdate, locale }) {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-white">{t('account.title')}</h1>
-        <p className="text-sm text-slate-500 mt-1">{t('account.subtitle')}</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-ink">{t('account.title')}</h1>
+        <p className="text-sm text-ink-3 mt-1">{t('account.subtitle')}</p>
       </div>
 
       <LanguageSetting user={user} onUserUpdate={onUserUpdate} />
@@ -279,21 +279,21 @@ export default function AccountSettingsPanel({ user, onUserUpdate, locale }) {
         <Row label={t('account.email_label')}>
           <span className="flex flex-wrap items-center gap-2">
             <span className="break-all">{user?.email || ''}</span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-brand-text border border-emerald-500/25 text-[11px] font-semibold">
               <Check className="w-3 h-3" />
               {t('account.email_confirmed')}
             </span>
           </span>
         </Row>
 
-        <div className="flex items-start gap-2 mt-3 rounded-lg p-3 bg-[#292a32]">
-          <Info className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />
-          <p className="text-xs text-slate-300">
+        <div className="flex items-start gap-2 mt-3 rounded-lg p-3 bg-raised">
+          <Info className="w-4 h-4 text-ink-3 flex-shrink-0 mt-0.5" />
+          <p className="text-xs text-ink-2">
             {t('account.email_change_hint')}{' '}
             <button
               type="button"
               onClick={() => setPasswordOpen(true)}
-              className="underline hover:text-emerald-400 transition-colors"
+              className="underline hover:text-brand-text transition-colors"
             >
               {t('account.email_change_link')}
             </button>
@@ -343,7 +343,7 @@ export default function AccountSettingsPanel({ user, onUserUpdate, locale }) {
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="text-slate-400"
+                  className="text-ink-3"
                   onClick={() => { setPasswordOpen(false); setCurrentPassword(''); setNewPassword(''); }}
                 >
                   {t('dashboard.cancel')}
@@ -387,23 +387,23 @@ export default function AccountSettingsPanel({ user, onUserUpdate, locale }) {
         {showInvoices && invoices.length > 0 && (
           <div className="mt-3 space-y-2">
             {invoices.map((invoice) => (
-              <div key={invoice.id} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 bg-[#101014]">
+              <div key={invoice.id} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 bg-page">
                 <div className="min-w-0">
-                  <p className="text-sm text-white truncate">{invoice.title}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm text-ink truncate">{invoice.title}</p>
+                  <p className="text-xs text-ink-3">
                     {formatDate(invoice.date)}{invoice.meta ? ` · ${invoice.meta}` : ''}
                   </p>
                 </div>
-                <span className="text-sm font-semibold text-white whitespace-nowrap">{money(invoice.amount)}</span>
+                <span className="text-sm font-semibold text-ink whitespace-nowrap">{money(invoice.amount)}</span>
               </div>
             ))}
           </div>
         )}
 
         {invoices.length === 0 && (
-          <div className="flex items-center gap-2 mt-3 rounded-lg p-3 bg-[#292a32]">
-            <Receipt className="w-4 h-4 text-slate-400 flex-shrink-0" />
-            <p className="text-xs text-slate-300">{t('account.no_invoices')}</p>
+          <div className="flex items-center gap-2 mt-3 rounded-lg p-3 bg-raised">
+            <Receipt className="w-4 h-4 text-ink-3 flex-shrink-0" />
+            <p className="text-xs text-ink-2">{t('account.no_invoices')}</p>
           </div>
         )}
       </Section>

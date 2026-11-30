@@ -17,9 +17,9 @@ function HoursList({ value }) {
   const day = (i) => t('carPage.day_' + DAY_KEYS[i]);
   return (
     <div>
-      <p className="text-sm font-bold text-white">{t('carPage.business_hours')}</p>
+      <p className="text-sm font-bold text-ink">{t('carPage.business_hours')}</p>
       {groupHours(hours).map((g) => (
-        <p key={g.from} className="text-sm text-slate-300">
+        <p key={g.from} className="text-sm text-ink-2">
           {g.from === g.to ? day(g.from) : `${day(g.from)} - ${day(g.to)}`}{' '}
           {g.closed ? t('carPage.closed') : `${g.open} h - ${g.close} h`}
         </p>
@@ -49,21 +49,21 @@ export default function SellerSection({ car, dealer }) {
           <div className="mb-4 flex h-20 w-20 items-center justify-center overflow-hidden bg-white sm:h-24 sm:w-24">
             {isDealer && dealer.logo ? (
               <img src={dealer.logo} alt={dealer.name} className="h-full w-full object-contain p-1" />
-            ) : isDealer ? <Building2 className="h-7 w-7 text-slate-400" /> : <User className="h-7 w-7 text-slate-400" />}
+            ) : isDealer ? <Building2 className="h-7 w-7 text-ink-3" /> : <User className="h-7 w-7 text-ink-3" />}
           </div>
-          <p className="text-sm font-bold text-white">{isDealer ? dealer.name : t('car.private_label', 'Частный продавец')}</p>
-          {isDealer && dealer.address && <p className="text-sm text-slate-300">{translateAddressText(t, dealer.address)}</p>}
-          {cityLine && <p className="text-sm text-slate-300">{cityLine}</p>}
+          <p className="text-sm font-bold text-ink">{isDealer ? dealer.name : t('car.private_label', 'Частный продавец')}</p>
+          {isDealer && dealer.address && <p className="text-sm text-ink-2">{translateAddressText(t, dealer.address)}</p>}
+          {cityLine && <p className="text-sm text-ink-2">{cityLine}</p>}
         </div>
 
         <div className="space-y-3 sm:text-right">
           {phone && (
             <div>
-              <p className="text-sm font-bold text-white">{t('carPage.phone')}</p>
+              <p className="text-sm font-bold text-ink">{t('carPage.phone')}</p>
               {isDealer || phoneRevealed ? (
-                <a href={`tel:${phone}`} className="text-sm text-slate-300 hover:text-emerald-400">{phone}</a>
+                <a href={`tel:${phone}`} className="text-sm text-ink-2 hover:text-brand-text">{phone}</a>
               ) : (
-                <button type="button" onClick={() => setPhoneRevealed(true)} className="text-sm text-emerald-400 hover:underline">
+                <button type="button" onClick={() => setPhoneRevealed(true)} className="text-sm text-brand-text hover:underline">
                   {t('car.show_phone', 'Показать номер')}
                 </button>
               )}
@@ -85,7 +85,7 @@ export default function SellerSection({ car, dealer }) {
         <div className="mt-6 flex flex-wrap items-end gap-5 sm:mt-8">
           <DealerProfileEmployees dealer={dealer} embedded />
           <Link to={createPageUrl('DealerProfile') + `?id=${dealer.id}`} className="block w-full shrink-0 sm:ml-auto sm:w-auto">
-            <Button className="h-10 w-full rounded-xl border-0 bg-slate-800 px-5 text-sm font-medium text-foreground hover:bg-slate-700 sm:w-auto">
+            <Button className="h-10 w-full rounded-xl border-0 bg-raised px-5 text-sm font-medium text-foreground hover:bg-raised sm:w-auto">
               {t('carPage.visit_dealer_page')}
             </Button>
           </Link>
