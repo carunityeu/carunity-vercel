@@ -10,7 +10,8 @@
 :root {
   --cu-page: 233 235 239;       /* #e9ebef page background (white cards stand out) */
   --cu-surface: 255 255 255;    /* cards, panels, header */
-  --cu-raised: 226 229 234;     /* #e2e5ea fields, chips, secondary buttons */
+  --cu-raised: 237 239 243;     /* #edeff3 fields, chips, secondary buttons (outlined in light) */
+  --cu-edge: 192 198 208;       /* #c0c6d0 outline of fields and chips on light */
   --cu-line: 207 212 220;       /* #cfd4dc borders and dividers */
   --cu-ink: 11 18 32;           /* #0b1220 main text */
   --cu-ink-2: 43 52 66;         /* #2b3442 secondary text */
@@ -285,6 +286,18 @@
 :root:not(.dark) .cu-logo:not(:where(.dark *)) { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
 :root:not(.dark) .fuel-accent:not(:where(.dark *)) { filter: brightness(0.62) saturate(1.8); } /* light-blue bolt / plug readable on white */
 :root:not(.dark) .light-invert:not(:where(.dark *)) { filter: invert(1); } /* white line icons → black on light */
+/* Light theme separation: grey-on-white and white-on-grey need an edge, not just a shade.
+   An inset outline works like a 1px border (no layout shift, follows the rounding) and does not
+   clash with Tailwind shadows; elements that already have a border are left alone. */
+:root:not(.dark) .bg-surface:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, [class*="rounded-["], [class*="sm:rounded"], [class*="md:rounded"]):is(:not(.border, .border-2, .ring-1), .border-transparent):not(:where(.dark *)) {
+  outline: 1px solid rgb(var(--cu-line)); outline-offset: -1px;
+}
+:root:not(.dark) .bg-surface:is(.rounded-xl, .rounded-2xl, .rounded-3xl, [class*="md:rounded"]):not([class*="shadow"], :where(.dark *)) {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 2px 8px -2px rgb(15 23 42 / 0.06);
+}
+:root:not(.dark) .bg-raised:is(:not(.border, .border-2, .ring-1), .border-transparent):not(.animate-pulse, :where(.dark *)) {
+  outline: 1px solid rgb(var(--cu-edge)); outline-offset: -1px;
+}
 /* Safety net: main-text colour placed directly on a strong colour (green buttons, photo shades)
    is shown white, as on the dark site */
 :root:not(.dark) :is(.bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-brand, .bg-black, [class*="bg-black/"], [class*="from-emerald-5"], [class*="from-emerald-6"], [class*="from-emerald-7"], [class*="from-black"]) > .text-ink { color: #fff; }
