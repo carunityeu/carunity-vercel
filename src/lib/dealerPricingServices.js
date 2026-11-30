@@ -18,7 +18,7 @@ export const DEALER_PAID_SERVICES = [
   { id: 'meta_top', name: 'Meta TOP', basePrice: 199 },
   { id: 'plan_starter', name: 'Подписка Starter', basePrice: 59 },
   { id: 'plan_pro', name: 'Подписка Pro', basePrice: 119 },
-  { id: 'plan_premium', name: 'Подписка Premium', basePrice: 149 },
+  { id: 'plan_premium', name: 'Подписка Premium', basePrice: 159 },
 ];
 
 /**

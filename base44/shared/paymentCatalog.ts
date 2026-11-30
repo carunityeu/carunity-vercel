@@ -21,7 +21,7 @@ export const DEALER_PLANS = {
   starter: {
     name: 'Dealer STARTER',
     monthly: 5900,
-    yearly: 60000,
+    yearly: 63600,
   },
   pro: {
     name: 'Dealer PRO',
@@ -30,7 +30,7 @@ export const DEALER_PLANS = {
   },
   premium: {
     name: 'Dealer PREMIUM',
-    monthly: 14900,
+    monthly: 15900,
     yearly: 152400,
   },
 };

@@ -15,8 +15,8 @@ export default function DealerSubscriptionPlans() {
   const [busyPlan, setBusyPlan] = useState(null);
   const descriptions = t('priceRef.planDescriptions', { returnObjects: true });
   const limits = t('priceRef.carLimits', { returnObjects: true });
-  // Yearly billing: 15% off, rounded to whole euros
-  const plans = [['STARTER', 59, 50], ['PRO', 119, 101], ['PREMIUM', 149, 127]];
+  // [name, monthly price, yearly price per month (rounded to whole euros), yearly discount %]
+  const plans = [['STARTER', 59, 53, 10], ['PRO', 119, 101, 15], ['PREMIUM', 159, 127, 20]];
 
   const choosePlan = async (planId) => {
     if (busyPlan) return;
@@ -43,13 +43,13 @@ export default function DealerSubscriptionPlans() {
       <button type="button" className={!yearly ? 'is-on' : ''} onClick={() => setYearly(false)}>{t('priceRef.monthly')}</button>
       <button type="button" role="switch" aria-checked={yearly} aria-label={t('priceRef.yearly')} className="pr-period-switch" onClick={() => setYearly((v) => !v)}><span /></button>
       <button type="button" className={yearly ? 'is-on' : ''} onClick={() => setYearly(true)}>{t('priceRef.yearly')}</button>
-      <span className="pr-period-badge">{t('priceRef.saving')}</span>
+      <span className="pr-period-badge">{t('priceRef.save_upto', { pct: Math.max(...plans.map((p) => p[3])), defaultValue: 'до −{{pct}}%' })}</span>
     </div>
-    <div className="pr-plan-grid">{plans.map(([name, monthly, annual], i) => <article key={name} className={`pr-plan ${i === 1 ? 'pr-popular' : ''}`}>
+    <div className="pr-plan-grid">{plans.map(([name, monthly, annual, pct], i) => <article key={name} className={`pr-plan ${i === 1 ? 'pr-popular' : ''}`}>
       {i === 1 && <span className="pr-popular-label">{t('priceRef.best')}</span>}
       <h3>{name}</h3><p className="pr-plan-description">{descriptions[i]}</p>
       <p className="pr-price"><span className="pr-price-value">{(yearly ? annual : monthly).toFixed(2)}€</span><small>/ {t('priceRef.month')} <span>{t('priceRef.plus_vat', '+ НДС')}</span></small></p>
-      <p className="pr-plan-saving">{yearly && <><s>{monthly.toFixed(2)}€</s> {t('priceRef.discount')} + {t('priceRef.trial')}</>}</p>
+      <p className="pr-plan-saving">{yearly && <><s>{monthly.toFixed(2)}€</s> −{pct}%</>}</p>
       <p className="pr-payment-type">{t(yearly ? 'priceRef.recurring_year' : 'priceRef.recurring_month')}</p>
       <p className="pr-limit">{limits[i]}</p>
       <button type="button" disabled={!!busyPlan} onClick={() => choosePlan(PLAN_IDS[i])} className={`pr-button ${i !== 1 ? 'pr-button-neutral' : ''}`}>

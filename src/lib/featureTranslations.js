@@ -243,4 +243,5 @@ export const DEC1_TEXTS = {
   'priceRef.promo_title': ['Хотите продать быстрее?', 'Want to sell faster?', 'Soovid kiiremini müüa?', 'Vēlaties pārdot ātrāk?', 'Norite parduoti greičiau?'],
   'priceRef.promo_text': ['Поднимите объявление в поиске с Boost, покажите его на главной с Top Spot или запустите рекламу в Facebook и Instagram.', 'Lift your listing in search with Boost, show it on the home page with Top Spot or run ads on Facebook and Instagram.', 'Tõsta kuulutus otsingus Boostiga, näita seda avalehel Top Spotiga või käivita reklaam Facebookis ja Instagramis.', 'Paceliet sludinājumu meklēšanā ar Boost, parādiet to sākumlapā ar Top Spot vai palaidiet reklāmu Facebook un Instagram.', 'Iškelkite skelbimą paieškoje su Boost, parodykite jį pradžios puslapyje su Top Spot arba paleiskite reklamą Facebook ir Instagram.'],
   'priceRef.promo_cta': ['Выбрать продвижение', 'Choose a promotion', 'Vali esiletõstmine', 'Izvēlēties reklamēšanu', 'Pasirinkti reklamą'],
+  'priceRef.save_upto': ['до −{{pct}}%', 'up to −{{pct}}%', 'kuni −{{pct}}%', 'līdz −{{pct}}%', 'iki −{{pct}}%'],
 };
