@@ -63,34 +63,38 @@ export default function MiniSearchSelect({ value, onChange, options, placeholder
 
   return (
     <div ref={containerRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className={triggerClassName || 'flex h-9 w-full items-center justify-between rounded-xl bg-raised px-3 text-xs text-ink focus:outline-none'}
+      {/* The field itself becomes the search box when open — no second input in the list */}
+      <div
+        role="combobox" aria-expanded={open} tabIndex={open ? -1 : 0}
+        onClick={() => { if (!open) setOpen(true); }}
+        onKeyDown={(e) => { if (!open && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) { e.preventDefault(); setOpen(true); } }}
+        className={cn(triggerClassName || 'flex h-9 w-full items-center justify-between rounded-xl bg-raised px-3 text-xs text-ink focus:outline-none', 'cursor-pointer')}
       >
-        <span className={cn('truncate', value ? 'text-ink' : 'text-ink-3')}>{selected ? text(selected) : value || placeholder}</span>
+        {open ? (
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder={selected ? text(selected) : value || placeholder}
+            className="min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit text-ink outline-none placeholder:text-ink-3 focus:ring-0"
+          />
+        ) : (
+          <span className={cn('truncate', value ? 'text-ink' : 'text-ink-3')}>{selected ? text(selected) : value || placeholder}</span>
+        )}
         <div className="flex items-center gap-0.5">
-          {value && (
+          {value && !open && (
             <span onClick={handleClear} className="p-0.5 text-ink-3 hover:text-red-400">
               <X className="h-3 w-3" />
             </span>
           )}
-          <ChevronDown className="h-3.5 w-3.5 text-ink-3" />
+          <ChevronDown onClick={(e) => { if (open) { e.stopPropagation(); setOpen(false); } }}
+            className={cn('h-3.5 w-3.5 text-ink-3 transition-transform', open && 'rotate-180')} />
         </div>
-      </button>
+      </div>
 
       {open && (
         <div className="absolute left-0 right-0 top-full z-[200] mt-1 min-w-[200px] overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
-          <div className="border-b border-line p-1.5">
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={onKeyDown}
-              placeholder={t('common.search_input')}
-              className="h-9 w-full rounded-lg border-0 bg-raised px-2.5 text-sm text-ink outline-none placeholder:text-ink-3 focus:ring-1 focus:ring-brand"
-            />
-          </div>
           <div ref={listRef} className="max-h-60 overflow-y-auto py-1" role="listbox">
             {!query && (
               <button type="button" onClick={() => handleSelect('')}

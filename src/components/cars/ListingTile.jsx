@@ -32,7 +32,7 @@ function PaidMark({ car, promotion }) {
   return (
     <span title={label} aria-label={label} role="img"
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
-      className="group/mark absolute left-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-amber-300 backdrop-blur-sm">
+      className={`group/mark absolute left-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm ${kind === 'top_spot' ? 'text-emerald-400' : 'text-amber-300'}`}>
       <Icon className="h-4 w-4" />
       <span className="pointer-events-none absolute left-0 top-full mt-1.5 hidden whitespace-nowrap rounded-md bg-page px-2 py-1 text-xs font-semibold text-ink shadow-lg group-hover/mark:block group-active/mark:block">{label}</span>
     </span>

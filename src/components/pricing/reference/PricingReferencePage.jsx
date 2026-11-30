@@ -10,9 +10,7 @@ export default function PricingReferencePage({ dealer = false }) {
   return <div className="pr-page"><div className="pr-shell">
     <nav className="pr-breadcrumb" aria-label={t('pricing.page_title')}><Link to="/">{t('breadcrumb.home')}</Link><span>›</span><Link to="/DealerPricing">{t('pricing.page_title')}</Link></nav>
     <header className="pr-header"><h1>{t('pricing.page_title')}</h1><p>{t(dealer ? 'priceRef.dealerIntro' : 'priceRef.privateIntro')}</p></header>
-    {dealer && <div className="pr-launch"><span>{t('priceRef.damaged')}</span><strong>{t('priceRef.damagedHint')}</strong><Link to="/DealerRegister?apply=1">{t('priceRef.register')} ›</Link></div>}
-    
-    <PricingStage id="pricing-plans" number={1} title={t(dealer ? 'priceRef.dealerPlan' : 'priceRef.placement')} hint={t(dealer ? 'priceRef.dealerPlanHint' : 'priceRef.placementHint')}>
+    <PricingStage id="pricing-plans" title={t(dealer ? 'priceRef.dealerPlan' : 'priceRef.placement')} hint={t(dealer ? 'priceRef.dealerPlanHint' : 'priceRef.placementHint')}>
       {dealer ? <DealerSubscriptionPlans /> : <PrivateListingPlan />}
     </PricingStage>
     <p className="pr-hint">{t('priceRef.promoMoved', 'Boost, Top Spot и реклама в соцсетях —')} <Link to="/Advertising?tab=promotion">{t('priceRef.promoMovedLink', 'в разделе «Реклама»')}</Link></p>
