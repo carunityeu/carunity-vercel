@@ -5,7 +5,6 @@ import { auth } from '@/api/auth';
 import { entities, countView } from '@/api/entities';
 import { redirectToAccount } from '@/components/auth/requireAccount';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import {
   Dialog,
@@ -14,8 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Heart, Share2, MessageSquare, MapPin, Calendar,
-  Gauge, Fuel, Palette, Flag, ArrowLeft,
+  Heart, Share2, MessageSquare, MapPin, Flag, ArrowLeft,
   ChevronLeft, ChevronRight, User, Clock, Eye, Send,
   Copy, Facebook, Twitter, Mail, CheckCircle, Building2
 } from 'lucide-react';
@@ -109,7 +107,7 @@ export default function VehicleDetails() {
     setMessageSent(true);
     setShowContactForm(false);
     setMessage('');
-    toast.success(t('car.message_sent'), { icon: '✉️' });
+    toast.success(t('car.message_sent'), { icon: '✉️', duration: 5000, action: { label: t('messages.open_chat', 'Открыть чат'), onClick: () => navigate(`/Messages?chat=${chatId}`) } });
   };
 
   const handleReport = async () => {

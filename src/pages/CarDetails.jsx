@@ -224,8 +224,9 @@ export default function CarDetails() {
     if (!sellerEmail) { toast.error(t('car.seller_not_found')); return; }
     if (sellerEmail === user.email) { toast.error(t('car.cant_message_self')); return; }
 
+    const chatId = [user.email, sellerEmail, carId].join('-').replace(/[^a-zA-Z0-9]/g, '_');
     await entities.Message.create({
-      chat_id: [user.email, sellerEmail, carId].join('-').replace(/[^a-zA-Z0-9]/g, '_'),
+      chat_id: chatId,
       sender_email: user.email,
       receiver_email: sellerEmail,
       car_id: carId,
@@ -233,7 +234,7 @@ export default function CarDetails() {
     });
     setShowContactForm(false);
     setMessage('');
-    toast.success(t('car.message_sent'), { icon: '✉️', duration: 3000 });
+    toast.success(t('car.message_sent'), { icon: '✉️', duration: 5000, action: { label: t('messages.open_chat', 'Открыть чат'), onClick: () => navigate(`/Messages?chat=${chatId}`) } });
   };
 
   if (isError) throw error;

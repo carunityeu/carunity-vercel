@@ -8,13 +8,13 @@
    Channels only, so Tailwind opacity modifiers work: bg-surface/80.
    Light theme on :root, dark theme under .dark (lib/theme.js: device / light / dark). */
 :root {
-  --cu-page: 244 245 247;       /* #f4f5f7 page background */
+  --cu-page: 233 235 239;       /* #e9ebef page background (white cards stand out) */
   --cu-surface: 255 255 255;    /* cards, panels, header */
-  --cu-raised: 236 238 242;     /* #eceef2 fields, chips, secondary buttons */
-  --cu-line: 223 226 232;       /* #dfe2e8 borders and dividers */
-  --cu-ink: 17 24 39;           /* #111827 main text */
-  --cu-ink-2: 55 65 81;         /* #374151 secondary text */
-  --cu-ink-3: 100 108 122;      /* #646c7a hints, captions (4.9:1 on white) */
+  --cu-raised: 226 229 234;     /* #e2e5ea fields, chips, secondary buttons */
+  --cu-line: 207 212 220;       /* #cfd4dc borders and dividers */
+  --cu-ink: 11 18 32;           /* #0b1220 main text */
+  --cu-ink-2: 43 52 66;         /* #2b3442 secondary text */
+  --cu-ink-3: 85 93 107;        /* #555d6b hints, captions (6.4:1 on white) */
   --cu-brand: 5 150 105;        /* #059669 buttons (white text stays readable) */
   --cu-brand-hover: 4 120 87;   /* #047857 */
   --cu-brand-text: 4 120 87;    /* #047857 green text and icons on light */
@@ -38,7 +38,7 @@
 
 @layer base {
   :root {
-    --background: 220 14% 96%;
+    --background: 220 13% 92.5%;
     --foreground: 221 39% 11%;
     --card: 0 0% 100%;
     --card-foreground: 221 39% 11%;
@@ -46,16 +46,16 @@
     --popover-foreground: 221 39% 11%;
     --primary: 161 94% 30%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 93%;
+    --secondary: 218 13% 90%;
     --secondary-foreground: 221 39% 11%;
-    --muted: 220 14% 93%;
-    --muted-foreground: 218 10% 44%;
-    --accent: 220 14% 93%;
+    --muted: 218 13% 90%;
+    --muted-foreground: 218 11% 38%;
+    --accent: 218 13% 90%;
     --accent-foreground: 221 39% 11%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 222 15% 89%;
-    --input: 222 15% 89%;
+    --border: 216 15% 84%;
+    --input: 216 15% 84%;
     --ring: 161 94% 30%;
     --chart-1: 160 84% 39%;
     --chart-2: 173 80% 40%;
@@ -69,7 +69,7 @@
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
+    --sidebar-border: 216 15% 84%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -123,21 +123,21 @@
 }
 
 :root {
-  --caro-ink: #111827;
+  --caro-ink: #0b1220;
   --caro-spark: #059669;
   --caro-badge: #d1fae5;
   --caro-banner-start: #ecfdf5;
   --caro-banner-end: #ccf3e1;
   --caro-banner-ink: #064e3b;
   --caro-action: #059669;
-  --listing-page: #f4f5f7;
+  --listing-page: #e9ebef;
   --listing-card: #ffffff;
-  --listing-option: #f7f8fa;
-  --listing-field: #eceef2;
-  --listing-border: #dfe2e8;
-  --listing-chip: #eceef2;
-  --listing-text: #111827;
-  --listing-muted: #646c7a;
+  --listing-option: #f3f4f6;
+  --listing-field: #e2e5ea;
+  --listing-border: #cfd4dc;
+  --listing-chip: #e2e5ea;
+  --listing-text: #0b1220;
+  --listing-muted: #555d6b;
   --listing-primary: #059669;
   --listing-check: #059669;
   --listing-info: #e6ecfb;
@@ -150,14 +150,14 @@
   --pricing-purple-tint: #efe9fc;
   --pricing-warning: #9a6b06;
   --pricing-warning-tint: #fdf4dc;
-  --promo-page: #f4f5f7;
+  --promo-page: #e9ebef;
   --promo-panel: #ffffff;
-  --promo-option: #f7f8fa;
-  --promo-border: #dfe2e8;
+  --promo-option: #f3f4f6;
+  --promo-border: #cfd4dc;
   --promo-green: #047857;
-  --promo-text: #111827;
-  --promo-muted: #646c7a;
-  --promo-thumb: #eceef2;
+  --promo-text: #0b1220;
+  --promo-muted: #555d6b;
+  --promo-thumb: #e2e5ea;
   --promo-warning: #9a6b06;
 }
 .dark {

@@ -190,3 +190,25 @@ export const THEME_TEXTS = {
   'theme.light': ['Светлая', 'Light', 'Hele', 'Gaiša', 'Šviesi'],
   'theme.dark': ['Тёмная', 'Dark', 'Tume', 'Tumša', 'Tamsi'],
 };
+
+// Messenger redesign
+export const MESSENGER_TEXTS = {
+  'messages.all': ['Все', 'All', 'Kõik', 'Visi', 'Visi'],
+  'messages.unread_filter': ['Непрочитанные', 'Unread', 'Lugemata', 'Nelasītie', 'Neskaityti'],
+  'messages.search_placeholder': ['Поиск по имени или машине', 'Search by name or car', 'Otsi nime või auto järgi', 'Meklēt pēc vārda vai auto', 'Ieškoti pagal vardą ar automobilį'],
+  'messages.no_results': ['Ничего не найдено', 'Nothing found', 'Midagi ei leitud', 'Nekas netika atrasts', 'Nieko nerasta'],
+  'messages.no_chats_hint': ['Напишите продавцу на странице объявления — переписка появится здесь.', 'Message a seller from a listing page and the conversation will appear here.', 'Kirjuta müüjale kuulutuse lehel — vestlus ilmub siia.', 'Uzrakstiet pārdevējam sludinājuma lapā — sarakste parādīsies šeit.', 'Parašykite pardavėjui skelbimo puslapyje — pokalbis atsiras čia.'],
+  'messages.to_catalog': ['Перейти в каталог', 'Go to catalog', 'Ava kataloog', 'Uz katalogu', 'Į katalogą'],
+  'messages.open_listing': ['Открыть объявление', 'Open listing', 'Ava kuulutus', 'Atvērt sludinājumu', 'Atidaryti skelbimą'],
+  'messages.dealer': ['Автосалон', 'Dealership', 'Autoesindus', 'Autosalons', 'Automobilių salonas'],
+  'messages.translate_settings': ['Перевод', 'Translate', 'Tõlge', 'Tulkot', 'Vertimas'],
+  'messages.translate_to': ['Переводить на', 'Translate into', 'Tõlgi keelde', 'Tulkot uz', 'Versti į'],
+  'messages.auto_hint': ['Входящие сообщения будут переводиться сразу', 'Incoming messages are translated right away', 'Saabuvad sõnumid tõlgitakse kohe', 'Ienākošās ziņas tiks tulkotas uzreiz', 'Gaunamos žinutės bus verčiamos iš karto'],
+  'messages.read': ['Прочитано', 'Read', 'Loetud', 'Izlasīts', 'Perskaityta'],
+  'messages.send_error': ['Не удалось отправить сообщение', 'Could not send the message', 'Sõnumi saatmine ebaõnnestus', 'Neizdevās nosūtīt ziņu', 'Nepavyko išsiųsti žinutės'],
+  'messages.load_error': ['Не удалось загрузить сообщения', 'Could not load messages', 'Sõnumite laadimine ebaõnnestus', 'Neizdevās ielādēt ziņas', 'Nepavyko įkelti žinučių'],
+  'messages.report_title': ['Пожаловаться на сообщение?', 'Report this message?', 'Kas teavitada sellest sõnumist?', 'Ziņot par šo ziņu?', 'Pranešti apie šią žinutę?'],
+  'messages.report_desc': ['Администрация проверит переписку. Собеседник не узнает, кто отправил жалобу.', 'Our team will review the conversation. The other person will not know who reported it.', 'Meie meeskond vaatab vestluse üle. Vestluskaaslane ei saa teada, kes teavitas.', 'Mūsu komanda pārskatīs saraksti. Sarunu biedrs neuzzinās, kas ziņoja.', 'Mūsų komanda peržiūrės pokalbį. Pašnekovas nesužinos, kas pranešė.'],
+  'messages.report_error': ['Не удалось отправить жалобу', 'Could not send the report', 'Teavituse saatmine ebaõnnestus', 'Neizdevās nosūtīt ziņojumu', 'Nepavyko išsiųsti pranešimo'],
+  'messages.open_chat': ['Открыть чат', 'Open chat', 'Ava vestlus', 'Atvērt saraksti', 'Atidaryti pokalbį'],
+};
