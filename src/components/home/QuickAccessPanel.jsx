@@ -12,7 +12,6 @@ const ICONS = {
 
 // Статичный баннер про дилеров (без переключения слайдов)
 const BANNER = {
-  bg: '#1b1b22',
   titleKey: 'quick_access.slide2_title',
   subtitleKey: 'quick_access.slide2_subtitle',
   image: 'https://media.base44.com/images/public/6973f00466c3a37f3d8e7e53/0d89d14dc_0cd09081-298e-4223-b9d0-ff608ab74912.png'
@@ -56,15 +55,14 @@ export default function QuickAccessPanel() {
           <div className="relative h-full overflow-hidden bg-page">
             {/* Inner card with rounded corners */}
             <div
-              className="flex w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden"
-              style={{ background: BANNER.bg }}
+              className="flex w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border border-line bg-surface dark:border-transparent dark:bg-[#1b1b22]"
             >
               {/* Text on left */}
               <div className="flex-1 min-w-0 px-3 py-2 sm:px-5 lg:px-6 flex flex-col justify-center">
-                <h3 className="text-base sm:text-lg lg:text-base xl:text-xl font-bold leading-tight text-white">
+                <h3 className="text-base sm:text-lg lg:text-base xl:text-xl font-bold leading-tight text-ink">
                   {t(BANNER.titleKey)}
                 </h3>
-                <p className="text-xs sm:text-sm lg:text-xs xl:text-sm mt-1 text-white/90">
+                <p className="text-xs sm:text-sm lg:text-xs xl:text-sm mt-1 text-ink-2">
                   {t(BANNER.subtitleKey)}
                 </p>
               </div>

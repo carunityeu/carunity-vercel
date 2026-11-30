@@ -55,9 +55,8 @@ const DRIVE_TYPES = [
 
 const STATUSES = [
   { value: 'active', label: 'Активно' },
-  { value: 'pending', label: 'На модерации' },
   { value: 'sold', label: 'Продано' },
-  { value: 'rejected', label: 'Отклонено' },
+  { value: 'inactive', label: 'Снято с публикации' },
 ];
 
 const SELLER_TYPES = [
@@ -101,7 +100,7 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
         images: car.images || [],
         location: car.location || '',
         country: car.country || '',
-        status: car.status || 'pending',
+        status: car.status === 'pending' || car.status === 'rejected' || !car.status ? 'active' : car.status,
         is_premium: car.is_premium || false,
         seller_type: car.seller_type || '',
         vin: car.vin || '',

@@ -14,33 +14,19 @@ import {
 const EVENT_META = {
   listing_created:    { label: 'Объявление создано',     badge: 'bg-emerald-500/15 text-brand-text border-emerald-500/30',  category: 'listing' },
   listing_sold:      { label: 'Объявление продано',       badge: 'bg-blue-500/15 text-blue-400 border-blue-500/30',           category: 'listing' },
-  listing_rejected:  { label: 'Объявление отклонено',     badge: 'bg-red-500/15 text-red-400 border-red-500/30',             category: 'listing' },
-  listing_pending:   { label: 'Объявление на модерации',   badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30',       category: 'listing' },
   dealer_created:    { label: 'Дилер зарегистрирован',     badge: 'bg-emerald-500/15 text-brand-text border-emerald-500/30',  category: 'dealer' },
   dealer_app:        { label: 'Заявка дилера',             badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30',       category: 'dealer' },
   dealer_approved:   { label: 'Заявка одобрена',           badge: 'bg-emerald-500/15 text-brand-text border-emerald-500/30',  category: 'dealer' },
   dealer_rejected:   { label: 'Заявка отклонена',           badge: 'bg-red-500/15 text-red-400 border-red-500/30',             category: 'dealer' },
-  message_sent:      { label: 'Сообщение',                 badge: 'bg-purple-500/15 text-purple-400 border-purple-500/30',     category: 'message' },
-  offer_made:        { label: 'Оффер / цена',              badge: 'bg-orange-500/15 text-orange-400 border-orange-500/30',     category: 'offer' },
   favorite_added:    { label: 'В избранное',               badge: 'bg-pink-500/15 text-pink-400 border-pink-500/30',         category: 'favorite' },
-  search_saved:     { label: 'Поиск сохранён',            badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',         category: 'search' },
-  review_posted:     { label: 'Отзыв',                    badge: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',     category: 'review' },
-  article_published: { label: 'Статья опубликована',        badge: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',     category: 'article' },
   lead_created:     { label: 'Лид создан',                badge: 'bg-teal-500/15 text-teal-400 border-teal-500/30',         category: 'lead' },
-  tradein_created:   { label: 'Trade-in заявка',            badge: 'bg-teal-500/15 text-teal-400 border-teal-500/30',         category: 'tradein' },
 };
 
 const CATEGORY_LABELS = {
   listing: 'Объявления',
   dealer:  'Дилеры',
-  message: 'Сообщения',
-  offer:   'Офферы',
   favorite:'Избранное',
-  search:  'Поиски',
-  review:  'Отзывы',
-  article: 'Статьи',
   lead:    'Лиды',
-  tradein: 'Trade-in',
 };
 
 // ─── Data transformation ───────────────────────────────────────────────
@@ -120,8 +106,6 @@ function transformEntity(record, type, entityLabel) {
   let finalType = type;
   if (type === 'listing_created') {
     if (record.status === 'sold') finalType = 'listing_sold';
-    else if (record.status === 'rejected') finalType = 'listing_rejected';
-    else if (record.status === 'pending') finalType = 'listing_pending';
   }
   if (type === 'dealer_app') {
     if (record.status === 'approved') finalType = 'dealer_approved';
@@ -165,7 +149,6 @@ export default function AdminActivityFeed(props) {
   var allCars = props.allCars || [];
   var dealers = props.dealers || [];
   var applications = props.applications || [];
-  var allMessages = props.allMessages || [];
   var dealerLeads = props.dealerLeads || [];
   var reports = props.reports || [];
 
@@ -197,11 +180,6 @@ export default function AdminActivityFeed(props) {
     staleTime: 60000,
   });
 
-  var priceOffersQ = useQuery({
-    queryKey: ['activity_priceOffers'],
-    queryFn: function() { return entities.PriceOffer.list('-created_date', 100); },
-    staleTime: 60000,
-  });
 
   var favoritesQ = useQuery({
     queryKey: ['activity_favorites'],
@@ -209,37 +187,12 @@ export default function AdminActivityFeed(props) {
     staleTime: 60000,
   });
 
-  var savedSearchesQ = useQuery({
-    queryKey: ['activity_savedSearches'],
-    queryFn: function() { return entities.SavedSearch.list('-created_date', 100); },
-    staleTime: 60000,
-  });
 
-  var reviewsQ = useQuery({
-    queryKey: ['activity_reviews'],
-    queryFn: function() { return entities.Review.list('-created_date', 100); },
-    staleTime: 60000,
-  });
 
-  var articlesQ = useQuery({
-    queryKey: ['activity_articles'],
-    queryFn: function() { return entities.Article.list('-created_date', 50); },
-    staleTime: 60000,
-  });
 
-  var tradeInQ = useQuery({
-    queryKey: ['activity_tradeIn'],
-    queryFn: function() { return entities.TradeInOffer.list('-created_date', 50); },
-    staleTime: 60000,
-  });
 
   var isLoading = vehQueries.isLoading;
-  var priceOffers = priceOffersQ.data || [];
   var favorites = favoritesQ.data || [];
-  var savedSearches = savedSearchesQ.data || [];
-  var reviews = reviewsQ.data || [];
-  var articles = articlesQ.data || [];
-  var tradeInOffers = tradeInQ.data || [];
 
   // ─── Build unified activity feed ────────────────────────────────────
   var allActivities = useMemo(function() {
@@ -256,24 +209,17 @@ export default function AdminActivityFeed(props) {
     // Dealers + applications
     entries = entries.concat(buildEntries(dealers, 'dealer_created', 'Дилер'));
     entries = entries.concat(buildEntries(applications, 'dealer_app', 'Заявка'));
-    entries = entries.concat(buildEntries(allMessages, 'message_sent', 'Сообщение'));
     entries = entries.concat(buildEntries(dealerLeads, 'lead_created', 'Лид'));
     entries = entries.concat(buildEntries(reports, 'lead_created', 'Жалоба'));
 
     // New entities
-    entries = entries.concat(buildEntries(priceOffers, 'offer_made', 'Оффер'));
     entries = entries.concat(buildEntries(favorites, 'favorite_added', 'Избранное'));
-    entries = entries.concat(buildEntries(savedSearches, 'search_saved', 'Поиск'));
-    entries = entries.concat(buildEntries(reviews, 'review_posted', 'Отзыв'));
-    entries = entries.concat(buildEntries(articles, 'article_published', 'Статья'));
-    entries = entries.concat(buildEntries(tradeInOffers, 'tradein_created', 'Trade-in'));
 
     // Sort by date
     return entries.filter(Boolean).sort(function(a, b) {
       return new Date(b.created_date) - new Date(a.created_date);
     });
-  }, [allCars, dealers, applications, allMessages, dealerLeads, reports, vehQueries.data,
-      priceOffers, favorites, savedSearches, reviews, articles, tradeInOffers]);
+  }, [allCars, dealers, applications, dealerLeads, reports, vehQueries.data, favorites]);
 
   // ─── Filtering ──────────────────────────────────────────────────────
   var filteredActivities = useMemo(function() {

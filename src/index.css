@@ -126,8 +126,9 @@
   --caro-ink: #111827;
   --caro-spark: #059669;
   --caro-badge: #d1fae5;
-  --caro-banner-start: #047857;
-  --caro-banner-end: #022c22;
+  --caro-banner-start: #ecfdf5;
+  --caro-banner-end: #ccf3e1;
+  --caro-banner-ink: #064e3b;
   --caro-action: #059669;
   --listing-page: #f4f5f7;
   --listing-card: #ffffff;
@@ -165,6 +166,7 @@
   --caro-badge: #065f46;
   --caro-banner-start: #047857;
   --caro-banner-end: #022c22;
+  --caro-banner-ink: #fafafa;
   --caro-action: #10b981;
   --listing-page: #101014;
   --listing-card: #1b1b21;

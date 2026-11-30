@@ -66,9 +66,7 @@ export default function AdminAnalytics({ allCars = [], dealers = [], allMessages
   const statusFunnel = useMemo(() => [
     { name: 'Все', value: allCars.length, color: '#475569' },
     { name: 'Активные', value: allCars.filter(c => c.status === 'active').length, color: '#10b981' },
-    { name: 'Модерация', value: allCars.filter(c => c.status === 'pending').length, color: '#94a3b8' },
     { name: 'Продано', value: allCars.filter(c => c.status === 'sold').length, color: '#64748b' },
-    { name: 'Отклонено', value: allCars.filter(c => c.status === 'rejected').length, color: '#ef4444' },
   ], [allCars]);
 
   const leadStatus = useMemo(() => {

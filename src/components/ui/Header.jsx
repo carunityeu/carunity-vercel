@@ -107,7 +107,7 @@ export default function Header() {
 
         <div className="ml-auto flex flex-shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden lg:block">
-            <LanguageSwitcherDropdown placement="bottom" withTheme />
+            <LanguageSwitcherDropdown placement="bottom" />
           </div>
           <PostAdButton user={user} />
           {compact ? (

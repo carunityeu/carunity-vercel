@@ -18,7 +18,7 @@ import {
   AlertDialogTitle
 } from '@/components/ui/alert-dialog';
 import {
-  Car, Plus, Edit2, Trash2, Eye, Tag, Check, X, Loader2, RefreshCw, Clock, Rocket, Sparkles
+  Car, Plus, Edit2, Trash2, Eye, Tag, Check, X, Loader2, Clock, Rocket, Sparkles
 } from 'lucide-react';
 import { toast } from 'sonner';
 import RemoveListingDialog from '@/components/listings/RemoveListingDialog';
@@ -253,12 +253,11 @@ export default function MyListingsPanel({ user, cars = [], isLoading = false, lo
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             {[
               { label: t('dashboard.total'), value: cars.length, color: 'text-ink' },
               { label: t('dashboard.status_active'), value: cars.filter((c) => c.status === 'active').length, color: 'text-brand-text' },
-              { label: t('dashboard.status_sold'), value: cars.filter((c) => c.status === 'sold').length, color: 'text-ink-3' },
-              { label: t('dashboard.status_pending'), value: cars.filter((c) => c.status === 'pending').length, color: 'text-foreground' }
+              { label: t('dashboard.status_sold'), value: cars.filter((c) => c.status === 'sold').length, color: 'text-ink-3' }
             ].map((stat, index) => (
               <div key={index} className={cn(CARD, 'rounded-xl p-3 text-center')}>
                 <p className={cn('text-xl sm:text-2xl font-bold', stat.color)}>{stat.value}</p>

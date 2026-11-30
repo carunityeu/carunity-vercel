@@ -20,7 +20,7 @@ import { fieldClass, NativeSelect } from '@/components/ds';
 import { Card, Segmented, StatusBadge, EmptyState } from './ui';
 import { daysOnSale } from './useDealerData';
 
-const STATUSES = ['active', 'pending', 'rejected', 'sold'];
+const STATUSES = ['active', 'sold'];
 const PAGE = 10;
 const SORTS = {
   new: (a, b) => Date.parse(b.created_date) - Date.parse(a.created_date),

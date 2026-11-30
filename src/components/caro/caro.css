@@ -1,9 +1,9 @@
 .caro-brand { display:inline-flex; align-items:center; gap:8px; color:var(--caro-ink); font-size:36px; font-weight:800; letter-spacing:-.04em; line-height:1.1; }
 .caro-brand > svg { color:var(--caro-spark); width:27px; height:27px; }
 .caro-ai { background:var(--caro-badge); color:var(--caro-ink); border-radius:6px; padding:4px 6px; font-size:12px; letter-spacing:0; }
-.caro-banner { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 26px; border-radius:18px; background:linear-gradient(110deg,var(--caro-banner-start),var(--caro-banner-end)); color:var(--caro-ink); }
+.caro-banner { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 26px; border-radius:18px; background:linear-gradient(110deg,var(--caro-banner-start),var(--caro-banner-end)); color:var(--caro-banner-ink); }
 .caro-banner p { margin-top:8px; font-size:14px; line-height:1.5; }
-.caro-cta { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:46px; padding:12px 20px; border-radius:9px; font-weight:600; font-size:14px; background:var(--caro-action); color:var(--caro-ink); flex-shrink:0; }
+.caro-cta { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:46px; padding:12px 20px; border-radius:9px; font-weight:600; font-size:14px; background:var(--caro-action); color:#fff; flex-shrink:0; }
 .caro-cta:hover { filter:brightness(1.15); }
 .caro-page { height:calc(100dvh - var(--caro-header-height, 120px)); min-height:480px; display:flex; flex-direction:column; background:hsl(var(--card)); color:hsl(var(--foreground)); }
 .caro-top { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 24px; flex-shrink:0; }

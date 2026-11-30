@@ -16,7 +16,7 @@ export default function LuxurySection() {
   if (brands.length === 0) return null;
 
   return (
-    <section className="dark py-12 bg-page text-ink">
+    <section className="py-12 bg-page text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Header */}
@@ -30,7 +30,7 @@ export default function LuxurySection() {
           </div>
           <Link
             to="/LuxuryCatalog"
-            className="hidden sm:flex items-center gap-2 border border-slate-600 text-ink-2 hover:border-slate-400 hover:text-ink text-sm font-medium px-4 py-2 rounded-xl transition-colors"
+            className="hidden sm:flex items-center gap-2 border border-line text-ink-2 hover:border-ink-3 hover:text-ink text-sm font-medium px-4 py-2 rounded-xl transition-colors"
           >
             {t('luxury.all_cars', 'Все люкс машины')} <ArrowRight className="w-4 h-4" />
           </Link>
@@ -53,9 +53,9 @@ export default function LuxurySection() {
           scroll?.addEventListener('scroll', update);
         }}>
           {/* Left fade */}
-          <div className="fade-left absolute left-0 top-0 bottom-2 w-16 z-10 pointer-events-none bg-gradient-to-r from-slate-950/80 to-transparent transition-opacity duration-200" style={{opacity: 0}} />
+          <div className="fade-left absolute left-0 top-0 bottom-2 w-16 z-10 pointer-events-none bg-gradient-to-r from-page to-transparent transition-opacity duration-200" style={{opacity: 0}} />
           {/* Right fade */}
-          <div className="fade-right absolute right-0 top-0 bottom-2 w-16 z-10 pointer-events-none bg-gradient-to-l from-slate-950/80 to-transparent transition-opacity duration-200" />
+          <div className="fade-right absolute right-0 top-0 bottom-2 w-16 z-10 pointer-events-none bg-gradient-to-l from-page to-transparent transition-opacity duration-200" />
         <div className="luxury-scroll flex gap-3 overflow-x-auto scrollbar-hide pb-2">
           {brands.map((brand) => (
             <Link
@@ -75,12 +75,12 @@ export default function LuxurySection() {
                       <img
                         src={brand.logo}
                         alt={brand.name}
-                        className="w-full h-full"
-                        style={{ objectFit: brand.logo_fit === 'cover' ? 'cover' : 'contain', filter: 'brightness(0) invert(1)' }}
+                        className="w-full h-full brightness-0 dark:invert"
+                        style={{ objectFit: brand.logo_fit === 'cover' ? 'cover' : 'contain' }}
                       />
                     </div>
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-ink font-bold text-lg mb-1.5">
+                    <div className="w-12 h-12 rounded-full bg-surface flex items-center justify-center text-ink font-bold text-lg mb-1.5">
                       {brand.name[0]}
                     </div>
                   )}

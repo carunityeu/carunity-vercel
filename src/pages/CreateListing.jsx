@@ -214,7 +214,7 @@ export default function CreateListing() {
         seller_type: dealerId ? 'dealer' : 'private', seller_id: user?.email,
         dealer_id: dealerId || user?.dealer_id || null,
         is_premium: addTopSpot, is_auto_premium: checkIfPremiumCar({ brand: form.brand, model: form.model, year: parseInt(form.year) }),
-        status: total > 0 ? 'pending' : 'active', views_count: 0,
+        status: 'active', views_count: 0, // no moderation: a listing is live as soon as it is posted
       };
 
       let carId = createdCarId;

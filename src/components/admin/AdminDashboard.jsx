@@ -4,8 +4,8 @@ import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer
 } from 'recharts';
 import {
-  Car, Building2, Clock, AlertTriangle, Zap, Plus, TrendingUp, TrendingDown,
-  ArrowRight, Star, MessageSquare, Flag, Users, CheckCircle, Eye
+  Car, Building2, Clock, AlertTriangle, Zap, Plus,
+  ArrowRight, Star, MessageSquare, CheckCircle, Eye
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
@@ -20,7 +20,6 @@ export default function AdminDashboard({ stats, onTabChange }) {
 
   // --- Real derived stats ---
   const activeCars = allCars.filter(c => c.status === 'active').length;
-  const pendingCars = allCars.filter(c => c.status === 'pending').length;
   const soldCars = allCars.filter(c => c.status === 'sold').length;
   const totalViews = allCars.reduce((sum, c) => sum + (c.views_count || 0), 0);
   const unreadMessages = allMessages.filter(m => !m.is_read).length;
@@ -115,7 +114,6 @@ export default function AdminDashboard({ stats, onTabChange }) {
   const conversionData = [
     { name: 'Все объявления', value: carsCount, color: '#475569' },
     { name: 'Активные', value: activeCars, color: '#10b981' },
-    { name: 'На модерации', value: pendingCars, color: '#94a3b8' },
     { name: 'Продано', value: soldCars, color: '#64748b' },
   ];
   const maxConv = Math.max(...conversionData.map(d => d.value), 1);
@@ -316,14 +314,10 @@ export default function AdminDashboard({ stats, onTabChange }) {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center">
             <div>
               <div className="text-brand-text font-bold text-sm">{activeCars}</div>
               <div className="text-slate-600 text-xs">Активных</div>
-            </div>
-            <div>
-              <div className="text-ink-3 font-bold text-sm">{pendingCars}</div>
-              <div className="text-slate-600 text-xs">Ожидают</div>
             </div>
             <div>
               <div className="text-ink-3 font-bold text-sm">{soldCars}</div>

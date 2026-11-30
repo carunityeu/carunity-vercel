@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Camera, Car, ChevronRight, Clock, Crown, Eye, Heart, MessageSquare, Tag, Target, XCircle } from 'lucide-react';
+import { AlertTriangle, Camera, Car, ChevronRight, Crown, Eye, Heart, MessageSquare, Tag, Target } from 'lucide-react';
 import { formatNumber, formatPrice } from '@/utils/format';
 import { getCarDetailsPath } from '@/lib/shortIdUtils';
 import { Card, Stat, StatusBadge, EmptyState, Bar } from './ui';
@@ -21,16 +21,12 @@ function Thumb({ car, className = 'h-11 w-16' }) {
 /** Things that need the dealer now, most urgent first. Each opens the place where it is fixed. */
 function todo({ t, cars, leads, dealer, go }) {
   const items = [];
-  const rejected = cars.filter((c) => c.status === 'rejected');
-  const pending = cars.filter((c) => c.status === 'pending');
   const fewPhotos = cars.filter((c) => c.status === 'active' && (c.images?.length || 0) < 4);
   const newLeads = leads.filter((l) => (l.status || 'new') === 'new');
   const daysLeft = dealer?.subscription_until ? Math.ceil((Date.parse(dealer.subscription_until) - Date.now()) / 86400000) : null;
 
-  if (rejected.length) items.push({ tone: 'danger', icon: XCircle, text: t('dp.todo_rejected', 'Отклонено модерацией: {{n}}. Исправьте и отправьте снова.', { n: rejected.length }), onClick: () => go('cars', 'rejected') });
   if (newLeads.length) items.push({ tone: 'brand', icon: Target, text: t('dp.todo_leads', 'Новые лиды: {{n}}. Свяжитесь, пока интерес горячий.', { n: newLeads.length }), onClick: () => go('leads') });
   if (daysLeft !== null && daysLeft <= 14) items.push({ tone: daysLeft < 0 ? 'danger' : 'warn', icon: Crown, text: daysLeft < 0 ? t('dp.todo_plan_over', 'Тариф закончился. Объявления скоро снимут с публикации.') : t('dp.todo_plan_soon', 'Тариф заканчивается через {{n}} дн.', { n: daysLeft }), to: '/DealershipPricing' });
-  if (pending.length) items.push({ tone: 'warn', icon: Clock, text: t('dp.todo_pending', 'На модерации: {{n}}. Обычно проверка занимает до суток.', { n: pending.length }), onClick: () => go('cars', 'pending') });
   if (fewPhotos.length) items.push({ tone: 'info', icon: Camera, text: t('dp.todo_photos', 'Мало фото (меньше 4): {{n}}. Добавьте салон, двигатель, багажник и детали.', { n: fewPhotos.length }), onClick: () => go('cars', 'active') });
   return items;
 }

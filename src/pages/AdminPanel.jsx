@@ -176,6 +176,8 @@ export default function AdminPanel() {
     onSuccess: () => { queryClient.invalidateQueries(['adminCars']); toast.success('Объявление удалено'); }
   });
 
+  const openReports = reports.filter(r => r.status !== 'resolved');
+
   const updateReport = useMutation({
     mutationFn: ({ id, data }) => entities.Report.update(id, data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['adminReports'] }),
@@ -293,7 +295,7 @@ export default function AdminPanel() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         pendingAppsCount={pendingApps.length}
-        reportsCount={reports.length}
+        reportsCount={openReports.length}
         messagesCount={allMessages.filter(m => !m.is_read).length}
         isMobileOpen={sidebarOpen}
         onMobileClose={() => setSidebarOpen(false)}
@@ -335,12 +337,12 @@ export default function AdminPanel() {
               <Mail className="w-4 h-4" /> Отправить рассылку
             </button>
             <div className="relative">
-              <button className="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-ink-3 hover:text-ink">
+              <button type="button" onClick={() => setActiveTab('reports')} aria-label="Жалобы" title="Новые жалобы" className="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-ink-3 hover:text-ink">
                 <Bell className="w-4 h-4" />
               </button>
-              {reports.length > 0 && (
+              {openReports.length > 0 && (
                 <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-bold">
-                  {reports.length > 9 ? '9+' : reports.length}
+                  {openReports.length > 9 ? '9+' : openReports.length}
                 </span>
               )}
             </div>
@@ -375,7 +377,7 @@ export default function AdminPanel() {
                 carsCount: allCars.length,
                 dealersCount: dealers.length,
                 appsCount: pendingApps.length,
-                reportsCount: reports.length,
+                reportsCount: openReports.length,
                 allCars,
                 dealers,
                 allMessages,
@@ -693,7 +695,7 @@ export default function AdminPanel() {
           {/* Reports */}
           {activeTab === 'reports' && (
             <div className="bg-surface border border-line rounded-2xl p-6">
-              <h3 className="text-ink font-semibold mb-4 flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-400" /> Жалобы ({reports.filter(r => r.status !== 'resolved').length} новых · {reports.length} всего)</h3>
+              <h3 className="text-ink font-semibold mb-4 flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-400" /> Жалобы ({openReports.length} новых · {reports.length} всего)</h3>
               {reports.length === 0 ? (
                 <div className="text-center py-12 text-ink-3">Жалоб нет</div>
               ) : (
