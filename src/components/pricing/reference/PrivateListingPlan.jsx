@@ -2,13 +2,13 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { LISTING_PLANS } from '@/components/listings/create/constants';
+import PrivatePlanComparison from '@/components/pricing/reference/PrivatePlanComparison';
 
 const eur = (v) => `${v.toFixed(2)}€`;
 
 /** Private sellers: 30 or 90 days, one-off payment; the 90-day plan shows the saving against 3 × 30 days. */
 export default function PrivateListingPlan() {
   const { t } = useTranslation();
-  const features = t('priceRef.placeFeatures', { returnObjects: true });
   const base = LISTING_PLANS[0];
   return <>
     <div className="pr-plan-grid pr-plan-grid-2">
@@ -31,9 +31,6 @@ export default function PrivateListingPlan() {
         </article>;
       })}
     </div>
-    <div className="pr-included-card">
-      <p className="pr-small-label">{t('priceRef.included')}</p>
-      <ul className="pr-included">{features.map((text) => <li key={text}>{text}</li>)}</ul>
-    </div>
+    <PrivatePlanComparison />
   </>;
 }

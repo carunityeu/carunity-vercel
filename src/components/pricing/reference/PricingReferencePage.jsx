@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import PricingStage from '@/components/pricing/reference/PricingStage';
 import PrivateListingPlan from '@/components/pricing/reference/PrivateListingPlan';
 import DealerSubscriptionPlans from '@/components/pricing/reference/DealerSubscriptionPlans';
+import PromoBanner from '@/components/pricing/reference/PromoBanner';
 import '@/components/pricing/reference/pricingReference.css';
 export default function PricingReferencePage({ dealer = false }) {
   const { t } = useTranslation();
@@ -21,7 +22,7 @@ export default function PricingReferencePage({ dealer = false }) {
     <PricingStage id="pricing-plans" title={t(dealer ? 'priceRef.dealerPlan' : 'priceRef.placement')} hint={dealer ? t('priceRef.dealerPlanHint') : t('priceRef.placement_hint', 'Выберите срок: 30 или 90 дней. Всё остальное уже включено.')}>
       {dealer ? <DealerSubscriptionPlans /> : <PrivateListingPlan />}
     </PricingStage>
-    <p className="pr-hint">{t('priceRef.promoMoved', 'Boost, Top Spot и реклама в соцсетях —')} <Link to="/Advertising?tab=promotion">{t('priceRef.promoMovedLink', 'в разделе «Реклама»')}</Link></p>
+    <PromoBanner narrow={!dealer} />
     {dealer && <footer className="pr-dealer-cta"><Link className="pr-button" to="/DealerRegister?apply=1">{t('priceRef.register')} ›</Link></footer>}
   </div></div>;
 }
