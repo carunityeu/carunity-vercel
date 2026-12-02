@@ -348,7 +348,7 @@ export default function HomeSearchPanel({ className }) {
         </button>
       </div>
 
-      <div className={cn('relative flex flex-col gap-4 rounded-2xl bg-surface p-4 shadow-xl shadow-black/30 sm:p-5 lg:p-6', type === VEHICLE_TYPES[0].key && 'rounded-tl-none')}>
+      <div className={cn('relative flex flex-col gap-4 rounded-2xl bg-surface p-4 shadow-lg shadow-black/10 dark:shadow-xl dark:shadow-black/30 sm:p-5 lg:p-6', type === VEHICLE_TYPES[0].key && 'rounded-tl-none')}>
         <div className={GRID}>{cfg.main.map((n) => render(n, true))}</div>
 
         {allFilters && cfg.extra.length > 0 && <div className={GRID}>{cfg.extra.map((n) => render(n, false))}</div>}

@@ -399,7 +399,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                 {fillMode === 'plate' && (
                   <div className="space-y-3">
                     <p className="text-sm text-ink-3 dark:text-slate-400">
-                      {t('listing.plate_autofill_hint', 'Введите государственный номерной знак — мы автоматически заполним марку, модель, год, двигатель и другие данные из реестра.')}
+                      {t('listing.plate_autofill_hint', 'Введите государственный номерной знак. Мы автоматически заполним марку, модель, год, двигатель и другие данные из реестра.')}
                     </p>
                     <LicensePlateAutoFill
                       onDataFilled={(data) => {

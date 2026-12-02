@@ -12,7 +12,7 @@ export default function PricingReferencePage({ dealer = false }) {
     <nav className="pr-breadcrumb" aria-label={t('pricing.page_title')}><Link to="/">{t('breadcrumb.home')}</Link><span>›</span><Link to="/DealerPricing">{t('pricing.page_title')}</Link></nav>
     <header className="pr-header">
       <h1>{t('pricing.page_title')}</h1>
-      <p>{dealer ? t('priceRef.dealerIntro') : t('priceRef.private_intro', 'Платите только за размещение — без комиссий с продажи.')}</p>
+      <p>{dealer ? t('priceRef.dealerIntro') : t('priceRef.private_intro', 'Платите только за размещение. Без комиссий с продажи.')}</p>
       {/* Private sellers / dealerships: both price lists are one click apart */}
       <div className="pr-audience" role="tablist" aria-label={t('pricing.page_title')}>
         <Link to="/PrivatePricing" role="tab" aria-selected={!dealer}>{t('priceRef.for_private', 'Частным лицам')}</Link>

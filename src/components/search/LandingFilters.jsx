@@ -284,7 +284,7 @@ export default function LandingFilters({
         {usePriceSlider ? (
           <>
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 block mb-2">
-              {priceRange[0] > 0 ? `${new Intl.NumberFormat('ru-RU').format(priceRange[0])} €` : '0'} — {priceRange[1] < 200000 ? `${new Intl.NumberFormat('ru-RU').format(priceRange[1])} €` : '200 000+ €'}
+              {priceRange[0] > 0 ? `${new Intl.NumberFormat('ru-RU').format(priceRange[0])} €` : '0'}: {priceRange[1] < 200000 ? `${new Intl.NumberFormat('ru-RU').format(priceRange[1])} €` : '200 000+ €'}
             </span>
             <Slider min={0} max={200000} step={1000} value={priceRange} onValueChange={(v) => update('priceRange', v)} className="w-full" />
           </>
@@ -308,7 +308,7 @@ export default function LandingFilters({
         {usePowerSlider ? (
           <>
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 block mb-2">
-              {powerRange[0] > 0 ? `${powerRange[0]} ${t('car.kw', 'кВт')}` : '0'} — {powerRange[1] < 400 ? `${powerRange[1]} ${t('car.kw', 'кВт')}` : `400+ ${t('car.kw', 'кВт')}`}
+              {powerRange[0] > 0 ? `${powerRange[0]} ${t('car.kw', 'кВт')}` : '0'}: {powerRange[1] < 400 ? `${powerRange[1]} ${t('car.kw', 'кВт')}` : `400+ ${t('car.kw', 'кВт')}`}
             </span>
             <Slider min={0} max={400} step={5} value={powerRange} onValueChange={(v) => update('powerRange', v)} className="w-full" />
           </>

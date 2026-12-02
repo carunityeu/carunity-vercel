@@ -17,7 +17,7 @@ const ROWS = {
   wizard_autosave: ['Your draft is saved automatically in this browser. You can return and edit any section.', 'Черновик автоматически сохраняется в этом браузере. Можно вернуться и изменить любой раздел.', 'Mustand salvestatakse selles brauseris automaatselt. Saad naasta ja muuta iga jaotist.', 'Melnraksts tiek automātiski saglabāts šajā pārlūkā. Varat atgriezties un rediģēt jebkuru sadaļu.', 'Juodraštis automatiškai išsaugomas šioje naršyklėje. Galite grįžti ir redaguoti bet kurią skiltį.'],
   wizard_country: ['Country', 'Страна', 'Riik', 'Valsts', 'Šalis'],
   wizard_location: ['City', 'Город', 'Linn', 'Pilsēta', 'Miestas'],
-  city_none: ['Nothing found — you can type the city manually', 'Ничего не найдено — можно ввести город вручную', 'Midagi ei leitud — linna saab käsitsi sisestada', 'Nekas nav atrasts — pilsētu var ievadīt manuāli', 'Nieko nerasta — miestą galite įvesti rankiniu būdu'],
+  city_none: ['Nothing found: you can type the city manually', 'Ничего не найдено: можно ввести город вручную', 'Midagi ei leitud: linna saab käsitsi sisestada', 'Nekas nav atrasts: pilsētu var ievadīt manuāli', 'Nieko nerasta: miestą galite įvesti rankiniu būdu'],
   wizard_phone: ['Phone number', 'Номер телефона', 'Telefoninumber', 'Tālruņa numurs', 'Telefono numeris'],
   wizard_price: ['Price', 'Цена', 'Hind', 'Cena', 'Kaina'],
   wizard_loading: ['Loading draft', 'Загрузка черновика', 'Mustandi laadimine', 'Melnraksta ielāde', 'Juodraščio įkėlimas'],

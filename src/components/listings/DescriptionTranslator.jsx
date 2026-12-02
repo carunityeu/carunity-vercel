@@ -37,7 +37,7 @@ export default function DescriptionTranslator({ description, onTranslationsDone 
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `Переведи следующее описание автомобиля на эти языки: ${langNames}.
 
-Верни JSON объект где ключи — коды языков (${ALL_LANG_CODES.join(', ')}), значения — переводы.
+Верни JSON объект где ключи. Коды языков (${ALL_LANG_CODES.join(', ')}), значения: переводы.
 Сохрани стиль и тон оригинала. Переводи профессионально.
 
 Описание для перевода:

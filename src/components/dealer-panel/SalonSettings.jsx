@@ -126,7 +126,7 @@ export default function SalonSettings({ dealer, cars, onSaved }) {
           <Field label={t('dealer.field_name', 'Название')}><Input value={form.name} onChange={set('name')} className={fieldClass} /></Field>
           <Field label={t('dealer.field_website', 'Сайт')}><Input value={form.website} onChange={set('website')} placeholder="https://" className={fieldClass} /></Field>
           <Field label={t('dashboard.field_phone', 'Телефон')}><Input value={form.phone} onChange={set('phone')} inputMode="tel" className={fieldClass} /></Field>
-          <Field label={t('dp.contact_email', 'Email для покупателей')} hint={t('dp.contact_email_hint', 'Показывается на странице салона. Вход в панель — по вашему аккаунту.')}>
+          <Field label={t('dp.contact_email', 'Email для покупателей')} hint={t('dp.contact_email_hint', 'Показывается на странице салона. Вход в панель: по вашему аккаунту.')}>
             <Input value={form.email} onChange={set('email')} type="email" className={fieldClass} />
           </Field>
           <Field label={t('dashboard.field_country', 'Страна')}>

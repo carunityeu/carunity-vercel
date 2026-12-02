@@ -74,7 +74,7 @@ export default function Referral() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'CarUnity — Invite friends',
+          title: 'CarUnity: Invite friends',
           text: 'Join me on CarUnity and get bonuses!',
           url: referralLink
         });

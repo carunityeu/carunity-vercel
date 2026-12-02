@@ -80,7 +80,7 @@ export default function Subscription({ dealer, onSaved }) {
                 <p className="text-sm font-semibold text-ink">{t('sub.auto_renew', 'Автопродление')}</p>
                 <p className="mt-0.5 text-sm text-ink-3">{autoRenew
                   ? t('sub.auto_on_hint', 'Тариф продлится автоматически в конце периода')
-                  : t('sub.auto_off_hint', 'Тариф не продлится — после окончания срока объявления салона станут неактивны')}</p>
+                  : t('sub.auto_off_hint', 'Тариф не продлится: после окончания срока объявления салона станут неактивны')}</p>
               </div>
             </div>
             <button type="button" role="switch" aria-checked={autoRenew} disabled={saving}

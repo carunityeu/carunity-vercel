@@ -83,7 +83,7 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
 
   const handleEmail = useCallback(() => {
     const subject = encodeURIComponent(
-      carTitle ? `${carTitle} — CarUnity` : t('share.title')
+      carTitle ? `${carTitle}: CarUnity` : t('share.title')
     );
     const body = encodeURIComponent(shareUrl);
     window.location.href = `mailto:?subject=${subject}&body=${body}`;

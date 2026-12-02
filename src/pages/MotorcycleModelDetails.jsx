@@ -135,7 +135,7 @@ export default function MotorcycleModelDetails() {
             {model.year_start && (
               <p className="text-ink-3 mt-1 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
-                {model.year_start}{model.year_end && model.year_end !== model.year_start ? ` — ${model.year_end}` : ''}
+                {model.year_start}{model.year_end && model.year_end !== model.year_start ? `: ${model.year_end}` : ''}
                 {model.category && <span className="ml-2 text-emerald-600 dark:text-emerald-400">· {model.category}</span>}
               </p>
             )}
@@ -185,7 +185,7 @@ export default function MotorcycleModelDetails() {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <p className="text-white dark:text-white font-medium">
-                  {t('moto_details.user_rating', 'Оценка пользователей')} — {model.user_rating.toFixed(1)} / 10
+                  {t('moto_details.user_rating', 'Оценка пользователей')}: {model.user_rating.toFixed(1)} / 10
                 </p>
                 {model.rating_votes > 0 && (
                   <p className="text-ink-3 text-sm mt-1">
@@ -253,7 +253,7 @@ export default function MotorcycleModelDetails() {
                     {m.title}
                   </h3>
                   {m.category && <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">{m.category}</p>}
-                  {m.year_start && <p className="text-xs text-ink-3 mt-1">{m.year_start}{m.year_end && m.year_end !== m.year_start ? ` — ${m.year_end}` : ''}</p>}
+                  {m.year_start && <p className="text-xs text-ink-3 mt-1">{m.year_start}{m.year_end && m.year_end !== m.year_start ? `: ${m.year_end}` : ''}</p>}
                   <div className="flex gap-3 mt-2 text-xs text-ink-3 dark:text-slate-400">
                     {m.displacement_cc > 0 && <span>{Math.round(m.displacement_cc)} {t('moto_specs.cc', 'куб.см')}</span>}
                     {m.power_hp > 0 && <span>{Math.round(m.power_hp)} {t('moto_specs.hp', 'л.с.')}</span>}

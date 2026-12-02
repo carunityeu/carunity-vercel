@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { entities } from '@/api/entities';
 import useCardExtras from '@/hooks/useCardExtras';
@@ -85,7 +84,7 @@ export default function Home() {
         )}
         <div className="mt-8 flex justify-center">
           <Button asChild variant="secondary" size="lg">
-            <Link to={createPageUrl('Catalog')}>{t('home.see_all_ads', 'Смотреть все объявления')}<ArrowRight /></Link>
+            <Link to={createPageUrl('Catalog')}>{t('home.see_all_ads', 'Смотреть все объявления')}</Link>
           </Button>
         </div>
       </Container>

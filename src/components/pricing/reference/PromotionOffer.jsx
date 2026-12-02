@@ -14,8 +14,8 @@ export default function PromotionOffer({ top = false, dealer = false }) {
   return <article className={`pr-promotion ${top ? 'pr-reverse' : ''}`}>
     {top
       ? <div className="pr-monitor pr-monitor-pair">
-          <figure><img src={images.top} alt="Top Spot" loading="lazy" /><figcaption>{t('priceRef.top_spot_caption', 'Top Spot — на главной странице')}</figcaption></figure>
-          <figure><img src={images.catalog} alt="Top Catalog" loading="lazy" /><figcaption>{t('priceRef.top_catalog_caption', 'Top Catalog — в списке «Все топ-объявления»')}</figcaption></figure>
+          <figure><img src={images.top} alt="Top Spot" loading="lazy" /><figcaption>{t('priceRef.top_spot_caption', 'Top Spot: на главной странице')}</figcaption></figure>
+          <figure><img src={images.catalog} alt="Top Catalog" loading="lazy" /><figcaption>{t('priceRef.top_catalog_caption', 'Top Catalog: в списке «Все топ-объявления»')}</figcaption></figure>
         </div>
       : <div className="pr-monitor"><img src={images.boost} alt={name} loading="lazy" /></div>}
     <div className="pr-promotion-copy"><span className="pr-purple-note">{t(top ? 'priceRef.topBadge' : 'priceRef.boostBadge')}</span>

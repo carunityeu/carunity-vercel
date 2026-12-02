@@ -174,7 +174,7 @@ export default function CarCard({ car, onFavoriteToggle, isFavorite = false }) {
                   {/* Tooltip */}
                   <div className="absolute bottom-full left-0 mb-2 w-64 bg-surface text-ink rounded-xl shadow-2xl p-4 pointer-events-none opacity-0 group-hover/excl:opacity-100 transition-opacity duration-200 z-50">
                     <p className="font-bold text-sm mb-2">{t('car.only_on_cu', 'Только на CU')}</p>
-                    <p className="text-ink-2 text-xs leading-relaxed">{t('car.only_on_cu_desc', 'Не пропустите — продавец указал, что объявление размещается только на CarUnity')}</p>
+                    <p className="text-ink-2 text-xs leading-relaxed">{t('car.only_on_cu_desc', 'Не пропустите: продавец указал, что объявление размещается только на CarUnity')}</p>
                   </div>
                 </div>
               }

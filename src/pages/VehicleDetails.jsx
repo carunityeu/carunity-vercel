@@ -110,7 +110,7 @@ export default function VehicleDetails() {
 
   const handleShare = async (platform) => {
     const url = window.location.href;
-    const text = `${item.brand} ${item.model} ${item.year} — ${formatPrice(item.price)}`;
+    const text = `${item.brand} ${item.model} ${item.year}: ${formatPrice(item.price)}`;
     if (platform === 'copy') { await navigator.clipboard.writeText(url); toast.success(t('car.link_copied')); }
     else if (platform === 'facebook') window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
     else if (platform === 'twitter') window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`);

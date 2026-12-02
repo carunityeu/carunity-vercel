@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
 export default function InfoTile({ icon: Icon, title, description, to }) {
   const navigate = useNavigate();
@@ -17,7 +16,6 @@ export default function InfoTile({ icon: Icon, title, description, to }) {
           <h3 className="text-base sm:text-lg font-bold text-ink mb-1.5">{title}</h3>
           <p className="text-sm text-ink-3 leading-relaxed">{description}</p>
         </div>
-        <ArrowRight className="shrink-0 w-5 h-5 text-slate-600 group-hover:text-brand-text transition-colors mt-0.5" />
       </div>
     </button>
   );

@@ -100,7 +100,7 @@ export default function ImageCropModal({ imageSrc, onDone, onCancel }) {
           </ReactCrop>
         </div>
 
-        <p className="text-xs text-ink-3 text-center -mt-1 mb-2">Перетащите область или измените её размер. Соотношение 4:3 — оптимально для карточек.</p>
+        <p className="text-xs text-ink-3 text-center -mt-1 mb-2">Перетащите область или измените её размер. Соотношение 4:3: оптимально для карточек.</p>
 
         {/* Actions */}
         <div className="flex gap-3 px-6 pb-5">

@@ -55,7 +55,7 @@ export default function FastSaleOffers({ user }) {
       await entities.Notification.create({
         user_email: selectedOffer.dealer_email, type: 'offer_accepted',
         title: t('fast_sale.dealer_notif_title', { car: selectedOffer.car_title }),
-        content: `${selectedOffer.car_title} — ${formatPrice(selectedOffer.offered_price)}`,
+        content: `${selectedOffer.car_title}: ${formatPrice(selectedOffer.offered_price)}`,
         data: { carTitle: selectedOffer.car_title },
         car_id: selectedOffer.car_id, car_title: selectedOffer.car_title,
         link: '/DealerDashboard', is_read: false

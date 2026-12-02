@@ -142,7 +142,7 @@ export default function CarModelDetails() {
               <div className="bg-slate-900 dark:bg-slate-800 rounded-2xl p-5 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-ink text-base font-medium">
-                    Общая оценка — {modelInfo.user_rating?.toFixed(1)} из 10
+                    Общая оценка: {modelInfo.user_rating?.toFixed(1)} из 10
                   </p>
                   {modelInfo.rating_votes > 0 && (
                     <p className="text-ink-3 text-sm mt-1">

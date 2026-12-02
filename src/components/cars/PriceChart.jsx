@@ -154,7 +154,7 @@ export default function PriceChart({ prices, currentPrice }) {
           <div key={code} className="flex items-center gap-1.5">
             <div className="w-3 h-0.5 rounded-full" style={{ backgroundColor: COUNTRY_COLORS[code] }} />
             <span className="text-xs text-ink-3 dark:text-slate-400">
-              {COUNTRY_FLAGS[code]} {t(`countries.${code.toLowerCase()}`, code)} — {pricesMap[code]?.toLocaleString('ru-RU')} €
+              {COUNTRY_FLAGS[code]} {t(`countries.${code.toLowerCase()}`, code)}: {pricesMap[code]?.toLocaleString('ru-RU')} €
             </span>
           </div>
         ))}

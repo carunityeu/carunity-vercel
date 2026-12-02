@@ -49,7 +49,7 @@ function LanguageSetting({ user, onUserUpdate }) {
         {LANGUAGES.map((l) => (
           <button key={l.code} type="button" onClick={() => choose(l.code)} aria-pressed={value === l.code}
             className={cn('flex h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-medium', value === l.code ? 'bg-emerald-500 text-white' : 'bg-raised text-ink-2')}>
-            {l.label.split(' — ')[1] || l.label}
+            {l.label.split(': ')[1] || l.label}
           </button>
         ))}
       </div>

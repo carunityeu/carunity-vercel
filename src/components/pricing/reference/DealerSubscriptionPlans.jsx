@@ -71,7 +71,6 @@ export default function DealerSubscriptionPlans() {
       <span className="pr-period-badge">{t('priceRef.save_upto', { pct: Math.max(...plans.map((p) => p[3])), defaultValue: 'до −{{pct}}%' })}</span>
     </div>
     <div className="pr-plan-grid">{plans.map(([name, monthly, annual, pct], i) => <article key={name} className={`pr-plan ${i === 1 ? 'pr-popular' : ''}`}>
-      {i === 1 && <span className="pr-popular-label">{t('priceRef.best')}</span>}
       <h3>{name}</h3><p className="pr-plan-description">{descriptions[i]}</p>
       <p className="pr-price"><span className="pr-price-value">{(yearly ? annual : monthly).toFixed(2)}€</span><small>/ {t('priceRef.month')} <span>{t('priceRef.plus_vat', '+ НДС')}</span></small></p>
       <p className="pr-plan-saving">{yearly && <><s>{monthly.toFixed(2)}€</s> −{pct}%</>}</p>

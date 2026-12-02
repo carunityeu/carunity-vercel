@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { entities } from '@/api/entities';
-import { ArrowRight } from 'lucide-react';
 
 export default function LuxurySection() {
   const { t } = useTranslation();
@@ -32,7 +31,7 @@ export default function LuxurySection() {
             to="/LuxuryCatalog"
             className="hidden sm:flex items-center gap-2 border border-line text-ink-2 hover:border-ink-3 hover:text-ink text-sm font-medium px-4 py-2 rounded-xl transition-colors"
           >
-            {t('luxury.all_cars', 'Все люкс машины')} <ArrowRight className="w-4 h-4" />
+            {t('luxury.all_cars', 'Все люкс машины')}
           </Link>
         </div>
 
@@ -122,7 +121,7 @@ export default function LuxurySection() {
             to="/LuxuryCatalog"
             className="flex items-center gap-2 text-sm text-brand-text font-medium"
           >
-            {t('luxury.all_cars', 'Все люкс машины')} <ArrowRight className="w-4 h-4" />
+            {t('luxury.all_cars', 'Все люкс машины')}
           </Link>
         </div>
 

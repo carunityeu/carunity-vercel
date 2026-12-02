@@ -120,7 +120,7 @@ export default function ServiceBook({ carId, isOwner }) {
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `Переведи следующее описание сервисных работ на эти языки: ${langNames.join(', ')}.
 
-Верни JSON объект где ключи — коды языков (${LANG_CODES.join(', ')}), значения — переводы.
+Верни JSON объект где ключи. Коды языков (${LANG_CODES.join(', ')}), значения: переводы.
 Сохрани технический стиль и точность. Переводи профессионально.
 
 Описание для перевода:

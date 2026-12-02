@@ -161,7 +161,7 @@ export default function MotorcycleModels() {
                   {model.year_start && (
                     <p className="text-xs text-ink-3 mb-3 flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
-                      {model.year_start}{model.year_end && model.year_end !== model.year_start ? ` — ${model.year_end}` : ''}
+                      {model.year_start}{model.year_end && model.year_end !== model.year_start ? `: ${model.year_end}` : ''}
                     </p>
                   )}
 

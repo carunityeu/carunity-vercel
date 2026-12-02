@@ -213,7 +213,7 @@ export default function CityAutocomplete({ value, onChange, country, error, clas
       {open && (
         <div className="absolute z-[60] top-full mt-1 left-0 right-0 max-h-[260px] overflow-y-auto overscroll-contain bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl" role="listbox">
           {suggestions.length === 0 ? (
-            <p className="px-4 py-3 text-xs text-ink-3 dark:text-slate-400">{t('listing.city_none', 'Ничего не найдено — можно ввести вручную')}</p>
+            <p className="px-4 py-3 text-xs text-ink-3 dark:text-slate-400">{t('listing.city_none', 'Ничего не найдено: можно ввести вручную')}</p>
           ) : suggestions.map((city, i) => (
             <button
               key={`${city.country}-${city.name}`}

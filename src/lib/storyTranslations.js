@@ -10,17 +10,17 @@ export const storyTranslations = {
       preparing: 'Готовим картинку…',
       loading_assets: 'Загружаем фото объявления…',
       hint_mobile:
-        'Откроется меню телефона — выбери Instagram, картинка встанет в сторис. В галерею ничего не сохраняется.',
+        'Откроется меню телефона: выбери Instagram, картинка встанет в сторис. В галерею ничего не сохраняется.',
       hint_desktop:
-        'На компьютере такого меню нет — скачай картинку и выложи её из телефона или прикрепи вручную.',
+        'На компьютере такого меню нет. Скачай картинку и выложи её из телефона или прикрепи вручную.',
       after_share: 'Instagram открылся со вставленной картинкой. Добавь музыку или стикеры и опубликуй.',
       after_download: 'Картинка сохранена в загрузки. Выложи её из телефона в сторис.',
-      link_sticker: 'Ссылку на объявление можно вставить стикером — она уже скопирована в буфер.',
+      link_sticker: 'Ссылку на объявление можно вставить стикером. Она уже скопирована в буфер.',
       copy_link: 'Скопировать',
       copied: 'Скопировано',
       error: 'Не удалось собрать картинку. Попробуй ещё раз.',
       error_share:
-        'Телефон не открыл меню «Поделиться». Нажми «Скачать картинку» — она сохранится, и её можно выложить в сторис.',
+        'Телефон не открыл меню «Поделиться». Нажми «Скачать картинку»: она сохранится, и её можно выложить в сторис.',
       unit: { km: 'км', kw: 'кВт', l: 'л' },
       fuel: {
         petrol: 'Бензин',
@@ -58,17 +58,17 @@ export const storyTranslations = {
       preparing: 'Preparing image…',
       loading_assets: 'Loading the listing photo…',
       hint_mobile:
-        'Your phone menu opens — pick Instagram and the image lands in your story. Nothing is saved to your gallery.',
+        'Your phone menu opens. Pick Instagram and the image lands in your story. Nothing is saved to your gallery.',
       hint_desktop:
-        'Desktop has no system menu — download the image and post it from your phone, or attach it manually.',
+        'Desktop has no system menu. Download the image and post it from your phone, or attach it manually.',
       after_share: 'Instagram opened with the image already inserted. Add music or stickers and publish.',
       after_download: 'Image saved to downloads. Post it to your story from your phone.',
-      link_sticker: 'You can add the listing link as a sticker — it is already copied to your clipboard.',
+      link_sticker: 'You can add the listing link as a sticker. It is already copied to your clipboard.',
       copy_link: 'Copy link',
       copied: 'Copied',
       error: 'Could not build the image. Please try again.',
       error_share:
-        'Your phone did not open the share menu. Tap “Download image” instead — then post it to your story.',
+        'Your phone did not open the share menu. Tap “Download image” instead. Then post it to your story.',
       unit: { km: 'km', kw: 'kW', l: 'L' },
       fuel: {
         petrol: 'Petrol',
@@ -106,12 +106,12 @@ export const storyTranslations = {
       preparing: 'Valmistame pilti…',
       loading_assets: 'Laadime kuulutuse fotot…',
       hint_mobile:
-        'Avandub telefoni menüü — vali Instagram ja pilt läheb storysse. Galeriisse ei salvestata midagi.',
+        'Avandub telefoni menüü: vali Instagram ja pilt läheb storysse. Galeriisse ei salvestata midagi.',
       hint_desktop:
-        'Arvutis sellist menüüd ei ole — laadi pilt alla ja postita see telefonist või lisa käsitsi.',
+        'Arvutis sellist menüüd ei ole. Laadi pilt alla ja postita see telefonist või lisa käsitsi.',
       after_share: 'Instagram avanes juba lisatud pildiga. Lisa muusika või kleepsud ja avalda.',
       after_download: 'Pilt on allalaadimistes. Ava see telefonist ja postita storysse.',
-      link_sticker: 'Kuulutuse lingi saab lisada kleepsuna — see on juba lõikelauale kopeeritud.',
+      link_sticker: 'Kuulutuse lingi saab lisada kleepsuna. See on juba lõikelauale kopeeritud.',
       copy_link: 'Kopeeri link',
       copied: 'Kopeeritud',
       error: 'Pilti ei õnnestunud koostada. Proovi uuesti.',
@@ -154,12 +154,12 @@ export const storyTranslations = {
       preparing: 'Gatavojam attēlu…',
       loading_assets: 'Ielādējam sludinājuma foto…',
       hint_mobile:
-        'Atvērsies tālruņa izvēlne — izvēlies Instagram, un attēls nonāks story. Galerijā nekas netiek saglabāts.',
+        'Atvērsies tālruņa izvēlne: izvēlies Instagram, un attēls nonāks story. Galerijā nekas netiek saglabāts.',
       hint_desktop:
-        'Datorā šādas izvēlnes nav — lejupielādē attēlu un publicē to no tālruņa vai pievieno manuāli.',
+        'Datorā šādas izvēlnes nav. Lejupielādē attēlu un publicē to no tālruņa vai pievieno manuāli.',
       after_share: 'Instagram atvērts ar jau ievietotu attēlu. Pievieno mūziku vai uzlīmes un publicē.',
       after_download: 'Attēls saglabāts lejupielādēs. Publicē to story no tālruņa.',
-      link_sticker: 'Sludinājuma saiti var pievienot kā uzlīmi — tā jau ir nokopēta starpliktuvē.',
+      link_sticker: 'Sludinājuma saiti var pievienot kā uzlīmi. Tā jau ir nokopēta starpliktuvē.',
       copy_link: 'Kopēt saiti',
       copied: 'Nokopēts',
       error: 'Neizdevās izveidot attēlu. Mēģini vēlreiz.',
@@ -202,12 +202,12 @@ export const storyTranslations = {
       preparing: 'Ruošiame vaizdą…',
       loading_assets: 'Įkeliama skelbimo nuotrauka…',
       hint_mobile:
-        'Atsidarys telefono meniu — pasirink Instagram, ir vaizdas atsidurs story. Į galeriją nieko neišsaugoma.',
+        'Atsidarys telefono meniu: pasirink Instagram, ir vaizdas atsidurs story. Į galeriją nieko neišsaugoma.',
       hint_desktop:
-        'Kompiuteryje tokio meniu nėra — atsisiųsk vaizdą ir paskelbk jį iš telefono arba pridėk rankiniu būdu.',
+        'Kompiuteryje tokio meniu nėra. Atsisiųsk vaizdą ir paskelbk jį iš telefono arba pridėk rankiniu būdu.',
       after_share: 'Instagram atidarytas su jau įdėtu vaizdu. Pridėk muzikos ar lipdukų ir paskelbk.',
       after_download: 'Vaizdas išsaugotas atsisiuntimuose. Paskelbk jį story iš telefono.',
-      link_sticker: 'Skelbimo nuorodą gali pridėti kaip lipduką — ji jau nukopijuota į iškarpinę.',
+      link_sticker: 'Skelbimo nuorodą gali pridėti kaip lipduką. Ji jau nukopijuota į iškarpinę.',
       copy_link: 'Kopijuoti nuorodą',
       copied: 'Nukopijuota',
       error: 'Nepavyko sukurti vaizdo. Bandyk dar kartą.',

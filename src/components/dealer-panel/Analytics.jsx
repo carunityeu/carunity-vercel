@@ -78,7 +78,7 @@ export default function Analytics({ data }) {
 
       <Card title={t('dp.per_listing', 'По объявлениям')} hint={t('dp.per_listing_hint', 'Активные объявления: интерес покупателей и цена относительно похожих машин на сайте')}
         bodyClassName={plan.hasGoodAnalytics ? 'p-0' : undefined}>
-        {!plan.hasGoodAnalytics ? locked(t('dp.lock_per_listing', 'Статистика по каждому объявлению — на тарифах Pro и Premium.')) : (
+        {!plan.hasGoodAnalytics ? locked(t('dp.lock_per_listing', 'Статистика по каждому объявлению. На тарифах Pro и Premium.')) : (
           <div className="overflow-x-auto">
             <div className="flex items-center gap-3 px-5 pb-3">
               <span className="text-xs text-ink-3">{t('dp.sort', 'Сортировка')}</span>
@@ -127,7 +127,7 @@ export default function Analytics({ data }) {
         )}
       </Card>
 
-      {plan.hasGoodAnalytics && !plan.hasPremiumAnalytics && locked(t('dp.lock_market', 'Сравнение цен с похожими машинами на сайте — на тарифе Premium.'))}
+      {plan.hasGoodAnalytics && !plan.hasPremiumAnalytics && locked(t('dp.lock_market', 'Сравнение цен с похожими машинами на сайте. На тарифе Premium.'))}
     </div>
   );
 }

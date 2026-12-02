@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Bike, Bus, Car, Caravan, Ship, Tractor, Truck } from 'lucide-react';
+import { Bike, Bus, Car, Caravan, Ship, Tractor, Truck } from 'lucide-react';
 
 // Trailer has no lucide icon: same 2px line style as the rest
 const Trailer = (props) => (
@@ -21,9 +21,7 @@ export default function ListingVehicleBar({ value, onChange, t }) {
       return <button key={key} type="button" disabled={soon} aria-pressed={value === key} onClick={() => onChange(key)}>
         <span className="lc-vehicle-icon" aria-hidden="true"><Icon /></span>
         <span className="lc-vehicle-label">{t('listing.cr_vehicle_' + key)}</span>
-        {soon
-          ? <span className="lc-vehicle-soon">{t('listing.soon', 'Скоро')}</span>
-          : <span className="lc-vehicle-arrow" aria-hidden="true"><ArrowRight /></span>}
+        {soon && <span className="lc-vehicle-soon">{t('listing.soon', 'Скоро')}</span>}
       </button>;
     })}
   </div>;

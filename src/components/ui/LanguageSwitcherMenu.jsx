@@ -4,11 +4,11 @@ import { ChevronDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const LANGUAGES = [
-  { code: 'ru', label: 'RU — Русский', flag: '🇷🇺' },
-  { code: 'en', label: 'EN — English', flag: '🇬🇧' },
-  { code: 'et', label: 'ET — Eesti', flag: '🇪🇪' },
-  { code: 'lv', label: 'LV — Latviešu', flag: '🇱🇻' },
-  { code: 'lt', label: 'LT — Lietuvių', flag: '🇱🇹' },
+  { code: 'ru', label: 'RU: Русский', flag: '🇷🇺' },
+  { code: 'en', label: 'EN: English', flag: '🇬🇧' },
+  { code: 'et', label: 'ET: Eesti', flag: '🇪🇪' },
+  { code: 'lv', label: 'LV: Latviešu', flag: '🇱🇻' },
+  { code: 'lt', label: 'LT: Lietuvių', flag: '🇱🇹' },
 ];
 
 // placement: 'top' opens upward (footer), 'bottom' opens downward (header)

@@ -55,7 +55,7 @@ export const PRICING_MODAL_CONTENT = {
           ['Неограниченное количество автомобилей', 'Приоритетное размещение в поиске', 'Полная аналитика по каждому автомобилю', 'Smart Match: автоматический подбор покупателей без комиссии', 'Массовая загрузка автомобилей'],
         ],
         how: [
-          { title: 'Как это работает?', text: 'Выберите тариф — STARTER, PRO или PREMIUM — и зарегистрируйте автосалон. Чем выше тариф, тем больше возможностей.' },
+          { title: 'Как это работает?', text: 'Выберите тариф: STARTER, PRO или PREMIUM. И зарегистрируйте автосалон. Чем выше тариф, тем больше возможностей.' },
           { title: 'Что входит', text: 'От базового профиля с контактами до полной аналитики по каждому автомобилю, приоритетного размещения и Smart Match без комиссии.' },
           { title: 'Что вы получаете', text: 'Больше видимости, звонков и продаж. PREMIUM даёт максимум лидов и скорость продаж без комиссии.' },
         ],
@@ -123,7 +123,7 @@ export const PRICING_MODAL_CONTENT = {
           ['Unlimited vehicles', 'Priority placement in search', 'Full analytics for every vehicle', 'Smart Match: automatic buyer matching with no commission', 'Bulk vehicle upload'],
         ],
         how: [
-          { title: 'How it works?', text: 'Choose a plan — STARTER, PRO or PREMIUM — and register your dealership. The higher the plan, the more features.' },
+          { title: 'How it works?', text: 'Choose a plan: STARTER, PRO or PREMIUM. And register your dealership. The higher the plan, the more features.' },
           { title: 'What is included', text: 'From a basic profile with contacts to full per-vehicle analytics, priority placement and Smart Match with no commission.' },
           { title: 'What you get', text: 'More visibility, calls and sales. PREMIUM gives maximum leads and sales speed with no commission.' },
         ],
@@ -191,7 +191,7 @@ export const PRICING_MODAL_CONTENT = {
           ['Piiramatud sõidukid', 'Prioriteetne paigutus otsingus', 'Täielik analüütika iga sõiduki kohta', 'Smart Match: ostjate automaatne leidmine ilma vahendustasuta', 'Sõidukite masslaadimine'],
         ],
         how: [
-          { title: 'Kuidas see töötab?', text: 'Valige pakett — STARTER, PRO või PREMIUM — ja registreerige autosalong. Mida kõrgem pakett, seda rohkem võimalusi.' },
+          { title: 'Kuidas see töötab?', text: 'Valige pakett: STARTER, PRO või PREMIUM. Ja registreerige autosalong. Mida kõrgem pakett, seda rohkem võimalusi.' },
           { title: 'Mis kaasas', text: 'Põhilisest profiilist kontaktidega kuni täieliku analüütikani iga sõiduki kohta, prioriteetse paigutuse ja Smart Matchita ilma vahendustasuta.' },
           { title: 'Mida saate', text: 'Rohkem nähtavust, kõnesid ja müüki. PREMIUM annab maksimaalsed liidid ja müügikiiruse ilma vahendustasuta.' },
         ],
@@ -259,7 +259,7 @@ export const PRICING_MODAL_CONTENT = {
           ['Neierobežots transportlīdzekļu skaits', 'Prioritāra izvietošana meklēšanā', 'Pilna analītika katram transportlīdzeklim', 'Smart Match: automātiska pircēju meklēšana bez komisijas', 'Transportlīdzekļu masveida augšupielāde'],
         ],
         how: [
-          { title: 'Kā tas darbojas?', text: 'Izvēlieties plānu — STARTER, PRO vai PREMIUM — un reģistrējiet autosalonu. Jo augstāks plāns, jo vairāk iespēju.' },
+          { title: 'Kā tas darbojas?', text: 'Izvēlieties plānu: STARTER, PRO vai PREMIUM. Un reģistrējiet autosalonu. Jo augstāks plāns, jo vairāk iespēju.' },
           { title: 'Kas ietilpst', text: 'No pamata profila ar kontaktiem līdz pilnai analītikai katram transportlīdzeklim, prioritārai izvietošanai un Smart Match bez komisijas.' },
           { title: 'Ko jūs saņemat', text: 'Vairāk redzamības, zvanu un pārdošanas. PREMIUM dod maksimālus potenciālos klientus un pārdošanas ātrumu bez komisijas.' },
         ],
@@ -327,7 +327,7 @@ export const PRICING_MODAL_CONTENT = {
           ['Neribotas transporto priemonių skaičius', 'Prioritetas išdėstymas paieškoje', 'Pilna kiekvienos transporto priemonės analitika', 'Smart Match: automatinis pirkėjų parinkimas be komisinių', 'Transporto priemonių masinis įkėlimas'],
         ],
         how: [
-          { title: 'Kaip tai veikia?', text: 'Pasirinkite planą — STARTER, PRO ar PREMIUM — ir registruokite automobilių saloną. Kuo aukštesnis planas, tuo daugiau galimybių.' },
+          { title: 'Kaip tai veikia?', text: 'Pasirinkite planą: STARTER, PRO ar PREMIUM. Ir registruokite automobilių saloną. Kuo aukštesnis planas, tuo daugiau galimybių.' },
           { title: 'Kas įeina', text: 'Nuo pagrindinio profilio su kontaktais iki pilnos kiekvienos transporto priemonės analitikos, prioriteto išdėstymo ir Smart Match be komisinių.' },
           { title: 'Ką gaunate', text: 'Daugiau matomumo, skambučių ir pardavimų. PREMIUM duoda maksimum šaltųjų kontaktų ir pardavimo greitį be komisinių.' },
         ],

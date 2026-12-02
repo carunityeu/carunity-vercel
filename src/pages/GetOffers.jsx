@@ -115,7 +115,7 @@ export default function GetOffers() {
         {/* Hero */}
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-black text-ink mb-2 break-words">{t('consignment.title')}</h1>
-          <p className="text-ink-3">Разместите автомобиль — проверенные дилеры сами свяжутся с вами</p>
+          <p className="text-ink-3">Разместите автомобиль: проверенные дилеры сами свяжутся с вами</p>
         </div>
 
         {/* How it works */}
@@ -212,7 +212,7 @@ export default function GetOffers() {
               value={responseText}
               onChange={e => setResponseText(e.target.value)}
               placeholder={
-                respondAction === 'accept' ? 'Напишите дилеру — когда удобно встретиться, адрес...'
+                respondAction === 'accept' ? 'Напишите дилеру: когда удобно встретиться, адрес...'
                   : respondAction === 'reject' ? 'Необязательно, но вы можете объяснить причину...'
                     : 'Что именно вас интересует?'
               }

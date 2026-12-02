@@ -41,9 +41,9 @@ const CONTENT = {
     search_placeholder: 'Поиск по вопросам...',
     search_results: 'Результаты поиска',
     not_found: 'Ничего не найдено. Попробуйте другой запрос.',
-    ai_fallback: 'Готового ответа нет — отвечает ИИ',
+    ai_fallback: 'Готового ответа нет: отвечает ИИ',
     contact_title: 'Не нашли ответ?',
-    contact_subtitle: 'Свяжитесь с нашей командой поддержки — мы поможем!',
+    contact_subtitle: 'Свяжитесь с нашей командой поддержки. Мы поможем!',
     chat_label: 'Онлайн-чат',
     chat_hours: 'Пн–Пт, 9:00–18:00',
     categories: {
@@ -56,14 +56,14 @@ const CONTENT = {
     },
     faq: {
       buying: [
-      { q: 'Как найти подходящий автомобиль?', a: 'Используйте фильтры в каталоге — марка, модель, цена, год, тип топлива и другие параметры помогут сузить поиск до нужных вариантов.' },
+      { q: 'Как найти подходящий автомобиль?', a: 'Используйте фильтры в каталоге. Марка, модель, цена, год, тип топлива и другие параметры помогут сузить поиск до нужных вариантов.' },
       { q: 'Как связаться с продавцом?', a: 'На странице объявления нажмите «Написать» или «Позвонить». Все переписки хранятся в разделе «Сообщения» вашего аккаунта.' },
-      { q: 'Как сохранить понравившееся объявление?', a: 'Нажмите на значок сердечка на карточке или странице объявления — автомобиль добавится в «Избранное».' },
+      { q: 'Как сохранить понравившееся объявление?', a: 'Нажмите на значок сердечка на карточке или странице объявления. Автомобиль добавится в «Избранное».' },
       { q: 'Как проверить историю автомобиля?', a: 'На странице объявления доступна история обслуживания, если продавец её указал. Также рекомендуем запросить VIN-проверку.' }],
 
       selling: [
       { q: 'Как разместить объявление?', a: 'Нажмите «Разместить объявление», выберите тип транспорта, заполните форму и загрузите фотографии. Объявление появится в каталоге сразу после публикации.', link: ['«Разместить объявление»', '/CreateListing'] },
-      { q: 'Сколько стоит размещение?', a: 'Базовое размещение: 1 объявление на 30 дней — 9.99€. Дополнительную информацию о тарифах вы можете найти на сайте в разделе «Тарифы».' },
+      { q: 'Сколько стоит размещение?', a: 'Размещение объявления на 30 дней стоит 4.99€, на 90 дней 9.99€. Дополнительную информацию о тарифах вы можете найти на сайте в разделе «Тарифы».' },
       { q: 'Как редактировать объявление?', a: 'Зайдите в «Мои объявления» в личном кабинете и нажмите «Редактировать» рядом с нужным.' },
       { q: 'Как пометить автомобиль как проданный?', a: 'В личном кабинете откройте объявление и нажмите «Отметить как проданное».' }],
 
@@ -71,13 +71,13 @@ const CONTENT = {
       { q: 'Как зарегистрироваться?', a: 'Нажмите «Войти» в правом верхнем углу и следуйте инструкциям. Для регистрации используйте email или аккаунт Google.' },
       { q: 'Как изменить данные профиля?', a: 'Зайдите в «Настройки» → «Профиль» и обновите нужные данные.' },
       { q: 'Как восстановить пароль?', a: 'На странице входа нажмите «Забыли пароль?» и следуйте инструкциям на email.' },
-      { q: 'Как удалить аккаунт?', a: 'Напишите нам на support@carunity.eu с темой «Удаление аккаунта» — мы обработаем запрос в течение 5 рабочих дней.' }],
+      { q: 'Как удалить аккаунт?', a: 'Напишите нам на support@carunity.eu с темой «Удаление аккаунта». Мы обработаем запрос в течение 5 рабочих дней.' }],
 
       dealers: [
       { q: 'Какие преимущества у дилерского аккаунта?', a: 'Дилеры получают расширенную аналитику, управление объявлениями, приоритетный показ и CRM-инструменты.' },
-      { q: 'Какие тарифы для дилеров?', a: 'Мы предлагаем три тарифа: Starter, Pro и Premium. Подробности — на странице тарифов для дилеров. Также мы можем подобрать индивидуальное предложение — свяжитесь с нами.' },
+      { q: 'Какие тарифы для дилеров?', a: 'Мы предлагаем три тарифа: Starter, Pro и Premium. Подробности: на странице тарифов для дилеров. Также мы можем подобрать индивидуальное предложение. Свяжитесь с нами.' },
       { q: 'Как продвигать объявления?', a: 'В разделе «Реклама» доступны платные инструменты: выделение в каталоге, приоритетный показ и баннерная реклама.' },
-      { q: 'В каких странах работает CarUnity?', a: 'Платформа охватывает Литву, Латвию и Эстонию — единый маркетплейс для всего балтийского региона.' }],
+      { q: 'В каких странах работает CarUnity?', a: 'Платформа охватывает Литву, Латвию и Эстонию. Единый маркетплейс для всего балтийского региона.' }],
 
       safety: [
       { q: 'Как убедиться в надёжности продавца?', a: 'Обращайте внимание на отзывы, рейтинг и значок верификации продавца. Дилеры проходят дополнительную проверку.' },
@@ -85,7 +85,7 @@ const CONTENT = {
       { q: 'Как безопасно передать деньги?', a: 'Рекомендуем встречаться лично, осматривать автомобиль и использовать банковский перевод. Никогда не переводите деньги без осмотра.' }],
 
       payments: [
-      { q: 'Сколько стоят размещения?', a: 'Базовое размещение: 1 объявление на 30 дней — 9.99€. Дополнительную информацию о тарифах и продвижении вы можете найти на сайте в разделе «Тарифы».' },
+      { q: 'Сколько стоят размещения?', a: 'Размещение объявления на 30 дней стоит 4.99€, на 90 дней 9.99€. Дополнительную информацию о тарифах и продвижении вы можете найти на сайте в разделе «Тарифы».' },
       { q: 'Можно ли получить возврат?', a: 'Возврат возможен в случае технической ошибки платформы, повторного списания платежа либо если оплаченная услуга фактически не была активирована. После активации объявления возврат не осуществляется.' },
       { q: 'Какие способы оплаты доступны?', a: 'Мы принимаем Apple Pay, Google Pay, Visa, Mastercard, а также банковские переводы для корпоративных клиентов.' }]
 
@@ -97,9 +97,9 @@ const CONTENT = {
     search_placeholder: 'Search questions...',
     search_results: 'Search results',
     not_found: 'Nothing found. Try a different query.',
-    ai_fallback: 'No ready answer found — the AI answers',
+    ai_fallback: 'No ready answer found. The AI answers',
     contact_title: "Didn't find an answer?",
-    contact_subtitle: 'Contact our support team — we are happy to help!',
+    contact_subtitle: 'Contact our support team. We are happy to help!',
     chat_label: 'Live Chat',
     chat_hours: 'Mon–Fri, 9:00–18:00',
     categories: {
@@ -112,14 +112,14 @@ const CONTENT = {
     },
     faq: {
       buying: [
-      { q: 'How do I find the right car?', a: 'Use the catalog filters — make, model, price, year, fuel type and other parameters will help narrow down your search.' },
+      { q: 'How do I find the right car?', a: 'Use the catalog filters. Make, model, price, year, fuel type and other parameters will help narrow down your search.' },
       { q: 'How do I contact a seller?', a: 'On the listing page, click "Message" or "Call". All conversations are stored in the "Messages" section of your account.' },
-      { q: 'How do I save a listing?', a: 'Click the heart icon on the card or listing page — the car will be added to "Favorites".' },
+      { q: 'How do I save a listing?', a: 'Click the heart icon on the card or listing page. The car will be added to "Favorites".' },
       { q: 'How do I check a car\'s history?', a: 'Service history is available on the listing page if provided by the seller. We also recommend requesting a VIN check.' }],
 
       selling: [
       { q: 'How do I post a listing?', a: 'Click "Post a listing", choose the vehicle type, fill in the form and upload photos. The listing appears in the catalog right after you publish it.', link: ['"Post a listing"', '/CreateListing'] },
-      { q: 'How much does listing cost?', a: 'Basic listing: 1 ad for 30 days — 9.99€. You can find more information about pricing on the website under "Pricing".' },
+      { q: 'How much does listing cost?', a: 'A listing costs 4.99€ for 30 days or 9.99€ for 90 days. You can find more information about pricing on the website under "Pricing".' },
       { q: 'How do I edit my listing?', a: 'Go to "My Listings" in your dashboard and click "Edit" next to the desired listing.' },
       { q: 'How do I mark a car as sold?', a: 'In your dashboard, open the listing and click "Mark as Sold".' }],
 
@@ -127,13 +127,13 @@ const CONTENT = {
       { q: 'How do I register?', a: 'Click "Sign In" in the top right corner and follow the instructions. Register with email or a Google account.' },
       { q: 'How do I update my profile?', a: 'Go to Settings → Profile and update the required information.' },
       { q: 'How do I reset my password?', a: 'On the login page, click "Forgot password?" and follow the instructions sent to your email.' },
-      { q: 'How do I delete my account?', a: 'Email us at support@carunity.eu with the subject "Account deletion" — we will process your request within 5 business days.' }],
+      { q: 'How do I delete my account?', a: 'Email us at support@carunity.eu with the subject "Account deletion": we will process your request within 5 business days.' }],
 
       dealers: [
       { q: 'What are the benefits of a dealer account?', a: 'Dealers get advanced analytics, listing management, priority display and CRM tools.' },
-      { q: 'What plans are available for dealers?', a: 'We offer three plans: Starter, Pro and Premium. Details are on the dealer pricing page. We can also provide a custom offer — contact us.' },
+      { q: 'What plans are available for dealers?', a: 'We offer three plans: Starter, Pro and Premium. Details are on the dealer pricing page. We can also provide a custom offer. Contact us.' },
       { q: 'How do I promote my listings?', a: 'In the Advertising section, paid tools are available: catalog highlighting, priority display and banner ads.' },
-      { q: 'Which countries does CarUnity operate in?', a: 'The platform covers Lithuania, Latvia and Estonia — a single marketplace for the entire Baltic region.' }],
+      { q: 'Which countries does CarUnity operate in?', a: 'The platform covers Lithuania, Latvia and Estonia. A single marketplace for the entire Baltic region.' }],
 
       safety: [
       { q: 'How do I verify a seller?', a: 'Check reviews, ratings and the verified badge. Dealers go through additional verification.' },
@@ -141,7 +141,7 @@ const CONTENT = {
       { q: 'How do I transfer money safely?', a: 'We recommend meeting in person, inspecting the car and using bank transfer. Never send money without inspection.' }],
 
       payments: [
-      { q: 'How much does listing cost?', a: 'Basic listing: 1 ad for 30 days — 9.99€. You can find more information about pricing on the website under "Pricing".' },
+      { q: 'How much does listing cost?', a: 'A listing costs 4.99€ for 30 days or 9.99€ for 90 days. You can find more information about pricing on the website under "Pricing".' },
       { q: 'Can I get a refund?', a: 'Refunds are only possible in case of a platform technical error, duplicate charge, or if the paid service was not activated. After a listing is activated, no refund is issued.' },
       { q: 'What payment methods are available?', a: 'We accept Apple Pay, Google Pay, Visa, Mastercard and bank transfers for corporate clients.' }]
 
@@ -153,9 +153,9 @@ const CONTENT = {
     search_placeholder: 'Otsi küsimusi...',
     search_results: 'Otsingutulemused',
     not_found: 'Midagi ei leitud. Proovi teist päringut.',
-    ai_fallback: 'Valmis vastust ei leitud — vastab AI',
+    ai_fallback: 'Valmis vastust ei leitud. Vastab AI',
     contact_title: 'Ei leidnud vastust?',
-    contact_subtitle: 'Võta ühendust meie tugimeeskonnaga — aitame meeleldi!',
+    contact_subtitle: 'Võta ühendust meie tugimeeskonnaga. Aitame meeleldi!',
     chat_label: 'Live-vestlus',
     chat_hours: 'E–R, 9:00–18:00',
     categories: {
@@ -168,14 +168,14 @@ const CONTENT = {
     },
     faq: {
       buying: [
-      { q: 'Kuidas leida sobiv auto?', a: 'Kasuta kataloogi filtreid — mark, mudel, hind, aasta, kütuse tüüp aitavad otsingut kitsendada.' },
+      { q: 'Kuidas leida sobiv auto?', a: 'Kasuta kataloogi filtreid: mark, mudel, hind, aasta, kütuse tüüp aitavad otsingut kitsendada.' },
       { q: 'Kuidas müüjaga ühendust võtta?', a: 'Klõpsa kuulutuse lehel "Kirjuta" või "Helista". Kõik vestlused salvestatakse konto jaotises "Sõnumid".' },
-      { q: 'Kuidas kuulutust salvestada?', a: 'Klõpsa südame ikoonil — auto lisatakse "Lemmikutesse".' },
+      { q: 'Kuidas kuulutust salvestada?', a: 'Klõpsa südame ikoonil: auto lisatakse "Lemmikutesse".' },
       { q: 'Kuidas kontrollida auto ajalugu?', a: 'Kuulutuse lehel on hooldusajalugu saadaval, kui müüja selle on lisanud. Soovitame ka VIN-kontrolli.' }],
 
       selling: [
       { q: 'Kuidas kuulutust lisada?', a: 'Klõpsa "Lisa kuulutus", vali sõiduki tüüp, täida vorm ja laadi üles fotod. Kuulutus ilmub kataloogi kohe pärast avaldamist.', link: ['"Lisa kuulutus"', '/CreateListing'] },
-      { q: 'Kui palju maksab kuulutus?', a: 'Põhikuulutus: 1 kuulutus 30 päevaks — 9.99€. Lisateavet hindade kohta leiad veebisaidilt jaotisest "Hinnakirjad".' },
+      { q: 'Kui palju maksab kuulutus?', a: 'Kuulutus maksab 30 päevaks 4.99€ ja 90 päevaks 9.99€. Lisateavet hindade kohta leiad veebisaidilt jaotisest "Hinnakirjad".' },
       { q: 'Kuidas kuulutust muuta?', a: 'Mine "Minu kuulutused" ja klõpsa "Muuda".' },
       { q: 'Kuidas märkida auto müüduks?', a: 'Ava kuulutus ja klõpsa "Märgi müüduks".' }],
 
@@ -183,13 +183,13 @@ const CONTENT = {
       { q: 'Kuidas registreeruda?', a: 'Klõpsa paremas ülanurgas "Logi sisse" ja järgi juhiseid. Kasuta e-posti või Google\'i kontot.' },
       { q: 'Kuidas profiili andmeid muuta?', a: 'Mine Seaded → Profiil ja uuenda vajalikud andmed.' },
       { q: 'Kuidas parooli taastada?', a: 'Klõpsa sisselogimislehel "Unustasid parooli?" ja järgi e-postile saadetud juhiseid.' },
-      { q: 'Kuidas kontot kustutada?', a: 'Saada e-kiri aadressile support@carunity.eu teemaga "Konto kustutamine" — käsitleme taotlust 5 tööpäeva jooksul.' }],
+      { q: 'Kuidas kontot kustutada?', a: 'Saada e-kiri aadressile support@carunity.eu teemaga "Konto kustutamine": käsitleme taotlust 5 tööpäeva jooksul.' }],
 
       dealers: [
       { q: 'Millised on edasimüüja konto eelised?', a: 'Edasimüüjad saavad täiustatud analüütika, kuulutuste halduse, prioriteetse kuvamise ja CRM-tööriistad.' },
       { q: 'Millised hinnaplaanid on edasimüüjatele?', a: 'Pakume kolme plaani: Starter, Pro ja Premium. Üksikasjad leiad edasimüüjate hinnalehelt. Saame pakkuda ka individuaalset pakkumist.' },
       { q: 'Kuidas kuulutusi reklaamida?', a: 'Reklaamijaotises on tasulised tööriistad: esiletõstmine kataloogis, prioriteetne kuvamine ja bännerreklaam.' },
-      { q: 'Millistel riikides CarUnity tegutseb?', a: 'Platvorm hõlmab Leedut, Lätit ja Eestit — ühtne turg kogu Balti regiooni jaoks.' }],
+      { q: 'Millistel riikides CarUnity tegutseb?', a: 'Platvorm hõlmab Leedut, Lätit ja Eestit. Ühtne turg kogu Balti regiooni jaoks.' }],
 
       safety: [
       { q: 'Kuidas veenduda müüja usaldusväärsuses?', a: 'Kontrolli arvustusi, reitingut ja kinnituse märki. Edasimüüjad läbivad lisakontrolli.' },
@@ -197,7 +197,7 @@ const CONTENT = {
       { q: 'Kuidas raha turvaliselt üle kanda?', a: 'Soovitame kohtuda isiklikult, autot üle vaadata ja kasutada pangaülekannet. Ära kunagi maksa ilma ülevaatuseta.' }],
 
       payments: [
-      { q: 'Kui palju maksab kuulutus?', a: 'Põhikuulutus: 1 kuulutus 30 päevaks — 9.99€. Lisateavet hindade kohta leiad veebisaidilt jaotisest "Hinnakirjad".' },
+      { q: 'Kui palju maksab kuulutus?', a: 'Kuulutus maksab 30 päevaks 4.99€ ja 90 päevaks 9.99€. Lisateavet hindade kohta leiad veebisaidilt jaotisest "Hinnakirjad".' },
       { q: 'Kas saan raha tagasi?', a: 'Tagasimaksed on võimalikud ainult platvormi tehnilise vea, topeltmakse või teenuse aktiveerimata jätmise korral. Pärast kuulutuse aktiveerimist tagasimakseid ei tehta.' },
       { q: 'Millised maksemeetodid on saadaval?', a: 'Aktsepteerime Apple Pay, Google Pay, Visa, Mastercard ja pangaülekandeid ettevõtetele.' }]
 
@@ -209,9 +209,9 @@ const CONTENT = {
     search_placeholder: 'Meklēt jautājumus...',
     search_results: 'Meklēšanas rezultāti',
     not_found: 'Nekas netika atrasts. Mēģiniet citu pieprasījumu.',
-    ai_fallback: 'Gatavas atbildes nav — atbild MI',
+    ai_fallback: 'Gatavas atbildes nav: atbild MI',
     contact_title: 'Neatradāt atbildi?',
-    contact_subtitle: 'Sazinieties ar mūsu atbalsta komandu — mēs ar prieku palīdzēsim!',
+    contact_subtitle: 'Sazinieties ar mūsu atbalsta komandu. Mēs ar prieku palīdzēsim!',
     chat_label: 'Tiešsaistes tērzēšana',
     chat_hours: 'P–Pk, 9:00–18:00',
     categories: {
@@ -224,14 +224,14 @@ const CONTENT = {
     },
     faq: {
       buying: [
-      { q: 'Kā atrast piemērotu automašīnu?', a: 'Izmantojiet kataloga filtrus — marka, modelis, cena, gads, degvielas veids palīdzēs sašaurināt meklēšanu.' },
+      { q: 'Kā atrast piemērotu automašīnu?', a: 'Izmantojiet kataloga filtrus: marka, modelis, cena, gads, degvielas veids palīdzēs sašaurināt meklēšanu.' },
       { q: 'Kā sazināties ar pārdevēju?', a: 'Sludinājuma lapā noklikšķiniet "Rakstīt" vai "Zvanīt". Visi sarakstes tiek saglabātas sadaļā "Ziņojumi".' },
-      { q: 'Kā saglabāt sludinājumu?', a: 'Noklikšķiniet uz sirds ikonas — automašīna tiks pievienota "Izlasē".' },
+      { q: 'Kā saglabāt sludinājumu?', a: 'Noklikšķiniet uz sirds ikonas. Automašīna tiks pievienota "Izlasē".' },
       { q: 'Kā pārbaudīt automašīnas vēsturi?', a: 'Apkopes vēsture ir pieejama sludinājuma lapā, ja pārdevējs to ir norādījis. Iesakām arī VIN pārbaudi.' }],
 
       selling: [
       { q: 'Kā ievietot sludinājumu?', a: 'Noklikšķiniet "Ievietot sludinājumu", izvēlieties transportlīdzekļa veidu, aizpildiet veidlapu un augšupielādējiet fotoattēlus.', link: ['"Ievietot sludinājumu"', '/CreateListing'] },
-      { q: 'Cik maksā sludinājums?', a: 'Pamata izvietojums: 1 sludinājums uz 30 dienām — 9.99€. Papildinformāciju par tarifiem varat atrast vietnē sadaļā "Tarifi".' },
+      { q: 'Cik maksā sludinājums?', a: 'Sludinājums uz 30 dienām maksā 4.99€, uz 90 dienām 9.99€. Papildinformāciju par tarifiem varat atrast vietnē sadaļā "Tarifi".' },
       { q: 'Kā rediģēt sludinājumu?', a: 'Dodieties uz "Mani sludinājumi" un noklikšķiniet "Rediģēt".' },
       { q: 'Kā atzīmēt automašīnu kā pārdotu?', a: 'Atveriet sludinājumu un noklikšķiniet "Atzīmēt kā pārdotu".' }],
 
@@ -239,13 +239,13 @@ const CONTENT = {
       { q: 'Kā reģistrēties?', a: 'Noklikšķiniet "Ieiet" augšējā labajā stūrī un sekojiet norādījumiem. Reģistrējieties ar e-pastu vai Google kontu.' },
       { q: 'Kā atjaunināt profila datus?', a: 'Dodieties uz Iestatījumi → Profils un atjauniniet nepieciešamos datus.' },
       { q: 'Kā atjaunot paroli?', a: 'Pieteikšanās lapā noklikšķiniet "Aizmirsāt paroli?" un sekojiet e-pastā sūtītajiem norādījumiem.' },
-      { q: 'Kā dzēst kontu?', a: 'Rakstiet mums uz support@carunity.eu ar tēmu "Konta dzēšana" — izskatīsim pieprasījumu 5 darba dienu laikā.' }],
+      { q: 'Kā dzēst kontu?', a: 'Rakstiet mums uz support@carunity.eu ar tēmu "Konta dzēšana": izskatīsim pieprasījumu 5 darba dienu laikā.' }],
 
       dealers: [
       { q: 'Kādas ir dīlera konta priekšrocības?', a: 'Dīleri saņem uzlabotu analītiku, sludinājumu pārvaldību, prioritāru attēlošanu un CRM rīkus.' },
-      { q: 'Kādi tarifi ir pieejami dīleriem?', a: 'Mēs piedāvājam trīs tarifus: Starter, Pro un Premium. Sīkāk — dīleru cenu lapā. Varam arī sagatavot individuālu piedāvājumu.' },
+      { q: 'Kādi tarifi ir pieejami dīleriem?', a: 'Mēs piedāvājam trīs tarifus: Starter, Pro un Premium. Sīkāk: dīleru cenu lapā. Varam arī sagatavot individuālu piedāvājumu.' },
       { q: 'Kā reklamēt sludinājumus?', a: 'Reklāmas sadaļā pieejami maksas rīki: izcelšana katalogā, prioritāra attēlošana un banneru reklāma.' },
-      { q: 'Kurās valstīs darbojas CarUnity?', a: 'Platforma aptver Lietuvu, Latviju un Igauniju — vienots tirgus visam Baltijas reģionam.' }],
+      { q: 'Kurās valstīs darbojas CarUnity?', a: 'Platforma aptver Lietuvu, Latviju un Igauniju. Vienots tirgus visam Baltijas reģionam.' }],
 
       safety: [
       { q: 'Kā pārliecināties par pārdevēja uzticamību?', a: 'Pievērsiet uzmanību atsauksmēm, reitingam un verifikācijas zīmei. Dīleri iziet papildu pārbaudi.' },
@@ -253,7 +253,7 @@ const CONTENT = {
       { q: 'Kā droši pārskaitīt naudu?', a: 'Iesakām tikties klātienē, apskatīt automašīnu un izmantot bankas pārskaitījumu. Nekad nemaksājiet bez apskates.' }],
 
       payments: [
-      { q: 'Cik maksā sludinājums?', a: 'Pamata izvietojums: 1 sludinājums uz 30 dienām — 9.99€. Papildinformāciju par tarifiem varat atrast vietnē sadaļā "Tarifi".' },
+      { q: 'Cik maksā sludinājums?', a: 'Sludinājums uz 30 dienām maksā 4.99€, uz 90 dienām 9.99€. Papildinformāciju par tarifiem varat atrast vietnē sadaļā "Tarifi".' },
       { q: 'Vai var saņemt atmaksu?', a: 'Atmaksa iespējama tikai platformas tehniskas kļūdas, dubultas iekasēšanas vai pakalpojuma neaktivizēšanas gadījumā. Pēc sludinājuma aktivizēšanas atmaksa netiek veikta.' },
       { q: 'Kādi maksājumu veidi ir pieejami?', a: 'Pieņemam Apple Pay, Google Pay, Visa, Mastercard un bankas pārskaitījumus korporatīvajiem klientiem.' }]
 
@@ -265,9 +265,9 @@ const CONTENT = {
     search_placeholder: 'Ieškoti klausimų...',
     search_results: 'Paieškos rezultatai',
     not_found: 'Nieko nerasta. Pabandykite kitą užklausą.',
-    ai_fallback: 'Paruošto atsakymo nėra — atsako DI',
+    ai_fallback: 'Paruošto atsakymo nėra: atsako DI',
     contact_title: 'Neradote atsakymo?',
-    contact_subtitle: 'Susisiekite su mūsų palaikymo komanda — mielai padėsime!',
+    contact_subtitle: 'Susisiekite su mūsų palaikymo komanda. Mielai padėsime!',
     chat_label: 'Tiesioginė pagalba',
     chat_hours: 'Pr–Pt, 9:00–18:00',
     categories: {
@@ -280,14 +280,14 @@ const CONTENT = {
     },
     faq: {
       buying: [
-      { q: 'Kaip rasti tinkamą automobilį?', a: 'Naudokite katalogo filtrus — markė, modelis, kaina, metai, kuro tipas padės susiaurinti paiešką.' },
+      { q: 'Kaip rasti tinkamą automobilį?', a: 'Naudokite katalogo filtrus: markė, modelis, kaina, metai, kuro tipas padės susiaurinti paiešką.' },
       { q: 'Kaip susisiekti su pardavėju?', a: 'Skelbimo puslapyje paspauskite "Rašyti" arba "Skambinti". Visi pokalbiai saugomi skyriuje "Žinutės".' },
-      { q: 'Kaip išsaugoti skelbimą?', a: 'Paspauskite širdies piktogramą — automobilis bus pridėtas prie "Mėgstamiausiųjų".' },
+      { q: 'Kaip išsaugoti skelbimą?', a: 'Paspauskite širdies piktogramą: automobilis bus pridėtas prie "Mėgstamiausiųjų".' },
       { q: 'Kaip patikrinti automobilio istoriją?', a: 'Techninės priežiūros istorija prieinama skelbimo puslapyje, jei pardavėjas ją nurodė. Rekomenduojame ir VIN patikrinimą.' }],
 
       selling: [
       { q: 'Kaip įdėti skelbimą?', a: 'Paspauskite "Įdėti skelbimą", pasirinkite transporto priemonės tipą, užpildykite formą ir įkelkite nuotraukas.', link: ['"Įdėti skelbimą"', '/CreateListing'] },
-      { q: 'Kiek kainuoja skelbimas?', a: 'Pagrindinis patalpinimas: 1 skelbimas 30 dienų — 9.99€. Daugiau informacijos apie tarifus rasite svetainėje skyriuje "Tarifai".' },
+      { q: 'Kiek kainuoja skelbimas?', a: 'Skelbimas 30 dienų kainuoja 4.99€, 90 dienų 9.99€. Daugiau informacijos apie tarifus rasite svetainėje skyriuje "Tarifai".' },
       { q: 'Kaip redaguoti skelbimą?', a: 'Eikite į "Mano skelbimai" ir paspauskite "Redaguoti".' },
       { q: 'Kaip pažymėti automobilį kaip parduotą?', a: 'Atidarykite skelbimą ir paspauskite "Pažymėti kaip parduotą".' }],
 
@@ -295,13 +295,13 @@ const CONTENT = {
       { q: 'Kaip užsiregistruoti?', a: 'Paspauskite "Prisijungti" viršutiniame dešiniajame kampe ir vykdykite instrukcijas. Registruokitės el. paštu arba Google paskyra.' },
       { q: 'Kaip atnaujinti profilio duomenis?', a: 'Eikite į Nustatymai → Profilis ir atnaujinkite reikiamus duomenis.' },
       { q: 'Kaip atkurti slaptažodį?', a: 'Prisijungimo puslapyje paspauskite "Pamiršote slaptažodį?" ir vykdykite el. paštu atsiųstas instrukcijas.' },
-      { q: 'Kaip ištrinti paskyrą?', a: 'Parašykite mums support@carunity.eu tema "Paskyros ištrynimas" — apdorosime užklausą per 5 darbo dienas.' }],
+      { q: 'Kaip ištrinti paskyrą?', a: 'Parašykite mums support@carunity.eu tema "Paskyros ištrynimas": apdorosime užklausą per 5 darbo dienas.' }],
 
       dealers: [
       { q: 'Kokie yra pardavėjo paskyros privalumai?', a: 'Pardavėjai gauna išplėstinę analitiką, skelbimų valdymą, prioritetinį rodymą ir CRM įrankius.' },
-      { q: 'Kokie tarifai prieinami pardavėjams?', a: 'Siūlome tris planus: Starter, Pro ir Premium. Išsamiau — pardavėjų kainų puslapyje. Galime paruošti ir individualų pasiūlymą.' },
+      { q: 'Kokie tarifai prieinami pardavėjams?', a: 'Siūlome tris planus: Starter, Pro ir Premium. Išsamiau: pardavėjų kainų puslapyje. Galime paruošti ir individualų pasiūlymą.' },
       { q: 'Kaip reklamuoti skelbimus?', a: 'Reklamos skyriuje prieinami mokami įrankiai: išryškinimas kataloge, prioritetinis rodymas ir reklamjuostės reklama.' },
-      { q: 'Kuriose šalyse veikia CarUnity?', a: 'Platforma apima Lietuvą, Latviją ir Estiją — viena rinka visam Baltijos regionui.' }],
+      { q: 'Kuriose šalyse veikia CarUnity?', a: 'Platforma apima Lietuvą, Latviją ir Estiją. Viena rinka visam Baltijos regionui.' }],
 
       safety: [
       { q: 'Kaip įsitikinti pardavėjo patikimumu?', a: 'Atkreipkite dėmesį į atsiliepimus, įvertinimą ir patvirtinimo ženklelį. Pardavėjai praeina papildomą patikrinimą.' },
@@ -309,7 +309,7 @@ const CONTENT = {
       { q: 'Kaip saugiai pervesti pinigus?', a: 'Rekomenduojame susitikti asmeniškai, apžiūrėti automobilį ir naudoti banko pavedimą. Niekada nemokėkite be apžiūros.' }],
 
       payments: [
-      { q: 'Kiek kainuoja skelbimas?', a: 'Pagrindinis patalpinimas: 1 skelbimas 30 dienų — 9.99€. Daugiau informacijos apie tarifus rasite svetainėje skyriuje "Tarifai".' },
+      { q: 'Kiek kainuoja skelbimas?', a: 'Skelbimas 30 dienų kainuoja 4.99€, 90 dienų 9.99€. Daugiau informacijos apie tarifus rasite svetainėje skyriuje "Tarifai".' },
       { q: 'Ar galima gauti pinigų grąžinimą?', a: 'Grąžinimas galimas tik platformos techninės klaidos, dvigubo nuskaitymo arba paslaugos neaktyvavimo atveju. Aktyvavus skelbimą, pinigai negrąžinami.' },
       { q: 'Kokie mokėjimo būdai prieinami?', a: 'Priimame Apple Pay, Google Pay, Visa, Mastercard ir banko pavedimus verslo klientams.' }]
 

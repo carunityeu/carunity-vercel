@@ -98,7 +98,7 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
         <p className="text-xs text-ink-3 leading-relaxed">
           {t('meta_ads.section_desc', 'Мы настроим и запустим рекламу вашего автомобиля в Facebook и Instagram. Рекламу увидят тысячи потенциальных покупателей в Балтии.')}
         </p>
-        <p className="mt-1 text-[11px] text-ink-3">{t('meta_ads.forecast_note', 'Охват — прогноз: фактическое число показов зависит от аукциона Meta.')}</p>
+        <p className="mt-1 text-[11px] text-ink-3">{t('meta_ads.forecast_note', 'Охват: прогноз: фактическое число показов зависит от аукциона Meta.')}</p>
       </div>
 
       {/* Package cards */}
@@ -186,7 +186,7 @@ export default function MetaAdsTab({ car, sellerEmail, dealerId, onClose, onSucc
         </Button>
         <p className="text-[11px] text-ink-3 text-center flex items-center justify-center gap-1.5">
           <Check className="w-3 h-3 text-emerald-500/60" />
-          {t('meta_ads.fulfillment_hint', 'Платформенное продвижение активируется сразу, реклама в Meta — в течение 24 часов')}
+          {t('meta_ads.fulfillment_hint', 'Платформенное продвижение активируется сразу, реклама в Meta. В течение 24 часов')}
         </p>
       </div>
     </div>

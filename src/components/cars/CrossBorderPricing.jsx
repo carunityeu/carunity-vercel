@@ -36,7 +36,7 @@ export default function CrossBorderPricing({ car }) {
       <CollapsibleCard title={<>{t('pricing.cross_border_title', 'Цены по странам')}<span className="country-market">{l[0]}</span><ApproxTag className="ml-2 align-middle" /></>}>
         <div className="country-verdict">
           <div className="country-score"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" strokeDasharray={`${score * 1.57} 157`} /></svg>{score}</div>
-          <div><h3>{l[difference > 5 ? 3 : difference < -5 ? 2 : 1]}</h3><p>{l[4]} — <b>{format(average)}</b>. {l[difference >= 0 ? 5 : 6]} {l[7]} <b>{Math.abs(difference).toLocaleString(i18n.language, { maximumFractionDigits: 1 })}%</b>.</p></div>
+          <div><h3>{l[difference > 5 ? 3 : difference < -5 ? 2 : 1]}</h3><p>{l[4]}: <b>{format(average)}</b>. {l[difference >= 0 ? 5 : 6]} {l[7]} <b>{Math.abs(difference).toLocaleString(i18n.language, { maximumFractionDigits: 1 })}%</b>.</p></div>
         </div>
         <CountryPriceScale prices={prices} price={price} format={format} labels={l} />
         <div className="country-price-grid">{prices.map(p => {

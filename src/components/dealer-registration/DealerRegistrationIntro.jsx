@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 
 const ILLUSTRATIONS = [
   'https://base44.app/api/apps/6973f00466c3a37f3d8e7e53/files/mp/public/6973f00466c3a37f3d8e7e53/e2adfe174_applyfirst.png',
@@ -23,6 +22,6 @@ export default function DealerRegistrationIntro({ t, onStart }) {
       </div>
     </section>)}
 
-    <div className="flex justify-center pt-4"><button type="button" onClick={onStart} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground sm:w-auto">{t('start')}<ArrowRight className="h-4 w-4" /></button></div>
+    <div className="flex justify-center pt-4"><button type="button" onClick={onStart} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground sm:w-auto">{t('start')}</button></div>
   </div>;
 }

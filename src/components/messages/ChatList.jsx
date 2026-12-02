@@ -87,7 +87,7 @@ export default function ChatList({
             <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-raised"><MessageSquare className="h-6 w-6 text-ink-3" /></span>
             {totalChats === 0 ? <>
               <p className="font-semibold text-ink">{t('messages.no_chats')}</p>
-              <p className="mt-1 text-sm text-ink-3">{t('messages.no_chats_hint', 'Напишите продавцу на странице объявления — переписка появится здесь.')}</p>
+              <p className="mt-1 text-sm text-ink-3">{t('messages.no_chats_hint', 'Напишите продавцу на странице объявления. Переписка появится здесь.')}</p>
               <Link to="/Catalog" className="mt-4 inline-flex h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover">{t('messages.to_catalog', 'Перейти в каталог')}</Link>
             </> : <p className="text-sm text-ink-3">{t('messages.no_results', 'Ничего не найдено')}</p>}
           </div>
