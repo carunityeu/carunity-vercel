@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import {
   ensureUserReferralCode,
@@ -138,7 +137,6 @@ export default function Referral() {
           animate={{ opacity: 1, y: 0 }}
           className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900/40 via-slate-900 to-slate-900 border border-emerald-800/30 p-6 sm:p-8"
         >
-          <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl" />
           <div className="relative">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="w-5 h-5 text-brand-text" />

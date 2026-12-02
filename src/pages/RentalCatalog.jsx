@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 import { entities } from '@/api/entities';
 import { Button } from '@/components/ui/button';
@@ -12,12 +10,11 @@ import {
 } from '@/components/ui/select';
 import {
   Car, Shield, Clock, CreditCard, MapPin, Fuel, Users,
-  Phone, ArrowRight, Loader2, Search, CheckCircle, ChevronLeft
+  Phone, ArrowRight, Loader2, Search, ChevronLeft
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 
 const categoryLabels = {
   economy: 'Эконом',
@@ -74,7 +71,6 @@ export default function RentalCatalog() {
       {/* Hero */}
       <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500 rounded-full blur-3xl" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
           <button

@@ -248,6 +248,7 @@ export const DEC1_TEXTS = {
 
 // December 2: vehicle picker, price hint, listing reports, seller block, subscription, consents
 export const DEC2_TEXTS = {
+  'car.price_rating.no_data': ['Нет данных', 'No data', 'Andmed puuduvad', 'Nav datu', 'Nėra duomenų'],
   'listing.soon': ['Скоро', 'Soon', 'Peagi', 'Drīzumā', 'Netrukus'],
   'car.price_rating.disclaimer': ['Оценка по похожим объявлениям, не гарантия', 'Estimate based on similar listings, not a guarantee', 'Hinnang sarnaste kuulutuste põhjal, mitte garantii', 'Novērtējums pēc līdzīgiem sludinājumiem, nav garantija', 'Įvertis pagal panašius skelbimus, ne garantija'],
   'priceRef.top_spot_caption': ['Top Spot — на главной странице', 'Top Spot — on the home page', 'Top Spot — avalehel', 'Top Spot — sākumlapā', 'Top Spot — pradžios puslapyje'],

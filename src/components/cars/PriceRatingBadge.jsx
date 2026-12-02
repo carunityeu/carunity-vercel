@@ -35,9 +35,20 @@ function RatingHint({ size }) {
 }
 
 // size 'lg': wider bars and a readable label (listing tiles on the home page)
-export default function PriceRatingBadge({ score, showLabel = true, className = '', size = 'sm' }) {
+// placeholder: listing tiles keep the row when there is no rating — empty bars and "No data"
+export default function PriceRatingBadge({ score, showLabel = true, className = '', size = 'sm', placeholder = false }) {
   const { t } = useTranslation();
-  if (!score || !LABEL_KEYS[score]) return null;
+  if (!score || !LABEL_KEYS[score]) {
+    if (!placeholder) return null;
+    return (
+      <div className={`flex flex-col items-start gap-1 flex-shrink-0 ${className}`}>
+        <div className="flex items-center gap-[3px]" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((i) => <span key={i} className={`${size === 'lg' ? 'h-1 w-3 sm:h-[5px] sm:w-[18px]' : 'h-[6px] w-2.5'} rounded-[2px] bg-ink-3/20`} />)}
+        </div>
+        {showLabel && <span className={`${size === 'lg' ? 'text-[11px] sm:text-sm' : 'text-[10px]'} leading-none text-ink-3`}>{t('car.price_rating.no_data', 'Нет данных')}</span>}
+      </div>
+    );
+  }
 
   return (
     <div className={`flex flex-col items-start gap-1 flex-shrink-0 ${className}`}>

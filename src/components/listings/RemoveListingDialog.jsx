@@ -14,7 +14,7 @@ import { CheckCircle2, XCircle, Clock, HelpCircle, Tag, Loader2 } from 'lucide-r
 import { cn } from '@/lib/utils';
 
 const REASONS = [
-  { id: 'sold', label: '🎉 Продал на платформе', icon: CheckCircle2, color: 'emerald', desc: 'Нашёл покупателя здесь' },
+  { id: 'sold', label: 'Продал на платформе', icon: CheckCircle2, color: 'emerald', desc: 'Нашёл покупателя здесь' },
   { id: 'sold_elsewhere', label: '🔄 Продал в другом месте', icon: XCircle, color: 'amber', desc: 'Продал через другой канал' },
   { id: 'not_selling', label: '⏸ Пока не продаю', icon: Clock, color: 'slate', desc: 'Решил пока не продавать' },
   { id: 'other', label: '💬 Другая причина', icon: HelpCircle, color: 'slate', desc: 'Иная причина' },

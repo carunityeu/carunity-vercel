@@ -105,7 +105,7 @@ export default function VehicleDetails() {
     setMessageSent(true);
     setShowContactForm(false);
     setMessage('');
-    toast.success(t('car.message_sent'), { icon: '✉️', duration: 5000, action: { label: t('messages.open_chat', 'Открыть чат'), onClick: () => navigate(`/Messages?chat=${chatId}`) } });
+    toast.success(t('car.message_sent'), { duration: 5000, action: { label: t('messages.open_chat', 'Открыть чат'), onClick: () => navigate(`/Messages?chat=${chatId}`) } });
   };
 
   const handleShare = async (platform) => {

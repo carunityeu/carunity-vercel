@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { Car as CarIcon } from 'lucide-react';
+import React, { useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { entities } from '@/api/entities';
 import { useQuery } from '@tanstack/react-query';
@@ -173,7 +174,7 @@ export default function ArticleDetail() {
                     {car.images?.[0] ? (
                       <img src={car.images[0]} alt={car.title} className="w-full h-full object-cover transition-transform duration-300" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-ink-2 text-2xl">🚗</div>
+                      <div className="w-full h-full flex items-center justify-center text-ink-3"><CarIcon className="h-8 w-8" /></div>
                     )}
                   </div>
                   <p className="font-bold text-slate-900 dark:text-white text-sm">{new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : lang).format(car.price)} €</p>

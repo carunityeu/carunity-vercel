@@ -200,8 +200,7 @@ export default function MobileMenu({ user, unreadMessages = 0, unreadNotificatio
                     <button key={l.code} type="button" role="radio" aria-checked={lang === l.code} onClick={() => i18n.changeLanguage(l.code)}
                       className={cn('flex h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold',
                         lang === l.code ? 'bg-brand text-white' : 'text-ink-2')}>
-                      <span className="text-base leading-none">{l.flag}</span>
-                      <span className="mt-0.5">{l.code.toUpperCase()}</span>
+                      {l.code.toUpperCase()}
                     </button>
                   ))}
                 </div>

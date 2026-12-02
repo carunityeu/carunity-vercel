@@ -80,7 +80,7 @@ export default function ExpiredSubscriptionDialog({ car, open, onClose, onMarkSo
               <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8 text-brand-text" />
               </div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Поздравляем! 🎉</h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Поздравляем!</h2>
               <p className="text-ink-3 dark:text-slate-400 mb-6">Объявление помечено как «Продано». Спасибо, что воспользовались CarUnity!</p>
               <Button onClick={onClose} className="w-full h-11 bg-emerald-500 hover:bg-emerald-600 text-white">
                 Отлично!
