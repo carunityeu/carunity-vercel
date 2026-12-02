@@ -15,11 +15,11 @@ import { hasEnergyValue } from '@/components/cars/TransmissionOrEnergy';
 
 // Pills sit on the page background, one tone lighter (the tile itself has no background)
 // Phones (two tiles per row): smaller pills that still read well; from sm: the regular size
-const PILL = 'inline-flex h-6 items-center gap-1 rounded-md bg-surface px-1.5 text-[11px] leading-none text-ink sm:h-8 sm:gap-1.5 sm:rounded-lg sm:px-2.5 sm:text-sm';
+const PILL = 'inline-flex h-[26px] items-center gap-1 rounded-md bg-surface px-[5px] text-[12.5px] leading-none text-ink sm:h-8 sm:gap-1.5 sm:rounded-lg sm:px-2.5 sm:text-sm';
 // Electric and hybrid icons: the site's bolt and plug, recolored #91BAFF (public/icons); ?v=2 skips the cached old colour
 const BOLT = '/icons/fuel-electric.png?v=2';
 const PLUG = '/icons/fuel-plug.png?v=2';
-const icon = (src, extra = 'invert') => <img src={src} alt="" className={cn('h-3 w-3 flex-shrink-0 sm:h-4 sm:w-4', extra)} />;
+const icon = (src, extra = 'invert') => <img src={src} alt="" className={cn('h-3.5 w-3.5 flex-shrink-0 sm:h-4 sm:w-4', extra)} />;
 // Photo buttons: shown on hover with a mouse, always visible on touch screens (design code §7)
 const ACTIONS = 'absolute right-2 top-2 z-10 flex gap-1 sm:right-2.5 sm:top-2.5 sm:gap-1.5 [@media(hover:hover)]:invisible [@media(hover:hover)]:group-hover:visible [@media(hover:hover)]:group-focus-within:visible';
 
@@ -102,7 +102,7 @@ export default function ListingTile({ car, rating, promotion, compact = false, h
         <PriceRatingBadge score={rating?.score} size="lg" />
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-2">
+      <div className="mt-2 flex flex-wrap gap-[3px] sm:mt-3 sm:gap-2">
         {car.fuel_type && (
           <span className={PILL}>
             {isElectricFuel(car.fuel_type) ? icon(BOLT, 'fuel-accent')
