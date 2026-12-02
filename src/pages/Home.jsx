@@ -22,7 +22,7 @@ import CaroBanner from '@/components/caro/CaroBanner';
 import { checkIfPremiumCar } from '@/utils/premiumCarMatcher';
 
 // Phones: one tile per row (the fact pills need the width); then 2 / 3 / 4 columns.
-const TILE_GRID = 'grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+const TILE_GRID = 'grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-4';
 const hasPhoto = (c) => typeof c.images?.[0] === 'string' && c.images[0].trim().startsWith('http');
 
 export default function Home() {

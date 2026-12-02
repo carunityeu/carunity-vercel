@@ -83,7 +83,7 @@ export default function CreateListing() {
   }, []);
 
   const updateForm = (field, value) => {
-    setForm(prev => ({ ...prev, [field]: value }));
+    setForm(prev => ({ ...prev, [field]: typeof value === 'function' ? value(prev[field]) : value }));
     if (errors[field]) setErrors(prev => ({ ...prev, [field]: null }));
   };
 

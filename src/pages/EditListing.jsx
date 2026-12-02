@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
 import { auth } from '@/api/auth';
 import { entities } from '@/api/entities';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
 import {
   Select,
   SelectContent,
@@ -22,14 +20,13 @@ import {
   Upload,
   X,
   Save,
-  Loader2,
-  Trash2
+  Loader2
 } from 'lucide-react';
 import LicensePlateInput from '@/components/cars/LicensePlateInput';
 import DescriptionTranslator from '@/components/listings/DescriptionTranslator';
 import FeaturesEditor from '@/components/listings/FeaturesEditor';
-import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { uploadFile } from '@/api/storage';
 
 const carBrands = [
   'Abarth', 'Acura', 'Aiways', 'Alfa Romeo', 'Alpine', 'Arcfox', 'Ariel',
@@ -170,17 +167,17 @@ export default function EditListing() {
 
     setIsUploading(true);
     
-    for (const file of files) {
-      const result = await base44.integrations.Core.UploadFile({ file });
-      if (result.file_url) {
-        setForm(prev => ({
-          ...prev,
-          images: [...prev.images, result.file_url]
-        }));
+    try {
+      for (const file of files) {
+        const result = await uploadFile({ file, folder: 'listings' });
+        if (result.file_url) setForm(prev => ({ ...prev, images: [...prev.images, result.file_url] }));
       }
+    } catch (err) {
+      toast.error(err?.message || 'Upload failed');
+    } finally {
+      setIsUploading(false);
+      e.target.value = '';
     }
-    
-    setIsUploading(false);
   };
 
   const removeImage = (index) => {

@@ -67,6 +67,10 @@
 .pr-reverse .pr-monitor { order:2; }
 .pr-monitor { min-width:0; width:100%; max-width:380px; margin:auto; overflow:hidden; border-radius:12px; }
 .pr-monitor img { width:100%; height:auto; display:block; }
+.pr-monitor-pair { display:grid; gap:12px; overflow:visible; }
+.pr-monitor-pair figure { margin:0; }
+.pr-monitor-pair img { border-radius:12px; }
+.pr-monitor-pair figcaption { margin-top:6px; font-size:12px; color:var(--pricing-muted, rgb(var(--cu-ink-3))); text-align:center; }
 .pr-promotion-copy { min-width:0; }
 .pr-purple-note { display:inline-block; max-width:100%; background:var(--pricing-purple-tint); color:var(--pricing-purple); border-radius:8px; padding:5px 10px; font-size:11px; line-height:1.5; overflow-wrap:break-word; }
 .pr-plan .pr-purple-note { margin:0 0 16px; font-size:11px; }

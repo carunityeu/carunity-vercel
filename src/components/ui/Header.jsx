@@ -88,7 +88,7 @@ export default function Header() {
   const hasUnread = unreadMessages.length > 0 || unreadNotifications.length > 0;
 
   return (
-    <header className="relative w-full border-b border-line bg-surface">
+    <header className="cu-forest dark relative w-full border-b border-line bg-surface">
       <Container className="flex items-center gap-3 sm:gap-5 lg:gap-8" style={{ height: 'var(--cu-header-row)' }}>
         <Link to="/" className="flex-shrink-0" aria-label="CarUnity">
           <img src={LOGO_URL} alt="CarUnity" className="cu-logo h-7 w-auto sm:h-8" />

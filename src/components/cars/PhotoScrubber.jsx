@@ -3,7 +3,6 @@ import { Car } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const MAX_TILE_PHOTOS = 5;
-const SWIPE_PX = 30;
 
 /** Up to five usable photo URLs of a listing (empty and non-http entries dropped). */
 export const tilePhotos = (car) =>
@@ -14,8 +13,8 @@ export const tilePhotos = (car) =>
 /**
  * Quick photo browsing on a listing tile.
  * Mouse: the photo is split into equal zones, moving across it shows the matching photo.
- * Touch: swipe left/right. All photos (max 5) are stacked and preloaded on first contact,
- * so switching is instant; segment bars show the position. Starts from the first photo
+ * Touch screens: no browsing, the first photo only (a tap opens the listing). Photos load on first
+ * hover, so switching is instant; segment bars show the position. Starts from the first photo
  * again when the pointer leaves or the listing changes.
  */
 export default function PhotoScrubber({ car, alt, className, children }) {
@@ -26,8 +25,6 @@ export default function PhotoScrubber({ car, alt, className, children }) {
   const [warm, setWarm] = useState(false);       // other photos may load now
   const [loaded, setLoaded] = useState({});      // photo index -> finished loading
   const lastShown = useRef(0);
-  const touch = useRef(null);
-  const swiped = useRef(false);
 
   useEffect(() => { setIndex(0); setWarm(false); setLoaded({}); setFailed([]); lastShown.current = 0; }, [car?.id]);
 
@@ -46,19 +43,6 @@ export default function PhotoScrubber({ car, alt, className, children }) {
     onPointerEnter: (e) => { if (e.pointerType === 'mouse') { setWarm(true); setActive(true); } },
     onPointerMove: (e) => { if (e.pointerType === 'mouse') { const z = zoneAt(e); if (z !== index) setIndex(z); } },
     onPointerLeave: (e) => { if (e.pointerType === 'mouse') { setActive(false); setIndex(0); } },
-    onTouchStart: (e) => { setWarm(true); setActive(true); swiped.current = false; touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; },
-    onTouchEnd: (e) => {
-      const start = touch.current;
-      touch.current = null;
-      if (!start) return;
-      const dx = e.changedTouches[0].clientX - start.x;
-      const dy = e.changedTouches[0].clientY - start.y;
-      if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy)) return; // a tap or a page scroll
-      swiped.current = true;
-      setIndex((i) => Math.min(Math.max(i + (dx < 0 ? 1 : -1), 0), photos.length - 1));
-    },
-    // A swipe must not open the listing
-    onClickCapture: (e) => { if (swiped.current) { e.preventDefault(); e.stopPropagation(); swiped.current = false; } },
   } : {};
 
   return (
@@ -81,10 +65,9 @@ export default function PhotoScrubber({ car, alt, className, children }) {
         <div className="absolute inset-0 flex items-center justify-center"><Car className="h-8 w-8 text-ink-3" /></div>
       )}
 
-      {/* Position bars: on hover with a mouse, always on touch screens */}
+      {/* Position bars: only while a mouse is over the photo (touch screens show the first photo, no swiping) */}
       {many && (
-        <div className={cn('pointer-events-none absolute inset-x-3 bottom-2.5 flex gap-1',
-          !active && '[@media(hover:hover)]:hidden')}>
+        <div className={cn('pointer-events-none absolute inset-x-3 bottom-2.5 flex gap-1', !active && 'hidden')}>
           {photos.map((_, i) => (
             <span key={i} className={cn('h-[3px] flex-1 rounded-full', i === index ? 'bg-white' : 'bg-white/40')} />
           ))}

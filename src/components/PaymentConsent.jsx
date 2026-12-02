@@ -14,8 +14,9 @@ export default function PaymentConsent({ checked, onChange, highlight = false, c
       highlight && !checked ? 'border-red-400/60 bg-red-500/10' : 'border-line bg-raised', className)}>
       <Checkbox checked={checked} onCheckedChange={(v) => onChange(v === true)} className="mt-0.5 shrink-0" />
       <span>
-        {t('payment.start_now_consent', 'Прошу начать оказание услуги сразу после оплаты. При отказе мне вернут стоимость неиспользованной части.')}{' '}
-        <a href="/Terms" target="_blank" rel="noreferrer" className="text-brand-text underline underline-offset-2">{t('footer.terms')}</a>
+        {t('payment.consent_before', 'Я принимаю')}{' '}
+        <a href="/Terms" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-brand-text underline underline-offset-2">{t('payment.consent_terms', 'Условия использования')}</a>{' '}
+        {t('payment.consent_after', 'и прошу начать оказание услуги сразу. Понимаю, что при отказе в течение 14 дней оплачу уже использованные дни, а после полного оказания услуги право на отказ утрачивается.')}
       </span>
     </label>
   );

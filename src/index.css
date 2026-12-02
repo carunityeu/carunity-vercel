@@ -8,19 +8,43 @@
    Channels only, so Tailwind opacity modifiers work: bg-surface/80.
    Light theme on :root, dark theme under .dark (lib/theme.js: device / light / dark). */
 :root {
-  --cu-page: 233 235 239;       /* #e9ebef page background (white cards stand out) */
-  --cu-surface: 255 255 255;    /* cards, panels, header */
-  --cu-raised: 237 239 243;     /* #edeff3 fields, chips, secondary buttons (outlined in light) */
-  --cu-edge: 192 198 208;       /* #c0c6d0 outline of fields and chips on light */
-  --cu-line: 207 212 220;       /* #cfd4dc borders and dividers */
-  --cu-ink: 11 18 32;           /* #0b1220 main text */
-  --cu-ink-2: 43 52 66;         /* #2b3442 secondary text */
-  --cu-ink-3: 85 93 107;        /* #555d6b hints, captions (6.4:1 on white) */
-  --cu-brand: 5 150 105;        /* #059669 buttons (white text stays readable) */
-  --cu-brand-hover: 4 120 87;   /* #047857 */
-  --cu-brand-text: 4 120 87;    /* #047857 green text and icons on light */
+  /* Light theme "Mint": sage page, soft mint cards (not white), forest-green header, footer and Caro */
+  --cu-page: 221 232 224;       /* #dde8e0 page background */
+  --cu-surface: 244 249 245;    /* #f4f9f5 cards, panels */
+  --cu-raised: 230 239 233;     /* #e6efe9 fields, chips, secondary buttons (outlined in light) */
+  --cu-edge: 168 192 177;       /* #a8c0b1 outline of fields and chips on light */
+  --cu-line: 196 214 202;       /* #c4d6ca borders and dividers */
+  --cu-ink: 10 31 22;           /* #0a1f16 main text */
+  --cu-ink-2: 36 60 48;         /* #243c30 secondary text */
+  --cu-ink-3: 72 97 84;         /* #486154 hints, captions */
+  --cu-brand: 6 122 85;         /* #067a55 buttons (white text stays readable) */
+  --cu-brand-hover: 5 98 69;    /* #056245 */
+  --cu-brand-text: 4 108 75;    /* #046c4b green text and icons on light */
   --cu-electric: 70 90 144;     /* #465a90 accent of electric-car listings */
   --cu-header-row: 56px;
+}
+/* Forest panels inside the light theme (header, footer): dark-green tokens; the element also
+   carries .dark so dark: variants apply. In the dark theme they look like the rest of the site. */
+:root:not(.dark) .cu-forest {
+  --cu-page: 9 45 33;
+  --cu-surface: 14 59 44;       /* #0e3b2c */
+  --cu-raised: 25 77 59;        /* #194d3b */
+  --cu-line: 31 84 65;
+  --cu-edge: 45 102 80;
+  --cu-ink: 244 249 245;
+  --cu-ink-2: 205 226 214;
+  --cu-ink-3: 160 192 175;
+  --cu-brand: 16 185 129;
+  --cu-brand-hover: 5 150 105;
+  --cu-brand-text: 110 231 183;
+  --background: 160 62% 14%;
+  --foreground: 135 33% 97%;
+  --popover: 160 62% 14%;
+  --popover-foreground: 135 33% 97%;
+  --border: 158 46% 22%;
+  --input: 158 46% 22%;
+  background-color: rgb(var(--cu-surface));
+  color: rgb(var(--cu-ink));
 }
 .dark {
   --cu-page: 16 16 20;          /* #101014 */
@@ -39,38 +63,38 @@
 
 @layer base {
   :root {
-    --background: 220 13% 92.5%;
-    --foreground: 221 39% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 221 39% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 11%;
-    --primary: 161 94% 30%;
+    --background: 137 22% 89%;
+    --foreground: 153 51% 8%;
+    --card: 133 38% 97%;
+    --card-foreground: 153 51% 8%;
+    --popover: 133 38% 97%;
+    --popover-foreground: 153 51% 8%;
+    --primary: 161 91% 25%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 218 13% 90%;
-    --secondary-foreground: 221 39% 11%;
-    --muted: 218 13% 90%;
-    --muted-foreground: 218 11% 38%;
-    --accent: 218 13% 90%;
-    --accent-foreground: 221 39% 11%;
+    --secondary: 140 22% 92%;
+    --secondary-foreground: 153 51% 8%;
+    --muted: 140 22% 92%;
+    --muted-foreground: 150 15% 33%;
+    --accent: 140 22% 92%;
+    --accent-foreground: 153 51% 8%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 216 15% 84%;
-    --input: 216 15% 84%;
-    --ring: 161 94% 30%;
+    --border: 140 19% 80%;
+    --input: 140 19% 80%;
+    --ring: 161 91% 25%;
     --chart-1: 160 84% 39%;
     --chart-2: 173 80% 40%;
     --chart-3: 199 89% 48%;
     --chart-4: 142 71% 45%;
     --chart-5: 38 92% 50%;
     --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 133 38% 97%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 216 15% 84%;
+    --sidebar-border: 140 19% 80%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -124,41 +148,41 @@
 }
 
 :root {
-  --caro-ink: #0b1220;
-  --caro-spark: #059669;
+  --caro-ink: #0a1f16;
+  --caro-spark: #067a55;
   --caro-badge: #d1fae5;
-  --caro-banner-start: #ecfdf5;
-  --caro-banner-end: #ccf3e1;
-  --caro-banner-ink: #064e3b;
-  --caro-action: #059669;
-  --listing-page: #e9ebef;
-  --listing-card: #ffffff;
-  --listing-option: #f3f4f6;
-  --listing-field: #e2e5ea;
-  --listing-border: #cfd4dc;
-  --listing-chip: #e2e5ea;
-  --listing-text: #0b1220;
-  --listing-muted: #555d6b;
-  --listing-primary: #059669;
-  --listing-check: #059669;
+  --caro-banner-start: #0e3b2c;
+  --caro-banner-end: #0a2c21;
+  --caro-banner-ink: #f4f9f5;
+  --caro-action: #10b981;
+  --listing-page: #dde8e0;
+  --listing-card: #f4f9f5;
+  --listing-option: #eaf2ec;
+  --listing-field: #e1ebe4;
+  --listing-border: #c4d6ca;
+  --listing-chip: #e1ebe4;
+  --listing-text: #0a1f16;
+  --listing-muted: #486154;
+  --listing-primary: #067a55;
+  --listing-check: #067a55;
   --listing-info: #e6ecfb;
   --listing-info-text: #27407a;
-  --pricing-accent: #047857;
+  --pricing-accent: #046c4b;
   --pricing-on-accent: #ffffff;
-  --pricing-tint: #e3f5ec;
+  --pricing-tint: #dcefe3;
   --pricing-cta: #d4efe1;
   --pricing-purple: #6d43c9;
   --pricing-purple-tint: #efe9fc;
   --pricing-warning: #9a6b06;
   --pricing-warning-tint: #fdf4dc;
-  --promo-page: #e9ebef;
-  --promo-panel: #ffffff;
-  --promo-option: #f3f4f6;
-  --promo-border: #cfd4dc;
-  --promo-green: #047857;
-  --promo-text: #0b1220;
-  --promo-muted: #555d6b;
-  --promo-thumb: #e2e5ea;
+  --promo-page: #dde8e0;
+  --promo-panel: #f4f9f5;
+  --promo-option: #eaf2ec;
+  --promo-border: #c4d6ca;
+  --promo-green: #046c4b;
+  --promo-text: #0a1f16;
+  --promo-muted: #486154;
+  --promo-thumb: #e1ebe4;
   --promo-warning: #9a6b06;
 }
 .dark {
@@ -250,7 +274,7 @@
 .skeleton-block {
   position: relative;
   overflow: hidden;
-  background-color: #e2e8f0;
+  background-color: #d6e3da;
 }
 
 .dark .skeleton-block {

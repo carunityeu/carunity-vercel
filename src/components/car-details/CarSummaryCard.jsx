@@ -1,5 +1,7 @@
 import React from 'react';
-import { Heart, Share2, Eye, Star } from 'lucide-react';
+import { Heart, Share2, Eye, Star, Building2, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -27,7 +29,8 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
   const fuel = car.fuel_type ? fuelChip(car.fuel_type, carIcons.fuel) : null;
   const hasDiscount = car.original_price && car.original_price > car.price;
   const date = car.month_of_manufacture ? `${String(car.month_of_manufacture).padStart(2, '0')}/${car.year}` : `${car.year}`;
-  const sellerName = car.seller_type === 'dealer' && dealer ? dealer.name : t('car.private_label', 'Частный продавец');
+  const isDealer = car.seller_type === 'dealer' && !!dealer;
+  const sellerName = isDealer ? dealer.name : t('car.private_label', 'Частный продавец');
   const stars = car.seller_type === 'dealer' && dealer?.rating ? Math.round(dealer.rating) : 0;
 
   if (readOnly) return (
@@ -80,7 +83,13 @@ export default function CarSummaryCard({ car, dealer, isOwner, isFavorite, onCon
 
       <div className="mt-5">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-sm font-semibold text-ink">{sellerName}</p>
+          <span className={cn('inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold', isDealer ? 'bg-brand/10 text-brand-text' : 'bg-raised text-ink-2')}>
+            {isDealer ? <Building2 className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />}
+            {isDealer ? t('seller.dealer_badge', 'Автосалон') : t('seller.private_badge', 'Частное лицо')}
+          </span>
+          {isDealer
+            ? <Link to={createPageUrl('DealerProfile') + `?id=${dealer.id}`} className="text-sm font-semibold text-ink hover:text-brand-text">{sellerName}</Link>
+            : <p className="text-sm font-semibold text-ink">{sellerName}</p>}
           {stars > 0 && (
             <span className="flex">{[1, 2, 3, 4, 5].map((i) => (
               <Star key={i} className={cn('h-3.5 w-3.5', i <= stars ? 'fill-amber-400 text-amber-400' : 'text-slate-600')} />

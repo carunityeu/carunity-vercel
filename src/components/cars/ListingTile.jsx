@@ -14,13 +14,14 @@ import PhotoScrubber from '@/components/cars/PhotoScrubber';
 import { hasEnergyValue } from '@/components/cars/TransmissionOrEnergy';
 
 // Pills sit on the page background, one tone lighter (the tile itself has no background)
-const PILL = 'inline-flex h-8 items-center gap-1.5 rounded-lg bg-surface px-2.5 text-sm text-ink';
+// Phones (two tiles per row): smaller pills that still read well; from sm: the regular size
+const PILL = 'inline-flex h-6 items-center gap-1 rounded-md bg-surface px-1.5 text-[11px] leading-none text-ink sm:h-8 sm:gap-1.5 sm:rounded-lg sm:px-2.5 sm:text-sm';
 // Electric and hybrid icons: the site's bolt and plug, recolored #91BAFF (public/icons); ?v=2 skips the cached old colour
 const BOLT = '/icons/fuel-electric.png?v=2';
 const PLUG = '/icons/fuel-plug.png?v=2';
-const icon = (src, extra = 'invert') => <img src={src} alt="" className={cn('h-4 w-4 flex-shrink-0', extra)} />;
+const icon = (src, extra = 'invert') => <img src={src} alt="" className={cn('h-3 w-3 flex-shrink-0 sm:h-4 sm:w-4', extra)} />;
 // Photo buttons: shown on hover with a mouse, always visible on touch screens (design code §7)
-const ACTIONS = 'absolute right-2.5 top-2.5 z-10 flex gap-1.5 [@media(hover:hover)]:invisible [@media(hover:hover)]:group-hover:visible [@media(hover:hover)]:group-focus-within:visible';
+const ACTIONS = 'absolute right-2 top-2 z-10 flex gap-1 sm:right-2.5 sm:top-2.5 sm:gap-1.5 [@media(hover:hover)]:invisible [@media(hover:hover)]:group-hover:visible [@media(hover:hover)]:group-focus-within:visible';
 
 /** Paid placement: a small crown (Top Spot) or rocket (Boost) on the photo; the name shows on hover / tap. */
 function PaidMark({ car, promotion }) {
@@ -47,8 +48,8 @@ function CompareButton({ car }) {
   return (
     <button type="button" aria-label={label} title={label} aria-pressed={on}
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); on ? removeCar(car.id) : addCar(car); }}
-      className={cn('flex h-9 w-9 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm', on ? 'text-emerald-300' : 'text-white')}>
-      <GitCompareArrows className="h-[18px] w-[18px]" />
+      className={cn('flex h-8 w-8 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm sm:h-9 sm:w-9', on ? 'text-emerald-300' : 'text-white')}>
+      <GitCompareArrows className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
     </button>
   );
 }
@@ -68,7 +69,7 @@ export default function ListingTile({ car, rating, promotion, compact = false, h
         <PhotoScrubber car={car} alt={`${car.brand} ${car.model}`} className="aspect-[4/3] rounded-xl">
           <div className={ACTIONS}>
             <CompareButton car={car} />
-            <FavoriteButton carId={car.id} className="static" />
+            <FavoriteButton carId={car.id} className="static h-8 w-8 sm:h-9 sm:w-9" />
           </div>
         </PhotoScrubber>
         <h3 className="mt-2.5 flex items-baseline gap-1.5 text-[15px] font-bold leading-tight text-ink" title={`${car.brand} ${car.model}`}>
@@ -86,22 +87,22 @@ export default function ListingTile({ car, rating, promotion, compact = false, h
         {!hidePaidMark && <PaidMark car={car} promotion={promotion} />}
         <div className={ACTIONS}>
           <CompareButton car={car} />
-          <FavoriteButton carId={car.id} className="static" />
+          <FavoriteButton carId={car.id} className="static h-8 w-8 sm:h-9 sm:w-9" />
         </div>
       </PhotoScrubber>
 
-      <h3 className="mt-3 flex items-baseline gap-2 text-lg font-bold leading-tight text-ink" title={`${car.brand} ${car.model}`}>
+      <h3 className="mt-2 flex items-baseline gap-1.5 text-[15px] font-bold leading-tight text-ink sm:mt-3 sm:gap-2 sm:text-lg" title={`${car.brand} ${car.model}`}>
         <span className="truncate">{car.brand} {car.model}</span>
-        {car.year && <span className="flex-shrink-0 text-sm font-medium text-ink-3">{car.year}</span>}
+        {car.year && <span className="flex-shrink-0 text-xs font-medium text-ink-3 sm:text-sm">{car.year}</span>}
       </h3>
-      {car.trim_level && <p className="mt-0.5 truncate text-sm text-ink-3">{car.trim_level}</p>}
+      {car.trim_level && <p className="mt-0.5 truncate text-xs text-ink-3 sm:text-sm">{car.trim_level}</p>}
 
-      <div className="mt-2 flex items-center gap-3">
-        <span className="whitespace-nowrap text-2xl font-bold leading-none text-ink">{formatPrice(car.price)}</span>
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:mt-2">
+        <span className="whitespace-nowrap text-lg font-bold leading-none text-ink sm:text-2xl">{formatPrice(car.price)}</span>
         <PriceRatingBadge score={rating?.score} size="lg" />
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-2">
         {car.fuel_type && (
           <span className={PILL}>
             {isElectricFuel(car.fuel_type) ? icon(BOLT, 'fuel-accent')
@@ -110,7 +111,7 @@ export default function ListingTile({ car, rating, promotion, compact = false, h
             {t('fuel_types.' + car.fuel_type, car.fuel_type)}
           </span>
         )}
-        {kw && <span className={PILL}>{icon(carIcons.speed)}{kw} {t('car.kw')} ({car.engine_power} {t('car.hp', 'л.с.')})</span>}
+        {kw && <span className={PILL}>{icon(carIcons.speed)}{kw} {t('car.kw')}<span className="hidden sm:inline">&nbsp;({car.engine_power} {t('car.hp', 'л.с.')})</span></span>}
         {/* Electric cars show consumption instead of the gearbox, in the same pill as the rest */}
         {hasEnergyValue(car)
           ? <span className={PILL}>{icon(PLUG, 'fuel-accent')}{car.energy_consumption} {t('car.kwh_100km', 'kWh/100 km')}</span>

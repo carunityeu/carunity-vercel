@@ -331,7 +331,7 @@ export default function CarDetails() {
 
             <CarTaxBlock />
 
-            {car.seller_type === 'dealer' && dealer && <SellerSection car={car} dealer={dealer} />}
+            <SellerSection car={car} dealer={car.seller_type === 'dealer' ? dealer : null} />
 
             <ServiceBook
               carId={carId}

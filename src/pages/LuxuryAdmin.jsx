@@ -1,10 +1,10 @@
 import { useState, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
 import { entities } from '@/api/entities';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Pencil, Trash2, Plus, Eye, EyeOff, Upload, Loader2, Type } from 'lucide-react';
+import { uploadFile } from '@/api/storage';
 
 const emptyCarForm = {
   brand: '', model: '', subtitle: '', condition: 'Brand new',
@@ -105,7 +105,7 @@ export default function LuxuryAdmin() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingBrand(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await uploadFile({ file });
     fb('image', file_url);
     setUploadingBrand(false);
   };
@@ -114,7 +114,7 @@ export default function LuxuryAdmin() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingBrandLogo(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await uploadFile({ file });
     fb('logo', file_url);
     setUploadingBrandLogo(false);
   };
@@ -123,7 +123,7 @@ export default function LuxuryAdmin() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingCar(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await uploadFile({ file });
     fc('image', file_url);
     setUploadingCar(false);
   };
@@ -132,7 +132,7 @@ export default function LuxuryAdmin() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingCarLogo(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await uploadFile({ file });
     fc('logo', file_url);
     setUploadingCarLogo(false);
   };

@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Image, Trash2, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { base44 } from '@/api/base44Client';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { EMPLOYEE_LANGUAGES, EMPLOYEE_LANGUAGE_LABELS, MAX_EMPLOYEE_LANGUAGES, employeeFlagUrl } from '@/lib/employeeLanguages';
 import { cn } from '@/lib/utils';
+import { uploadFile } from '@/api/storage';
 
 export default function DealerEmployeeCard({ employee, index, companyEmail, onChange, onRemove }) {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ export default function DealerEmployeeCard({ employee, index, companyEmail, onCh
     if (!file) return;
     setUploading(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      const { file_url } = await uploadFile({ file });
       onChange('photo', file_url);
     } finally {
       setUploading(false);

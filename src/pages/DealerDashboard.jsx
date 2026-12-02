@@ -21,6 +21,7 @@ import Listings from '@/components/dealer-panel/Listings';
 import Sourcing from '@/components/dealer-panel/Sourcing';
 import Analytics from '@/components/dealer-panel/Analytics';
 import SalonSettings from '@/components/dealer-panel/SalonSettings';
+import Subscription from '@/components/dealer-panel/Subscription';
 import { Notice } from '@/components/dealer-panel/ui';
 
 // Sections (?tab=...). Old links (?tab=fast-sale, get-offers, favorites) open "Sourcing".
@@ -30,6 +31,7 @@ const TABS = {
   leads: { key: 'dp.nav_leads', fallback: 'Лиды', hint: 'dp.hint_leads', hintFallback: 'Покупатели, которые проявили интерес к вашим машинам' },
   sourcing: { key: 'dp.nav_sourcing', fallback: 'Закупка', hint: 'dp.hint_sourcing', hintFallback: 'Пополнение склада: выкуп и комиссия' },
   analytics: { key: 'dp.nav_analytics', fallback: 'Аналитика', hint: 'dp.hint_analytics', hintFallback: 'Интерес покупателей и цены относительно рынка' },
+  subscription: { key: 'dp.nav_subscription', fallback: 'Подписка', hint: 'dp.hint_subscription', hintFallback: 'Тариф, дата следующего списания и автопродление' },
   profile: { key: 'dp.nav_salon', fallback: 'Салон', hint: 'dp.hint_salon', hintFallback: 'Данные салона, оформление и команда' },
 };
 const LEGACY = { 'fast-sale': ['sourcing', 'buy'], 'get-offers': ['sourcing', 'commission'], favorites: ['sourcing', 'saved'], import: ['cars'] };
@@ -162,6 +164,7 @@ export default function DealerDashboard() {
             : <Notice icon={Lock} action={<Link to={'/DealershipPricing'} className="font-semibold">{t('dp.plans', 'Тарифы')}</Link>}>{t('dp.leads_locked', 'Лиды доступны на тарифе Premium.')}</Notice>)}
           {tab === 'sourcing' && <Sourcing key={view} dealer={dealer} user={user} plan={plan} initialView={view} />}
           {tab === 'analytics' && <Analytics data={data} />}
+          {tab === 'subscription' && <Subscription dealer={dealer} onSaved={setDealer} />}
           {tab === 'profile' && <SalonSettings dealer={dealer} cars={cars} onSaved={setDealer} />}
         </main>
       </AccountWorkspace>

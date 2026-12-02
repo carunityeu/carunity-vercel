@@ -2,6 +2,8 @@
 // Moved from the Base44 server function getPriceRatings (same formula): it only needs public listing
 // data, so it runs in the browser for guests too, on the listings from Supabase.
 
+import { referencePrice } from '@/lib/marketPrices';
+
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
 const num = (v) => {
@@ -100,6 +102,13 @@ export function rateCars(cars, poolRows) {
     const price = num(car.price);
     if (!price || price <= 0) continue;
     const { peers, scope } = pickPeers(car, pool.filter((p) => p.id !== car.id));
+    // Model-level peers on the site win; otherwise use the reference market price (lib/marketPrices.js)
+    const reference = scope === 'model' ? null : referencePrice(car);
+    if (reference) {
+      const ratio = price / reference;
+      ratings[car.id] = { score: clamp(scoreFor(ratio), 1, 5), peers: 0, ratio: Math.round(ratio * 100) / 100, scope: 'market' };
+      continue;
+    }
     if (peers.length < 2) continue;
     const adjusted = peers.map((p) => adjustedPrice(p, car)).filter((v) => v > 0);
     if (adjusted.length < 2) continue;

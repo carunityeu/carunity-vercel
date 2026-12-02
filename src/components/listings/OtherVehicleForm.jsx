@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { createPageUrl } from '@/utils';
-import { base44 } from '@/api/base44Client';
 import { entities } from '@/api/entities';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,6 +18,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import ImageCropModal from '@/components/listings/ImageCropModal';
 import CityAutocomplete from '@/components/listings/CityAutocomplete';
+import { uploadFile } from '@/api/storage';
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 35 }, (_, i) => currentYear - i);
@@ -237,9 +236,14 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
     setCropQueue(prev => prev.slice(1));
     setUploadingCount(c => c + 1);
     const file = new File([blob], 'photo.jpg', { type: 'image/jpeg' });
-    const result = await base44.integrations.Core.UploadFile({ file });
-    if (result?.file_url) setForm(prev => ({ ...prev, images: [...prev.images, result.file_url] }));
-    setUploadingCount(c => c - 1);
+    try {
+      const result = await uploadFile({ file, folder: 'listings' });
+      if (result?.file_url) setForm(prev => ({ ...prev, images: [...prev.images, result.file_url] }));
+    } catch (e) {
+      toast.error(e?.message || t('common.error', 'Ошибка'));
+    } finally {
+      setUploadingCount(c => c - 1);
+    }
   };
   const handleCropCancel = () => setCropQueue(prev => prev.slice(1));
   const removeImage = (idx) => setForm(prev => ({ ...prev, images: prev.images.filter((_, i) => i !== idx) }));

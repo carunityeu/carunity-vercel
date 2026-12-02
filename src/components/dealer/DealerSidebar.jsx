@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LayoutDashboard, Car, Settings, BarChart3, Target, ShoppingBag, Eye, MessageSquare } from 'lucide-react';
+import { LayoutDashboard, Car, Settings, BarChart3, Target, ShoppingBag, Eye, MessageSquare, CreditCard } from 'lucide-react';
 import { getPlan } from '@/lib/dealerPlans';
 import DealerIdentity from '@/components/dealer/DealerIdentity';
 import DealerNavItem from '@/components/dealer/DealerNavItem';
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { key: 'leads', labelKey: 'dp.nav_leads', fallback: 'Лиды', icon: Target, needs: 'hasLeads' },
   { key: 'sourcing', labelKey: 'dp.nav_sourcing', fallback: 'Закупка', icon: ShoppingBag },
   { key: 'analytics', labelKey: 'dp.nav_analytics', fallback: 'Аналитика', icon: BarChart3 },
+  { key: 'subscription', labelKey: 'dp.nav_subscription', fallback: 'Подписка', icon: CreditCard },
   { key: 'profile', labelKey: 'dp.nav_salon', fallback: 'Салон', icon: Settings },
 ];
 

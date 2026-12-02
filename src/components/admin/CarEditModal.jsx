@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
 import { entities } from '@/api/entities';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +10,7 @@ import { Loader2, Save, X, Plus, Upload } from 'lucide-react';
 import LicensePlateInput from '@/components/cars/LicensePlateInput';
 import ParseSpecsButton from '@/components/admin/ParseSpecsButton';
 import { toast } from 'sonner';
+import { uploadFile } from '@/api/storage';
 
 const FUEL_TYPES = [
   { value: 'petrol', label: 'Бензин' },
@@ -165,7 +165,7 @@ export default function CarEditModal({ car, open, onOpenChange, onSaved }) {
     setUploadingImage(true);
     const uploaded = [];
     for (const file of files) {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await uploadFile({ file });
       uploaded.push(file_url);
     }
     setForm(prev => ({ ...prev, images: [...(prev.images || []), ...uploaded] }));

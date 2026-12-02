@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { uploadFile } from '@/api/storage';
 
 function BlockEditor({ blocks, onChange }) {
   const [uploadingIdx, setUploadingIdx] = useState(null);
@@ -51,7 +52,7 @@ function BlockEditor({ blocks, onChange }) {
 
   const uploadImage = async (idx, file) => {
     setUploadingIdx(idx);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await uploadFile({ file });
     updateBlock(idx, { url: file_url });
     setUploadingIdx(null);
   };
@@ -222,7 +223,7 @@ export default function ArticleManagement({ user }) {
     const file = e.target.files[0];
     if (!file) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await uploadFile({ file });
     setForm(f => ({ ...f, cover_image: file_url }));
     setUploading(false);
   };

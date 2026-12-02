@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { base44 } from '@/api/base44Client';
 import { Loader2, Check, Mail, Paperclip, X, AlertCircle } from 'lucide-react';
+import { uploadFile } from '@/api/storage';
 
 const MAX_FILES = 5;
 const MAX_FILE_SIZE_MB = 25;
@@ -66,7 +67,7 @@ export default function ContactSupportModal({ open, onOpenChange, initialSubject
       let fileUrls = [];
       if (files.length > 0) {
         for (const file of files) {
-          const { file_url } = await base44.integrations.Core.UploadFile({ file });
+          const { file_url } = await uploadFile({ file });
           fileUrls.push({ name: file.name, url: file_url });
         }
       }

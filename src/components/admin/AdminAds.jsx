@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
 import { entities } from '@/api/entities';
 import { Switch } from '@/components/ui/switch';
 import { Loader2, Settings2, Plus, Globe, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { AD_SLOTS } from '@/lib/adSlots';
 import AdLanguageImages from './AdLanguageImages';
+import { uploadFile } from '@/api/storage';
 
 const MAX_IMAGES = 5;
 const LANGUAGES = [
@@ -78,13 +78,13 @@ export default function AdminAds() {
   const handleUpload = async (slotId, title, lang, file) => {
     setUploadingKey(`${slotId}|${lang ?? 'default'}`);
     try {
-      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      const { file_url } = await uploadFile({ file });
       await save(slotId, title, (config) => {
         const next = [...imagesOf(config, lang), { url: file_url, link: '', alt: title }].slice(0, MAX_IMAGES);
         return withImages(config, lang, next);
       });
     } catch (e) {
-      toast.error('Ошибка загрузки');
+      toast.error(`Ошибка загрузки: ${e?.message || ''}`);
     } finally {
       setUploadingKey(null);
     }

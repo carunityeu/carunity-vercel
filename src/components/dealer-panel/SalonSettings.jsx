@@ -15,6 +15,7 @@ import SocialLinksEditor, { SOCIAL_PLATFORMS } from '@/components/dealer/SocialL
 import WorkingHoursEditor from '@/components/dealer/WorkingHoursEditor';
 import DealerTeamAssignments from '@/components/dealer/DealerTeamAssignments';
 import { Card, Field } from './ui';
+import { uploadFile } from '@/api/storage';
 
 const LANGS = ['en', 'ru', 'et', 'lv', 'lt'];
 const TEXT_FIELDS = ['name', 'phone', 'email', 'website', 'city', 'country', 'address', 'working_hours', 'description', 'logo', 'cover_image', 'cover_image_position'];
@@ -42,7 +43,7 @@ function ImageField({ label, value, onChange, preview }) {
     if (!file) return;
     setBusy(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await uploadFile({ file });
       onChange(file_url);
     } catch {
       toast.error(t('dp.upload_unavailable', 'Загрузка файлов временно недоступна. Вставьте ссылку на изображение.'));

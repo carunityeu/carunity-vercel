@@ -40,6 +40,7 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ru, enUS, et, lv, lt } from 'date-fns/locale';
 import { useTranslation } from 'react-i18next';
+import { uploadFile } from '@/api/storage';
 
 const dateFnsLocales = { ru, en: enUS, et, lv, lt };
 
@@ -169,7 +170,7 @@ ${text}`,
     setIsUploading(true);
     const urls = [];
     for (const file of files) {
-      const res = await base44.integrations.Core.UploadFile({ file });
+      const res = await uploadFile({ file });
       if (res.file_url) urls.push(res.file_url);
     }
     setForm(prev => ({ ...prev, photos: [...prev.photos, ...urls] }));

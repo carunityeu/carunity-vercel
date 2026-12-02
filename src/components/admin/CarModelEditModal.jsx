@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
 import { entities } from '@/api/entities';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -10,6 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Loader2, Plus, X, Upload } from 'lucide-react';
 import { toast } from 'sonner';
+import { uploadFile } from '@/api/storage';
 
 const EMPTY_FORM = {
   title: '', brand: '', model: '', years: '', cover_image: '',
@@ -66,7 +66,7 @@ export default function CarModelEditModal({ model, open, onOpenChange, onSaved }
     if (!file) return;
     setUploadingCover(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await uploadFile({ file });
       setForm(f => ({ ...f, cover_image: file_url }));
     } catch {
       toast.error('Ошибка загрузки изображения');

@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import ImageCropModal from '@/components/listings/ImageCropModal';
 import { listingDescriptionPrompt } from '@/lib/listingDescriptionPrompt';
 import { RequiredMark } from '@/components/listings/create/fields';
+import { uploadFile } from '@/api/storage';
 
 const LANGS = ['ru', 'en', 'et', 'lv', 'lt'];
 
@@ -24,9 +25,14 @@ export default function StepPhotosDescription({ form, updateForm, setDescTransla
   const handleCropDone = async (blob) => {
     setCropQueue(prev => prev.slice(1));
     setUploadingCount(c => c + 1);
-    const result = await base44.integrations.Core.UploadPublicFile({ file: new File([blob], 'photo.jpg', { type: 'image/jpeg' }) });
-    if (result?.file_url) updateForm('images', [...form.images, result.file_url]);
-    setUploadingCount(c => c - 1);
+    try {
+      const result = await uploadFile({ file: new File([blob], 'photo.jpg', { type: 'image/jpeg' }), folder: 'listings' });
+      if (result?.file_url) updateForm('images', (prev) => [...prev, result.file_url]);
+    } catch (e) {
+      toast.error(e?.message || 'Upload failed');
+    } finally {
+      setUploadingCount(c => c - 1);
+    }
   };
 
   const generateDesc = async () => {

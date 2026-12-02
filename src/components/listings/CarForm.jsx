@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/select';
 import {
   ArrowLeft, ArrowRight, Upload, X, Car, Info, MapPin, Camera,
-  Sparkles, Check, Loader2, Zap, RotateCcw, Lock, Star, Gift, Handshake, BadgeCheck,
+  Sparkles, Check, Loader2, Zap, Lock, Star, Gift, Handshake, BadgeCheck,
 } from 'lucide-react';
 import { DamagedIcon } from '@/components/ui/QuickNavIcons';
 import { cn } from '@/lib/utils';
@@ -29,6 +29,7 @@ import { grantMainBonus } from '@/lib/referralUtils';
 import { ensureShortId } from '@/lib/shortIdUtils';
 import { generateListingConfirmationEmail, getListingEmailItemLabels, getListingEmailSubject } from '@/lib/listingConfirmationEmail';
 import { listingDescriptionPrompt } from '@/lib/listingDescriptionPrompt';
+import { uploadFile } from '@/api/storage';
 
 const carBrands = [
   'Abarth','Acura','Aiways','Alfa Romeo','Alpine','Arcfox','Ariel','Aston Martin','Audi','BAIC',
@@ -159,9 +160,14 @@ export default function CarForm({ user, dealerId, onBack }) {
     setCropQueue(prev => prev.slice(1));
     setUploadingCount(c => c + 1);
     const file = new File([blob], 'photo.jpg', { type: 'image/jpeg' });
-    const result = await base44.integrations.Core.UploadFile({ file });
-    if (result?.file_url) setForm(prev => ({ ...prev, images: [...prev.images, result.file_url] }));
-    setUploadingCount(c => c - 1);
+    try {
+      const result = await uploadFile({ file, folder: 'listings' });
+      if (result?.file_url) setForm(prev => ({ ...prev, images: [...prev.images, result.file_url] }));
+    } catch (e) {
+      toast.error(e?.message || t('common.error', 'Ошибка'));
+    } finally {
+      setUploadingCount(c => c - 1);
+    }
   };
 
   const handleCropCancel = () => setCropQueue(prev => prev.slice(1));

@@ -54,6 +54,12 @@ export default function SellerSection({ car, dealer }) {
           <p className="text-sm font-bold text-ink">{isDealer ? dealer.name : t('car.private_label', 'Частный продавец')}</p>
           {isDealer && dealer.address && <p className="text-sm text-ink-2">{translateAddressText(t, dealer.address)}</p>}
           {cityLine && <p className="text-sm text-ink-2">{cityLine}</p>}
+          {/* Who the buyer deals with: a business (trader) or a private person (EU Digital Services Act) */}
+          <p className="mt-3 max-w-md text-xs leading-relaxed text-ink-3">
+            {isDealer
+              ? [t('seller.trader_note', 'Продавец — автосалон (предприниматель). При покупке действуют права потребителя ЕС.'), dealer.registration_code && `${t('footer.reg_code', 'Рег. код')}: ${dealer.registration_code}`].filter(Boolean).join(' ')
+              : t('seller.private_note', 'Продавец — частное лицо. Права потребителя ЕС (возврат в течение 14 дней, гарантия продавца) на сделку между частными лицами не распространяются.')}
+          </p>
         </div>
 
         <div className="space-y-3 sm:text-right">

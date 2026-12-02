@@ -24,8 +24,8 @@ export function useTopCars() {
   });
 }
 
-// Phones: one tile and the edge of the next (so it is clear the row swipes); tablets 2.5; desktop 4.
-const ITEM = 'w-[82%] flex-shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3*1.25rem)/4)]';
+// Phones: two tiles and the edge of the third (so it is clear the row swipes); tablets 2.5; desktop 4.
+const ITEM = 'w-[44%] flex-shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3*1.25rem)/4)]';
 const ARROW = 'absolute z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-page/90 text-ink shadow-lg lg:flex lg:disabled:hidden';
 
 export default function TopListings() {
@@ -82,7 +82,7 @@ export default function TopListings() {
           <ChevronLeft className="h-5 w-5" />
         </button>
         <div ref={rowRef} onScroll={updateEdges}
-          className="scrollbar-hide -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:gap-5 lg:scroll-px-0 lg:px-0">
+          className="scrollbar-hide -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:gap-4 scroll-px-4 px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:gap-5 lg:scroll-px-0 lg:px-0">
           {isLoading
             ? Array.from({ length: 4 }, (_, i) => <div key={i} className={cn(ITEM, 'aspect-[3/4] animate-pulse rounded-xl bg-surface')} />)
             : cars.map((car) => <div key={car.id} className={ITEM}><ListingTile car={car} rating={ratings[car.id]} hidePaidMark /></div>)}

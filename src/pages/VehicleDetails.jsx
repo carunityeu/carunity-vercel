@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Heart, Share2, MessageSquare, MapPin, Flag, ArrowLeft,
+  Heart, Share2, MessageSquare, MapPin, ArrowLeft,
   ChevronLeft, ChevronRight, User, Clock, Eye, Send,
   Copy, Facebook, Twitter, Mail, CheckCircle, Building2
 } from 'lucide-react';
@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useFavorites } from '@/components/favorites/FavoritesContext';
+import ReportListing from '@/components/car-details/ReportListingDialog';
 
 const ENTITY_MAP = {
   moto: 'Motorcycle',
@@ -48,12 +49,9 @@ export default function VehicleDetails() {
   const { isFavorite: isFavoriteInCtx, toggleFavorite } = useFavorites();
   const isFavorite = isFavoriteInCtx(itemId);
   const [showContactForm, setShowContactForm] = useState(false);
-  const [showReportForm, setShowReportForm] = useState(false);
   const [showShareDialog, setShowShareDialog] = useState(false);
   const [messageSent, setMessageSent] = useState(false);
   const [message, setMessage] = useState('');
-  const [reportReason, setReportReason] = useState('');
-  const [reportDescription, setReportDescription] = useState('');
 
   useEffect(() => {
     auth.isAuthenticated().then(async (authed) => {
@@ -108,19 +106,6 @@ export default function VehicleDetails() {
     setShowContactForm(false);
     setMessage('');
     toast.success(t('car.message_sent'), { icon: '✉️', duration: 5000, action: { label: t('messages.open_chat', 'Открыть чат'), onClick: () => navigate(`/Messages?chat=${chatId}`) } });
-  };
-
-  const handleReport = async () => {
-    if (!user) { redirectToAccount(); return; }
-    await entities.Report.create({
-      reporter_email: user.email,
-      target_type: vehicleType,
-      target_id: itemId,
-      reason: reportReason,
-      description: reportDescription,
-    });
-    toast.success(t('car.report_sent'));
-    setShowReportForm(false);
   };
 
   const handleShare = async (platform) => {
@@ -331,9 +316,7 @@ export default function VehicleDetails() {
 
               {/* Report */}
               <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <button onClick={() => { if (!user) { redirectToAccount(); return; } setShowReportForm(true); }} className="flex items-center gap-2 text-sm text-ink-3 hover:text-red-500 transition-colors">
-                  <Flag className="w-4 h-4" />{t('car.report', 'Пожаловаться')}
-                </button>
+                <ReportListing car={{ ...item, id: itemId }} user={user} targetType={vehicleType} className="flex items-center gap-2 text-sm text-ink-3 hover:text-red-500 transition-colors" />
               </div>
             </div>
 
@@ -377,25 +360,6 @@ export default function VehicleDetails() {
             <Button onClick={handleSendMessage} className="w-full gap-2 bg-emerald-500 hover:bg-emerald-600">
               <Send className="w-4 h-4" />{t('car.send', 'Отправить')}
             </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Report Dialog */}
-      <Dialog open={showReportForm} onOpenChange={setShowReportForm}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>{t('car.report', 'Жалоба')}</DialogTitle></DialogHeader>
-          <div className="space-y-4 pt-2">
-            <select value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full h-10 rounded-md border border-slate-200 dark:border-slate-700 px-3 bg-white dark:bg-slate-800 text-sm">
-              <option value="">{t('car.report_select_reason', 'Выберите причину')}</option>
-              <option value="fraud">{t('car.report_fraud', 'Мошенничество')}</option>
-              <option value="wrong_info">{t('car.report_wrong_info', 'Неверная информация')}</option>
-              <option value="duplicate">{t('car.report_duplicate', 'Дубликат')}</option>
-              <option value="sold">{t('car.report_sold', 'Уже продано')}</option>
-              <option value="inappropriate">{t('car.report_inappropriate', 'Неподходящий контент')}</option>
-            </select>
-            <Textarea placeholder={t('car.report_placeholder', 'Подробнее...')} value={reportDescription} onChange={e => setReportDescription(e.target.value)} rows={3} />
-            <Button onClick={handleReport} variant="destructive" className="w-full">{t('car.report_submit', 'Отправить жалобу')}</Button>
           </div>
         </DialogContent>
       </Dialog>

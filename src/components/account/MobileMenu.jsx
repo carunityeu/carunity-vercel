@@ -4,28 +4,21 @@ import { useTranslation } from 'react-i18next';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   X, User, ChevronRight, MessagesSquare, Bell, Heart, Store, Plus, CarFront, Settings2,
-  ShieldCheck, Eye, LogOut, Search, Building2, Newspaper, LifeBuoy,
+  ShieldCheck, Eye, LogOut,
 } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { cn } from '@/lib/utils';
 import { readViewAs } from '@/lib/adminViewAs';
 import { LANGUAGES } from '@/components/ui/LanguageSwitcherMenu';
-import { QUICK_NAV } from '@/components/ui/QuickNavBar';
 import AdminViewAsDialog from '@/components/account/AdminViewAsDialog';
 import ThemeSwitch from '@/components/ThemeSwitch';
 
 /*
  * Phone & tablet menu (below lg), opened from the account icon in the header.
  * Layers follow the design code: the panel is the page layer, groups are surface cards.
- *   profile (or sign-in for guests) → quick tiles → post an ad → cabinet → vehicles → site → language → log out
+ *   profile (or sign-in for guests) → quick tiles → post an ad → cabinet → theme → language → log out
+ * Only the essentials: site sections and vehicle categories live in the header bar and on the pages.
  */
-
-const SECTIONS = [
-  { labelKey: 'nav.catalog', to: createPageUrl('Catalog'), icon: Search },
-  { labelKey: 'nav.partners', to: createPageUrl('Dealers'), icon: Building2 },
-  { labelKey: 'nav.news', to: createPageUrl('AutoNews'), icon: Newspaper },
-  { labelKey: 'nav.help', to: createPageUrl('Help'), icon: LifeBuoy },
-];
 
 const GROUP = 'overflow-hidden rounded-2xl border border-line bg-surface';
 const ROW = 'flex min-h-[52px] items-center gap-3 px-4 text-[15px] text-ink';
@@ -195,27 +188,6 @@ export default function MobileMenu({ user, unreadMessages = 0, unreadNotificatio
                 </section>
               )}
 
-              {/* Vehicle categories: on bigger screens this is the green bar under the header */}
-              <section>
-                <GroupTitle>{t('menu.vehicles', 'Транспорт')}</GroupTitle>
-                <div className="grid auto-rows-fr grid-cols-3 gap-2">
-                  {QUICK_NAV.map(({ labelKey, icon: Icon, to, onClick }) => {
-                    const cls = 'flex flex-col items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-1.5 py-3.5 text-center text-[13px] [text-wrap:balance] font-medium leading-tight text-ink';
-                    const content = <><Icon className="h-6 w-6 text-brand-text" /><span>{t(labelKey)}</span></>;
-                    return to
-                      ? <Link key={labelKey} to={to} className={cls}>{content}</Link>
-                      : <button key={labelKey} type="button" className={cls} onClick={() => { setOpen(false); onClick(); }}>{content}</button>;
-                  })}
-                </div>
-              </section>
-
-              <section>
-                <GroupTitle>CarUnity</GroupTitle>
-                <div className={cn(GROUP, 'divide-y divide-line')}>
-                  {SECTIONS.map((it) => <Row key={it.to} to={it.to} icon={it.icon} label={t(it.labelKey)} current={isCurrent(it.to)} />)}
-                </div>
-              </section>
-
               <section>
                 <GroupTitle>{t('theme.title', 'Тема')}</GroupTitle>
                 <ThemeSwitch className="rounded-2xl border border-line bg-surface" />
@@ -237,7 +209,7 @@ export default function MobileMenu({ user, unreadMessages = 0, unreadNotificatio
 
               {user && (
                 <button type="button" onClick={() => { setOpen(false); onLogout(); }}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line text-[15px] font-medium text-red-300">
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line text-[15px] font-medium text-red-600 dark:text-red-300">
                   <LogOut className="h-[18px] w-[18px]" />{t('nav.logout')}
                 </button>
               )}
