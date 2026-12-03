@@ -12,8 +12,8 @@ import { translateCountry, translateCity, CITIES_BY_COUNTRY } from '@/utils/loca
 import { VEHICLE_BRAND_MODELS, getVehicleBrands, getVehicleModels } from '@/utils/vehicleBrandModels';
 
 // Brand / model search fields look like the Select fields below them (border, shadow, colours)
-const FIELD_TRIGGER = 'h-9 rounded-xl border-line bg-surface text-xs text-ink shadow-none dark:bg-raised';
-const MINI_TRIGGER = 'flex h-9 w-full items-center justify-between rounded-xl border border-line bg-surface px-3 text-xs text-ink focus:outline-none dark:bg-raised';
+const FIELD_TRIGGER = 'h-9 rounded-xl border-transparent bg-raised text-xs text-ink shadow-none dark:border-line';
+const MINI_TRIGGER = 'flex h-9 w-full items-center justify-between rounded-xl border border-transparent bg-raised px-3 text-xs text-ink focus:outline-none dark:border-line';
 
 const allBrands = csvBrands;
 
@@ -282,7 +282,7 @@ export default function LandingFilters({
       </div>
 
       {/* Price range */}
-      <div className="rounded-xl border border-line bg-surface px-3 pb-3 pt-2.5 dark:bg-raised">
+      <div className="rounded-xl border border-transparent bg-raised px-3 pb-3 pt-2.5 dark:border-line">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-medium text-ink-3 dark:text-slate-400">{t('home.price_label', 'Цена')}</span>
           <button type="button" onClick={() => setUsePriceSlider(!usePriceSlider)} className="text-xs text-emerald-600 hover:text-emerald-700 underline">
@@ -306,7 +306,7 @@ export default function LandingFilters({
 
       {/* Power range */}
       {!hidePower && (
-      <div className="rounded-xl border border-line bg-surface px-3 pb-3 pt-2.5 dark:bg-raised">
+      <div className="rounded-xl border border-transparent bg-raised px-3 pb-3 pt-2.5 dark:border-line">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-medium text-ink-3 dark:text-slate-400">{t('home.power_label', 'Мощность')}</span>
           <button type="button" onClick={() => setUsePowerSlider(!usePowerSlider)} className="text-xs text-emerald-600 hover:text-emerald-700 underline">

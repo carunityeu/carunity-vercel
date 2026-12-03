@@ -50,7 +50,7 @@ export default function Footer() {
   const regLabel = t('footer.reg_code', 'Рег. код');
 
   return (
-    <footer className="cu-forest dark border-t border-line bg-surface">
+    <footer className="border-t border-line bg-surface">
       <ContactSupportModal open={contact !== null} onOpenChange={(open) => !open && setContact(null)} initialSubject={contact || ''} />
       <Container className="pb-8 pt-12 md:pt-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.25fr_1fr_1fr_1.35fr] lg:gap-12">
