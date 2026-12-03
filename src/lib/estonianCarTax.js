@@ -98,3 +98,32 @@ export function estonianCarTax(car, { taxYear = new Date().getFullYear(), feeDat
     },
   };
 }
+
+/**
+ * Tax and fee for a listing (cars table row), or null when the listing lacks the data the law needs.
+ * Needs: year, full mass (weight_max_kg), and for non-electric cars CO2 or power + empty mass; > 7 seats
+ * (N1 rates) is not supported. CO2 method is not stored: cars from 2019 on are taken as WLTP, older as NEDC.
+ */
+export function listingCarTax(car, taxYear = new Date().getFullYear()) {
+  const num = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+  const year = num(car?.year);
+  const fullMassKg = num(car?.weight_max_kg);
+  if (!year || year > taxYear || !fullMassKg) return null;
+  if ((num(car.seats) ?? 5) > 7) return null;
+  const month = Math.min(Math.max(num(car.month_of_manufacture) || 7, 1), 12); // unknown month: mid-year
+  const fuel = String(car.fuel_type || '').toLowerCase();
+  const electric = fuel === 'electric';
+  const hybrid = fuel === 'plugin_hybrid' ? 'OVC-HEV' : fuel === 'hybrid' ? 'NOVC-HEV' : null;
+  const co2 = num(car.co2_emissions);
+  const powerKw = num(car.engine_power) != null ? num(car.engine_power) * 0.7355 : null; // engine_power is in hp
+  const emptyMassKg = num(car.weight_empty_kg);
+  if (!electric && co2 == null && hybrid !== 'OVC-HEV' && (powerKw == null || emptyMassKg == null)) return null;
+  return estonianCarTax({
+    firstRegistration: `${year}-${String(month).padStart(2, '0')}-01`,
+    fuel: electric ? 'electric' : fuel.startsWith('diesel') ? 'diesel' : 'petrol',
+    hybrid,
+    co2Wltp: co2 != null && year >= 2019 ? co2 : null,
+    co2Nedc: co2 != null && year < 2019 ? co2 : null,
+    fullMassKg, emptyMassKg, powerKw,
+  }, { taxYear });
+}

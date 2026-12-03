@@ -329,7 +329,7 @@ export default function CarDetails() {
               </CollapsibleCard>
             )}
 
-            <CarTaxBlock />
+            <CarTaxBlock car={car} />
 
             <SellerSection car={car} dealer={car.seller_type === 'dealer' ? dealer : null} />
 
