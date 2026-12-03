@@ -17,11 +17,9 @@ const TYPES = [
 export default function ListingVehicleBar({ value, onChange, t }) {
   return <div className="lc-vehicle-tiles" role="group" aria-label={t('listing.cr_vehicle_type')}>
     {TYPES.map(([key, Icon]) => {
-      const soon = key !== 'car';
-      return <button key={key} type="button" disabled={soon} aria-pressed={value === key} onClick={() => onChange(key)}>
+      return <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}>
         <span className="lc-vehicle-icon" aria-hidden="true"><Icon /></span>
         <span className="lc-vehicle-label">{t('listing.cr_vehicle_' + key)}</span>
-        {soon && <span className="lc-vehicle-soon">{t('listing.soon', 'Скоро')}</span>}
       </button>;
     })}
   </div>;

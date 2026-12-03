@@ -6,7 +6,7 @@ import SocialAdPackages from '@/components/pricing/reference/SocialAdPackages';
 import '@/components/pricing/reference/pricingReference.css';
 
 // Everything paid that is not a listing plan: banners, targeted ads, and promotion of a listing
-// (Boost, Top Spot, Meta ads — moved here from the pricing page). ?tab=promotion opens that tab.
+// (Top Spot, Top Catalog, Meta ads — moved here from the pricing page). ?tab=promotion opens that tab.
 const SECTIONS = ['promotion', 'formats', 'targeting'];
 
 export default function Advertising() {
@@ -35,7 +35,7 @@ export default function Advertising() {
             <div>
               <h2 className="text-xl font-semibold sm:text-2xl">{t('priceRef.promotion')}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('priceRef.promoHint')}</p>
-              <div className="pr-promotion-list mt-5"><PromotionOffer /><PromotionOffer top /></div>
+              <div className="pr-promotion-list mt-5"><PromotionOffer top /><PromotionOffer /></div>
             </div>
             <div>
               <h2 className="text-xl font-semibold sm:text-2xl">{t('priceRef.social')}</h2>

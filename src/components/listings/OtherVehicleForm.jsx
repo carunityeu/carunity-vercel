@@ -122,6 +122,15 @@ const VEHICLE_FIELDS = {
     { key: 'payload_kg',       labelKey: 'listing.payload_kg',       type: 'number', placeholder: '5000' },
     { key: 'attachments',      labelKey: 'listing.attachments',      type: 'text',   placeholder: '' },
   ],
+  trailer: [
+    { key: 'brand',        labelKey: 'listing.brand',        type: 'text',   placeholder: 'Brenderup', required: true },
+    { key: 'model',        labelKey: 'listing.model',        type: 'text',   placeholder: '1205',      required: true },
+    { key: 'trailer_type', labelKey: 'listing.trailer_type', type: 'select', options: ['cargo','car_transporter','boat','horse','tipper','refrigerated','other'] },
+    { key: 'payload_kg',   labelKey: 'listing.payload_kg',   type: 'number', placeholder: '750' },
+    { key: 'length_m',     labelKey: 'listing.length_m',     type: 'number', placeholder: '2.5' },
+    { key: 'axles',        labelKey: 'listing.axles',        type: 'number', placeholder: '1' },
+    { key: 'color',        labelKey: 'listing.color',        type: 'text',   placeholder: '' },
+  ],
 };
 
 // Translatable option keys per field
@@ -134,6 +143,7 @@ const OPTION_TRANSLATION_PREFIX = {
   boat_type:       'boat_types.',
   motorhome_type:  'motorhome_types.',
   equipment_type:  'equipment_types.',
+  trailer_type:    'trailer_types.',
   color:           'colors.',
   sleeper_cab:     'cabin_types.',
   tachograph:      'tachograph_types.',
@@ -161,6 +171,7 @@ const OPTION_FALLBACKS = {
   ac_types:          { none:'Нет', ac:'Кондиционер', climate_control:'Климат-контроль' },
   hull_materials:    { fiberglass:'Стеклопластик', aluminum:'Алюминий', wood:'Дерево', steel:'Сталь', other:'Другой' },
   undercarriage_types:{ tracked:'Гусеничная', wheeled:'Колёсная' },
+  trailer_types:     { cargo:'Грузовой', car_transporter:'Автовоз', boat:'Для лодки', horse:'Коневоз', tipper:'Самосвальный', refrigerated:'Рефрижератор', other:'Другой' },
 };
 
 const ICON_MAP = { Info, MapPin, Camera, Sparkles };
@@ -277,11 +288,17 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
     // Remove empty strings
     Object.keys(data).forEach(k => { if (data[k] === '' || data[k] === undefined) delete data[k]; });
 
-    const created = await entities[entityName].create(data);
-    setCreatedId(created.id);
-    setIsSubmitting(false);
-    setStep(4);
-    if (user?.email) grantMainBonus(user.email, 'listing_created').catch(() => {});
+    try {
+      const created = await entities[entityName].create(data);
+      setCreatedId(created.id);
+      setPaymentSuccess(true);
+      setStep(4);
+      if (user?.email) grantMainBonus(user.email, 'listing_created').catch(() => {});
+    } catch (e) {
+      toast.error(e?.message || t('listing.publish_error', 'Не удалось опубликовать объявление'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const baseCls = "h-11 bg-slate-100 dark:bg-slate-900 border-transparent dark:border-slate-700 text-slate-900 dark:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus:border-[rgba(53,0,81,1)] focus:ring-1 focus:ring-[rgba(53,0,81,0.3)] placeholder:text-ink-3";
@@ -500,7 +517,7 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
                     <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-6"><Check className="w-12 h-12 text-brand-text" /></div>
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{t('listing.published_title')}</h2>
                     <p className="text-ink-3 dark:text-slate-400 mb-8">{t('listing.published_desc')}</p>
-                    <button onClick={() => window.location.href = '/VehicleCatalog?type=' + (entityName?.toLowerCase() || '')} className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition-colors">{t('listing.view_listing')} →</button>
+                    <button onClick={() => window.location.href = '/VehicleCatalog?type=' + (vehicleType === 'motorcycle' ? 'moto' : vehicleType)} className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition-colors">{t('listing.view_listing')} →</button>
                   </div>
                 ) : (
                   <>
@@ -538,7 +555,7 @@ export default function OtherVehicleForm({ user, vehicleType, entityName, onBack
               ) : (
                 <Button onClick={handleSubmit} disabled={isSubmitting} className="gap-2 bg-emerald-500 hover:bg-emerald-600">
                   {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
-                  {t('listing.next_plan')}
+                  {t('listing.publish', 'Опубликовать')}
                 </Button>
               )}
             </div>

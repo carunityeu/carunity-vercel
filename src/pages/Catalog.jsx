@@ -35,6 +35,7 @@ import CatalogHeader from '@/components/catalog/CatalogHeader';
 import AdBanner from '@/components/ads/AdBanner';
 import useCardExtras from '@/hooks/useCardExtras';
 import { parseCatalogSearch, buildCatalogQuery } from '@/lib/catalogSearch';
+import { supabase } from '@/api/supabaseClient';
 
 export default function Catalog() {
   const { t } = useTranslation();
@@ -70,7 +71,19 @@ export default function Catalog() {
     setExtFilters(parsed.ext);
   }, [location.search]);
 
-  const carQuery = useMemo(() => buildCatalogQuery(filters, extFilters), [filters, extFilters]);
+  // Top Catalog: cars with an active paid placement (sold as Top Catalog, stored as 'boost', and Top Spot)
+  const { data: topCatalogIds = [] } = useQuery({
+    queryKey: ['topCatalogIds'],
+    enabled: !!filters.isPremium,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const { data: rows, error } = await supabase.from('listing_promotions').select('listing_id')
+        .eq('status', 'active').in('promotion_type', ['boost', 'top_catalog', 'top_spot']).gt('expires_at', new Date().toISOString());
+      if (error) return [];
+      return [...new Set(rows.map((r) => r.listing_id).filter(Boolean))];
+    },
+  });
+  const carQuery = useMemo(() => buildCatalogQuery(filters, extFilters, filters.isPremium ? topCatalogIds : []), [filters, extFilters, topCatalogIds]);
   const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
     queryKey: ['cars', carQuery, sortBy],
     initialPageParam: null,

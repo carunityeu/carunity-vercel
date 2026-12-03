@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Flag, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { entities } from '@/api/entities';
+import { supabase } from '@/api/supabaseClient';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -44,9 +44,14 @@ export default function ReportListing({ car, user, targetType = 'car', className
         body: JSON.stringify({ ...form, name: form.name.trim(), email: form.email.trim(), targetType, targetId: car.id, title, lang: i18n.resolvedLanguage || i18n.language }),
       });
       if (!r.ok) {
-        if (!user) throw new Error(String(r.status));
-        // Server function not configured yet: signed-in users can still file the report directly
-        await entities.Report.create({ reporter_email: user.email, created_by: user.email, target_type: targetType, target_id: car.id, reason: form.reason, description: `${form.name.trim()} <${form.email.trim()}>\n${form.description}`.trim(), status: 'pending' });
+        // Server function not configured (no service key): save the report straight to the database.
+        // Guests may insert pending good-faith reports (policy public_report_insert); no receipt email then.
+        const { error } = await supabase.from('reports').insert({
+          reporter_email: form.email.trim().toLowerCase(), reporter_name: form.name.trim(), good_faith: true,
+          created_by: user?.email || form.email.trim().toLowerCase(), target_type: targetType, target_id: car.id,
+          reason: form.reason, description: form.description.trim(), status: 'pending',
+        });
+        if (error) throw error;
       }
       setDone(true);
       setForm((f) => ({ ...f, reason: '', description: '', goodFaith: false }));

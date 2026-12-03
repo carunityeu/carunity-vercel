@@ -24,10 +24,8 @@ export default function Register() {
   const [fullName, setFullName] = useState("");
   const [country, setCountry] = useState("");
   const [preferredLanguage, setPreferredLanguage] = useState(i18n.language?.slice(0, 2) || "ru");
-  // Two boxes, both required (e-mail and Google sign-up): Terms + Privacy Policy, and age 18+
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedAge, setAgreedAge] = useState(false);
-  const agreed = agreedTerms && agreedAge;
+  // One box (e-mail and Google sign-up): Terms of Use, Privacy Policy and age 18+
+  const [agreed, setAgreed] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -271,17 +269,14 @@ export default function Register() {
         </div>
         <div className="space-y-2.5 pt-1">
           <div className="flex items-start gap-2">
-            <Checkbox id="consent-all" checked={agreedTerms} onCheckedChange={(value) => setAgreedTerms(value === true)} className="mt-0.5 shrink-0" />
+            <Checkbox id="consent-all" checked={agreed} onCheckedChange={(value) => setAgreed(value === true)} className="mt-0.5 shrink-0" />
             <label htmlFor="consent-all" className="cursor-pointer text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
               {t('register.accept_before', 'Я принимаю')}{' '}
               <a href="/Terms" target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-2">{t('register.terms_link', 'Условия использования')}</a>{' '}
               {t('authVisual.and', 'и')}{' '}
               <a href="/PrivacyPolicy" target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-2">{t('register.privacy_link', 'Политику конфиденциальности')}</a>
+              {t('register.and_age', ', мне есть 18 лет')}
             </label>
-          </div>
-          <div className="flex items-start gap-2">
-            <Checkbox id="consent-age" checked={agreedAge} onCheckedChange={(value) => setAgreedAge(value === true)} className="mt-0.5 shrink-0" />
-            <label htmlFor="consent-age" className="cursor-pointer text-[11px] leading-relaxed text-muted-foreground sm:text-xs">{t('register.age_18', 'Мне есть 18 лет')}</label>
           </div>
         </div>
         <Button type="submit" className="w-full h-10 font-medium" disabled={loading}>

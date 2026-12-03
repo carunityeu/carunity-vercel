@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   X, User, ChevronRight, MessagesSquare, Bell, Heart, Store, Plus, CarFront, Settings2,
-  ShieldCheck, Eye, LogOut,
+  ShieldCheck, Eye, LogOut, CreditCard,
 } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { cn } from '@/lib/utils';
@@ -97,6 +97,7 @@ export default function MobileMenu({ user, unreadMessages = 0, unreadNotificatio
 
   const cabinet = !user ? [] : isDealer ? [
     { labelKey: 'dp.nav_listings', fallback: 'Объявления', to: createPageUrl('DealerDashboard') + '?tab=cars', icon: CarFront },
+    { labelKey: 'dp.nav_subscription', fallback: 'Подписка', to: createPageUrl('DealerDashboard') + '?tab=subscription', icon: CreditCard },
     { labelKey: 'dp.nav_salon', fallback: 'Салон', to: createPageUrl('DealerDashboard') + '?tab=profile', icon: Settings2 },
   ] : [
     { labelKey: 'nav.my_listings', to: createPageUrl('Dashboard') + '?tab=listings', icon: CarFront },

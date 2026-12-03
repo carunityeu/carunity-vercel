@@ -1,11 +1,11 @@
 import React from 'react';
-import { ArrowUp, Star } from 'lucide-react';
+import { LayoutList, Star } from 'lucide-react';
 import { BOOST_OPTIONS, TOP_SPOT } from '@/lib/promoteOptions';
 import usePromotionCopy from '@/components/listings/promote/usePromotionCopy';
 export default function PromotionBoostOptions({ value, onChange }) {
  const copy = usePromotionCopy();
  return <>
-  <div className="promo-section-heading"><h3><ArrowUp size={14} />{copy('boost')}</h3><span>{copy('longer')}</span></div>
+  <div className="promo-section-heading"><h3><LayoutList size={14} />{copy('boost')}</h3><span>{copy('longer')}</span></div>
   <div className="promo-durations">{BOOST_OPTIONS.map(opt => {
    const discount = Math.round((1 - opt.price / opt.days / BOOST_OPTIONS[0].price) * 100);
    return <button key={opt.days} className={`promo-duration${value.boostOpt?.days === opt.days ? ' is-selected' : ''}`} aria-pressed={value.boostOpt?.days === opt.days} onClick={() => onChange({ ...value, boostOpt: value.boostOpt?.days === opt.days ? null : opt, topSpot: false })}>

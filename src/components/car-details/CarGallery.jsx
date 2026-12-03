@@ -12,9 +12,10 @@ const ARROW = 'absolute top-1/2 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 it
 // Main photo (opens the photo list on click) + a row of thumbnails
 export default function CarGallery({ images = [], title, index, onIndexChange, onOpen, lang, readOnly = false }) {
   const { t } = useTranslation();
-  // Рекламный слайд из админки (слот listing-gallery-slide) — только если он заполнен
+  // Last slide = ad: the banner from the admin panel (slot listing-gallery-slide), or our own
+  // "advertise here" slide while the slot is empty
   const ad = useAdImage('listing-gallery-slide');
-  const hasAd = !readOnly && !!ad?.image;
+  const hasAd = !readOnly && images.length > 0;
   const total = images.length > 0 ? images.length + (hasAd ? 1 : 0) : 0;
   const isAd = hasAd && index === images.length;
 

@@ -29,7 +29,9 @@ export function parseCatalogSearch(search) {
   for(const key of Object.keys(flagFields))if(params.get(key)==='true')ext[key]=true;
   return {filters,ext};
 }
-export function buildCatalogQuery(filters, ext={}) {
+// topCatalogIds: listings with a paid Top Catalog / Top Spot placement (listing_promotions) — the
+// "All top listings" list shows them together with the legacy is_premium flag
+export function buildCatalogQuery(filters, ext={}, topCatalogIds=[]) {
   const query={status:'active'};
   const values={...filters,...filters.advanced,...Object.fromEntries(Object.entries(ext).filter(([,v])=>meaningful(v)&&v!==false))};
   if(filters.brands?.length)query.brand={$in:filters.brands};
@@ -51,7 +53,7 @@ export function buildCatalogQuery(filters, ext={}) {
   if(values.isDamaged==='only'||filters.isDamaged)query.is_damaged=true;
   else if(values.isDamaged==='hide')query.is_damaged={$ne:true};
   if(meaningful(values.technical_inspection_until))query.technical_inspection_until={$gte:values.technical_inspection_until};
-  if(filters.isPremium)query.is_premium=true;
+  if(filters.isPremium){if(topCatalogIds.length)query.$or=[{is_premium:true},{id:{$in:topCatalogIds}}];else query.is_premium=true;}
   if(filters.features?.length)query.features={$all:filters.features};
   // Each word is searched as typed and in its Latin form, so "БМВ"/"х5" find BMW/X5
   const words=normalizeSearchQuery(filters.q).flatMap(word=>{const latin=cyrillicToLatin(word);return latin&&latin!==word?[word,latin]:[word];});

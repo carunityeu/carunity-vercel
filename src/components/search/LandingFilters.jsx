@@ -11,6 +11,10 @@ import { generationsDB } from '@/components/search/GenerationPicker';
 import { translateCountry, translateCity, CITIES_BY_COUNTRY } from '@/utils/locationUtils';
 import { VEHICLE_BRAND_MODELS, getVehicleBrands, getVehicleModels } from '@/utils/vehicleBrandModels';
 
+// Brand / model search fields look like the Select fields below them (border, shadow, colours)
+const FIELD_TRIGGER = 'h-9 rounded-xl border-line bg-surface text-xs text-ink shadow-none dark:bg-raised';
+const MINI_TRIGGER = 'flex h-9 w-full items-center justify-between rounded-xl border border-line bg-surface px-3 text-xs text-ink focus:outline-none dark:bg-raised';
+
 const allBrands = csvBrands;
 
 const carBodyTypes = [
@@ -125,6 +129,7 @@ export default function LandingFilters({
       {isCar ? (
         <>
           <MiniSearchSelect
+          triggerClassName={MINI_TRIGGER}
             value={filters.brand || ''}
             onChange={handleBrandAdd}
             options={allBrands}
@@ -151,11 +156,12 @@ export default function LandingFilters({
           options={mergedBrandOptions}
           placeholder={t('listing.brand')}
           anyLabel={t('listing.brand')}
+          triggerClassName={MINI_TRIGGER}
         />
       ) : (
         brandOptions.length > 0 && (
           <Select value={filters.brand || 'any'} onValueChange={(v) => update('brand', v)}>
-            <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+            <SelectTrigger className={FIELD_TRIGGER}>
               <SelectValue placeholder={t('listing.brand')} />
             </SelectTrigger>
             <SelectContent>
@@ -174,6 +180,7 @@ export default function LandingFilters({
           options={availableModels.map(m => ({ value: m, label: modelCounts[m] ? `${m} (${modelCounts[m]})` : m }))}
           placeholder={t('listing.model')}
           anyLabel={t('listing.model')}
+          triggerClassName={MINI_TRIGGER}
         />
       ) : hasStaticDB ? (
         <MiniSearchSelect
@@ -182,11 +189,12 @@ export default function LandingFilters({
           options={mergedModelOptions}
           placeholder={t('home.search_model')}
           anyLabel={t('listing.model')}
+          triggerClassName={MINI_TRIGGER}
         />
       ) : (
         modelOptions.length > 0 && (
           <Select value={filters.model || 'any'} onValueChange={(v) => update('model', v)}>
-            <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+            <SelectTrigger className={FIELD_TRIGGER}>
               <SelectValue placeholder={t('home.search_model')} />
             </SelectTrigger>
             <SelectContent>
@@ -200,7 +208,7 @@ export default function LandingFilters({
       {/* Sub-type for non-cars */}
       {!isCar && subTypeOptions.length > 0 && (
         <Select value={filters.subType || 'any'} onValueChange={(v) => update('subType', v)}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('vehicle_filters.type')} />
           </SelectTrigger>
           <SelectContent>
@@ -223,7 +231,7 @@ export default function LandingFilters({
       {/* Fuel type */}
       {effectiveFuelOptions.length > 0 && (
         <Select value={filters.fuelType || 'any'} onValueChange={(v) => update('fuelType', v)}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('home.search_fuel')} />
           </SelectTrigger>
           <SelectContent>
@@ -239,7 +247,7 @@ export default function LandingFilters({
       {/* Body type (car only) */}
       {isCar && (
         <Select value={filters.bodyType || 'any'} onValueChange={(v) => update('bodyType', v)}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('home.search_body')} />
           </SelectTrigger>
           <SelectContent>
@@ -254,7 +262,7 @@ export default function LandingFilters({
       {/* Year from/to */}
       <div className="grid grid-cols-2 gap-2">
         <Select value={filters.yearFrom || 'any'} onValueChange={(v) => update('yearFrom', v)}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('home.year_from')} />
           </SelectTrigger>
           <SelectContent>
@@ -263,7 +271,7 @@ export default function LandingFilters({
           </SelectContent>
         </Select>
         <Select value={filters.yearTo || 'any'} onValueChange={(v) => update('yearTo', v)}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('home.year_to')} />
           </SelectTrigger>
           <SelectContent>
@@ -274,7 +282,7 @@ export default function LandingFilters({
       </div>
 
       {/* Price range */}
-      <div className="bg-slate-100 dark:bg-slate-900 rounded-xl px-3 pt-2.5 pb-3">
+      <div className="rounded-xl border border-line bg-surface px-3 pb-3 pt-2.5 dark:bg-raised">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-medium text-ink-3 dark:text-slate-400">{t('home.price_label', 'Цена')}</span>
           <button type="button" onClick={() => setUsePriceSlider(!usePriceSlider)} className="text-xs text-emerald-600 hover:text-emerald-700 underline">
@@ -298,7 +306,7 @@ export default function LandingFilters({
 
       {/* Power range */}
       {!hidePower && (
-      <div className="bg-slate-100 dark:bg-slate-900 rounded-xl px-3 pt-2.5 pb-3">
+      <div className="rounded-xl border border-line bg-surface px-3 pb-3 pt-2.5 dark:bg-raised">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-medium text-ink-3 dark:text-slate-400">{t('home.power_label', 'Мощность')}</span>
           <button type="button" onClick={() => setUsePowerSlider(!usePowerSlider)} className="text-xs text-emerald-600 hover:text-emerald-700 underline">
@@ -324,7 +332,7 @@ export default function LandingFilters({
       {/* Country + City */}
       <div className="grid grid-cols-2 gap-2">
         <Select value={filters.country || 'any'} onValueChange={(v) => { const val = v === 'any' ? '' : v; onFiltersChange({ ...filters, country: val, city: '' }); }}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('home.search_country')} />
           </SelectTrigger>
           <SelectContent>
@@ -337,7 +345,7 @@ export default function LandingFilters({
           onValueChange={(v) => update('city', v === 'any' ? '' : v)}
           disabled={!filters.country || filters.country === 'any'}
         >
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={filters.country && filters.country !== 'any' ? t('home.search_city') : t('home.select_country_first')} />
           </SelectTrigger>
           <SelectContent>
@@ -351,7 +359,7 @@ export default function LandingFilters({
 
       {/* Color */}
       <Select value={filters.color || 'any'} onValueChange={(v) => update('color', v)}>
-        <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+        <SelectTrigger className={FIELD_TRIGGER}>
           <SelectValue placeholder={t('home.color')} />
         </SelectTrigger>
         <SelectContent>
@@ -363,7 +371,7 @@ export default function LandingFilters({
       {/* Drive type (car only) */}
       {isCar && (
         <Select value={filters.driveType || 'any'} onValueChange={(v) => update('driveType', v)}>
-          <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+          <SelectTrigger className={FIELD_TRIGGER}>
             <SelectValue placeholder={t('home.drive')} />
           </SelectTrigger>
           <SelectContent>
@@ -378,7 +386,7 @@ export default function LandingFilters({
       {/* Transmission */}
       {!hideTransmission && (
       <Select value={filters.transmission || 'any'} onValueChange={(v) => update('transmission', v)}>
-        <SelectTrigger className="h-9 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-900 dark:text-white rounded-xl text-xs">
+        <SelectTrigger className={FIELD_TRIGGER}>
           <SelectValue placeholder={t('home.transmission', 'КПП')} />
         </SelectTrigger>
         <SelectContent>

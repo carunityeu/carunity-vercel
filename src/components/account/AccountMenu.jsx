@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LayoutDashboard, CarFront, Heart, MessagesSquare, Settings2, Store, ShieldCheck, Gift, Eye } from 'lucide-react';
+import { LayoutDashboard, CarFront, Heart, MessagesSquare, Settings2, Store, ShieldCheck, Gift, Eye, CreditCard } from 'lucide-react';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { createPageUrl } from '@/utils';
 import AccountMenuFrame from '@/components/account/AccountMenuFrame';
@@ -28,7 +28,7 @@ function accountLinks(user, { unreadMessages, referralEnabled }) {
   ];
   const settings = [
     ...(isDealer ? [] : [{ label: 'settings', to: createPageUrl('Dashboard') + '?tab=settings', icon: Settings2 }]),
-    ...(isDealer ? [{ label: 'dealer_panel', to: createPageUrl('DealerDashboard'), icon: Store }] : []),
+    ...(isDealer ? [{ label: 'dealer_panel', to: createPageUrl('DealerDashboard'), icon: Store }, { label: 'subscription', to: createPageUrl('DealerDashboard') + '?tab=subscription', icon: CreditCard }] : []),
     // While previewing another account the admin panel is out of reach for that account
     ...(isAdmin && !viewAs ? [{ label: 'admin_panel', to: '/x9-admin', icon: ShieldCheck }] : []),
   ];

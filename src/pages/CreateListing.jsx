@@ -30,6 +30,9 @@ import ListingEquipment from '@/components/listings/create/ListingEquipment';
 import { TextField, RequiredMark } from '@/components/listings/create/fields';
 import { LISTING_PLANS, TOP_SPOT_PRICE } from '@/components/listings/create/constants';
 import useListingDraft from '@/components/listings/create/useListingDraft';
+import OtherVehicleForm from '@/components/listings/OtherVehicleForm';
+
+const OTHER_ENTITY = { motorcycle: 'Motorcycle', truck: 'Truck', bus: 'Bus', boat: 'Boat', special: 'SpecialEquipment', motorhome: 'Motorhome', trailer: 'Trailer' };
 
 export default function CreateListing() {
   const { t } = useTranslation();
@@ -265,6 +268,11 @@ export default function CreateListing() {
   }
 
   if (!draft.ready) return <div className="min-h-[50vh] flex items-center justify-center" role="status"><span className="h-8 w-8 rounded-full border-2 border-border border-t-primary animate-spin" /><span className="sr-only">{t('listing.wizard_loading')}</span></div>;
+  // Other vehicle types (moto, truck, bus, boat, special, motorhome, trailer) use their own form
+  if (vehicleChosen && vehicleType !== 'car' && OTHER_ENTITY[vehicleType]) {
+    return <OtherVehicleForm user={user} vehicleType={vehicleType} entityName={OTHER_ENTITY[vehicleType]}
+      onBack={() => { setVehicleChosen(false); setVehicleType('car'); }} />;
+  }
   return <div className="listing-create">
     <div className={cn('lc-shell lc-content lc-wizard', !vehicleChosen && 'lc-vehicle-picker')}>
       {draft.error && <p role="alert" className="lc-draft-error">{draft.error}</p>}

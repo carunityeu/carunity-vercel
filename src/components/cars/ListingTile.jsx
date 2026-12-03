@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Crown, GitCompareArrows, Rocket } from 'lucide-react';
+import { Crown, GitCompareArrows, LayoutList } from 'lucide-react';
 import { getCarDetailsPath } from '@/lib/shortIdUtils';
 import { formatNumber, formatPrice } from '@/utils/format';
 import { carIcons } from '@/lib/specIcons';
@@ -29,8 +29,8 @@ function PaidMark({ car, promotion }) {
   const { t } = useTranslation();
   const kind = promotion || (car.is_premium ? 'top_spot' : null);
   if (!kind) return null;
-  const label = kind === 'top_spot' ? t('ads.top_spot_hint', 'Top Spot') : t('ads.boost_mark', 'Boost');
-  const Icon = kind === 'top_spot' ? Crown : Rocket;
+  const label = kind === 'top_spot' ? t('ads.top_spot_hint', 'Top Spot') : t('ads.boost_mark', 'Top Catalog');
+  const Icon = kind === 'top_spot' ? Crown : LayoutList; // 'boost' is sold as Top Catalog
   return (
     <span title={label} aria-label={label} role="img"
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}

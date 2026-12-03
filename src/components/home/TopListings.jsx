@@ -11,7 +11,7 @@ import useCardExtras from '@/hooks/useCardExtras';
 import { Container } from '@/components/ds';
 import ListingTile from '@/components/cars/ListingTile';
 
-const TOP_COUNT = 5;
+const TOP_COUNT = 4; // Top Spot: four places on the home page
 const hasPhoto = (c) => typeof c.images?.[0] === 'string' && c.images[0].trim().startsWith('http');
 
 /** Top listings = active premium listings with a photo, newest first. Shared with "New listings". */
