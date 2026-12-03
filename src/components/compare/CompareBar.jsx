@@ -4,7 +4,7 @@ import { createPageUrl } from '@/utils';
 import { useCompare } from './CompareContext';
 import { Button } from '@/components/ui/button';
 import { X, Plus, ArrowRight, Trash2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 export default function CompareBar() {
@@ -31,7 +31,7 @@ export default function CompareBar() {
                   key={car.id}
                   className="flex items-center gap-2 bg-raised/80 border border-line/50 rounded-xl pl-1 pr-2.5 py-1 flex-shrink-0"
                 >
-                  <div className="w-9 h-9 rounded-lg overflow-hidden bg-slate-700 flex-shrink-0">
+                  <div className="w-9 h-9 rounded-lg overflow-hidden bg-raised flex-shrink-0">
                     {car.images?.[0] ? (
                       <img src={car.images[0]} alt="" className="w-full h-full object-cover" />
                     ) : (

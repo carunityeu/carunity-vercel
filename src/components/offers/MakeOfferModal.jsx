@@ -10,14 +10,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { 
-  ArrowLeft, 
   Check, 
-  X, 
   Clock,
-  Loader2,
-  Delete
+  Loader2
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -207,7 +203,7 @@ export default function MakeOfferModal({
                 setStep('input');
                 setOfferAmount('');
               }}
-              className="mt-8 bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800"
+              className="mt-8"
             >
               {t('offer.again', 'Предложить другую цену')}
             </Button>

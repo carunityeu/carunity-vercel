@@ -34,7 +34,7 @@ function PaidMark({ car, promotion }) {
   return (
     <span title={label} aria-label={label} role="img"
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
-      className={`group/mark absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm sm:left-2.5 sm:top-2.5 sm:h-8 sm:w-8 ${kind === 'top_spot' ? 'text-emerald-400' : 'text-amber-300'}`}>
+      className={`group/mark absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm sm:left-2.5 sm:top-2.5 sm:h-8 sm:w-8 ${kind === 'top_spot' ? 'text-[#34d399]' : 'text-amber-300'}`}>
       <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
       <span className="pointer-events-none absolute left-0 top-full mt-1.5 hidden whitespace-nowrap rounded-md bg-page px-2 py-1 text-xs font-semibold text-ink shadow-lg group-hover/mark:block group-active/mark:block">{label}</span>
     </span>
@@ -51,7 +51,7 @@ function CompareButton({ car, plain = false }) {
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); on ? removeCar(car.id) : addCar(car); }}
       className={plain
         ? cn('flex h-8 w-8 items-center justify-center rounded-full', on ? 'text-brand-text' : 'text-ink-2')
-        : cn('flex h-9 w-9 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm', on ? 'text-emerald-300' : 'text-white')}>
+        : cn('flex h-9 w-9 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm', on ? 'text-[#6ee7b7]' : 'text-white')}>
       <GitCompareArrows className="h-[18px] w-[18px]" />
     </button>
   );

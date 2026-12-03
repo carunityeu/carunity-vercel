@@ -29,7 +29,7 @@ export default function LuxurySection() {
           </div>
           <Link
             to="/LuxuryCatalog"
-            className="hidden sm:flex items-center gap-2 border border-line text-ink-2 hover:border-ink-3 hover:text-ink text-sm font-medium px-4 py-2 rounded-xl transition-colors"
+            className="hidden sm:flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-raised"
           >
             {t('luxury.all_cars', 'Все люкс машины')}
           </Link>
@@ -64,7 +64,7 @@ export default function LuxurySection() {
               style={{ width: '200px' }}
             >
               <div
-                className="relative rounded-2xl overflow-hidden bg-raised flex flex-col"
+                className="relative rounded-2xl overflow-hidden bg-surface flex flex-col"
                 style={{ height: '190px' }}
               >
                 {/* Logo + name area */}

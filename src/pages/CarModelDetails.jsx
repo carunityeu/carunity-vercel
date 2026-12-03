@@ -5,10 +5,8 @@ import { auth } from '@/api/auth';
 import { entities } from '@/api/entities';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Car, ChevronRight, ThumbsUp, ThumbsDown, Star, ArrowLeft, Loader2 } from 'lucide-react';
+import { Car, ChevronRight, Star, Loader2 } from 'lucide-react';
 import CarCard from '@/components/cars/CarCard';
-import { motion } from 'framer-motion';
 
 function RatingBadge({ rating }) {
   const color = rating >= 8 ? 'bg-emerald-400' : rating >= 6 ? 'bg-yellow-400' : 'bg-red-400';
@@ -139,7 +137,7 @@ export default function CarModelDetails() {
           <div className="space-y-4">
             {/* Rating card */}
             {modelInfo.user_rating > 0 && (
-              <div className="bg-slate-900 dark:bg-slate-800 rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div className="border border-line bg-surface dark:border-transparent dark:bg-slate-800 rounded-2xl p-5 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-ink text-base font-medium">
                     Общая оценка: {modelInfo.user_rating?.toFixed(1)} из 10

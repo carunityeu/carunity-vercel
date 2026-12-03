@@ -176,7 +176,7 @@ export default function CarSpecsGrouped({ car, plateRevealed, onRevealPlate }) {
           )}
         </div>
       </div>
-      {!expanded && <div className="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900 to-transparent" />}
+      {!expanded && <div className="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface to-transparent dark:from-slate-900" />}
       </div>
       <button
         type="button"

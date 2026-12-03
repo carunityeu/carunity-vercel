@@ -5,17 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Car,
-  Calendar,
   MapPin,
   Shield,
   Clock,
   CreditCard,
-  Users,
-  Fuel,
-  CheckCircle,
   ArrowRight,
-  Phone,
-  Mail } from
+  Phone } from
 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -39,7 +34,7 @@ export default function Rental() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Hero */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+      <div className="border-b border-line bg-surface text-ink dark:border-transparent dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 dark:text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
           <div className="max-w-2xl">
             <Badge className="mb-6 bg-emerald-500/20 text-brand-text border-emerald-500/30">

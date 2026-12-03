@@ -150,7 +150,7 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-slate-900 dark:bg-slate-900 border border-line/60 rounded-2xl shadow-2xl mx-auto"
+            className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-surface border border-line rounded-2xl shadow-2xl mx-auto"
           >
             {/* Header */}
             <div className="sticky top-0 z-10 flex items-start gap-3 p-5 sm:p-6 border-b border-line/50 bg-surface">
@@ -178,7 +178,7 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
             <div className="p-5 sm:p-6 space-y-5">
               {/* Listing Preview */}
               <div className="flex items-center gap-3 p-3 rounded-xl bg-raised/60 border border-line/50">
-                <div className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-slate-700">
+                <div className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-raised">
                   {thumbnail ? (
                     <img
                       src={thumbnail}
@@ -220,7 +220,7 @@ export default function ShareModal({ open, onClose, car, shareUrl }) {
                         className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-colors ${
                           btn.active
                             ? 'bg-emerald-500 text-white'
-                            : 'bg-slate-700/70 text-ink-2 group-hover:text-white'
+                            : 'bg-raised text-ink-2 group-hover:text-ink'
                         }`}
                       >
                         <Icon className="w-5 h-5" />

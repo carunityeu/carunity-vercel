@@ -25,7 +25,7 @@ export default function Advertising() {
         </header>
         <div role="tablist" aria-label={t('advertising_info.hero_title')} className="mb-5 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           {SECTIONS.map(id => (
-            <button key={id} id={`advertising-tab-${id}`} type="button" role="tab" aria-selected={section === id} aria-controls="advertising-panel" onClick={() => setSection(id)} className={`min-h-11 rounded-lg border px-3 py-3 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 ${section === id ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground'}`}>
+            <button key={id} id={`advertising-tab-${id}`} type="button" role="tab" aria-selected={section === id} aria-controls="advertising-panel" onClick={() => setSection(id)} className={`min-h-11 rounded-lg border px-3 py-3 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 ${section === id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-ink-2 hover:text-ink'}`}>
               {label(id)}
             </button>
           ))}

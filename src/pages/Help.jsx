@@ -389,7 +389,7 @@ export default function Help() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Hero */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+      <div className="border-b border-line bg-surface text-ink dark:border-transparent dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 dark:text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-center">
           <HelpCircle className="w-12 h-12 md:w-16 md:h-16 text-brand-text mx-auto mb-4 md:mb-6" />
           <h1 className="text-2xl md:text-4xl font-bold mb-3 md:mb-4">{c.hero_title}</h1>
@@ -403,7 +403,7 @@ export default function Help() {
                 value={searchQuery}
                 maxLength={2000}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-10 h-12 md:h-14 text-base md:text-lg rounded-xl bg-white/10 border border-white/20 text-ink placeholder:text-ink-3 focus:outline-none focus:border-emerald-400" />
+                className="w-full pl-12 pr-10 h-12 md:h-14 text-base md:text-lg rounded-xl border border-transparent bg-raised text-ink placeholder:text-ink-3 focus:outline-none focus:border-emerald-400 dark:bg-white/10 dark:border-white/20" />
             </div>
           </div>
         </div>

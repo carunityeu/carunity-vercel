@@ -22,7 +22,7 @@ function DescriptionBody({ text }) {
         ref={ref}
         className={`whitespace-pre-wrap text-sm leading-relaxed text-ink-2 ${!expanded && isLong ? 'relative max-h-[160px] overflow-hidden' : ''}`}>
         {!expanded && isLong && (
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-slate-900 to-transparent" />
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-surface to-transparent dark:from-slate-900" />
         )}
         {text}
       </div>

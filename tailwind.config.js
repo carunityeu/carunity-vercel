@@ -36,14 +36,18 @@ module.exports = {
         },
         electric: 'rgb(var(--cu-electric) / <alpha-value>)',
         /* Brand palette — charcoal surfaces with the emerald green accent */
+        /* 300–700 follow the theme (index.css --em-*): bright on dark, deeper on light so white text
+           on green and green text on white stay readable */
         emerald: {
-          50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7',
-          400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857',
+          50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0',
+          300: 'rgb(var(--em-300) / <alpha-value>)', 400: 'rgb(var(--em-400) / <alpha-value>)', 500: 'rgb(var(--em-500) / <alpha-value>)',
+          600: 'rgb(var(--em-600) / <alpha-value>)', 700: 'rgb(var(--em-700) / <alpha-value>)',
           800: '#065f46', 900: '#064e3b', 950: '#022c22'
         },
         green: {
-          50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7',
-          400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857',
+          50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0',
+          300: 'rgb(var(--em-300) / <alpha-value>)', 400: 'rgb(var(--em-400) / <alpha-value>)', 500: 'rgb(var(--em-500) / <alpha-value>)',
+          600: 'rgb(var(--em-600) / <alpha-value>)', 700: 'rgb(var(--em-700) / <alpha-value>)',
           800: '#065f46', 900: '#064e3b', 950: '#022c22'
         },
         /* Neutral charcoal ramp: 950 page, 900 tiles, 800 fields, 700 borders */

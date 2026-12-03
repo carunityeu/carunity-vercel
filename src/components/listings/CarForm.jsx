@@ -925,7 +925,7 @@ export default function CarForm({ user, dealerId, onBack }) {
                         <span className="text-ink font-bold text-sm sm:text-base">79€</span>
                         <span className="text-xs text-ink-3 ml-1">/ 7 {t('listing.days')}</span>
                       </div>
-                      <div className={cn("w-11 h-6 rounded-full transition-colors flex-shrink-0 flex items-center px-0.5", addTopSpot ? "bg-emerald-500" : "bg-slate-700")}>
+                      <div className={cn("w-11 h-6 rounded-full transition-colors flex-shrink-0 flex items-center px-0.5", addTopSpot ? "bg-emerald-500" : "bg-ink-3/40")}>
                         <div className={cn("w-5 h-5 rounded-full bg-white transition-transform", addTopSpot ? "translate-x-5" : "translate-x-0")} />
                       </div>
                     </div>

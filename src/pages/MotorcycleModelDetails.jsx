@@ -4,7 +4,7 @@ import { auth } from '@/api/auth';
 import { entities } from '@/api/entities';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
-import { Bike, ChevronRight, ChevronLeft, Loader2, Gauge, Zap, Calendar, Cog, Wrench, Fuel, Thermometer, Bike as BikeIcon } from 'lucide-react';
+import { Bike, ChevronRight, ChevronLeft, Loader2, Gauge, Zap, Calendar, Cog, Wrench, Fuel } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export default function MotorcycleModelDetails() {
@@ -141,7 +141,7 @@ export default function MotorcycleModelDetails() {
             )}
           </div>
           {model.rating > 0 && (
-            <div className="bg-slate-900 dark:bg-slate-800 rounded-2xl px-4 py-3 text-center">
+            <div className="border border-line bg-surface dark:border-transparent dark:bg-slate-800 rounded-2xl px-4 py-3 text-center">
               <p className="text-xs text-ink-3 uppercase tracking-wide mb-1">{t('moto_details.bikez_rating', 'Bikez рейтинг')}</p>
               <p className="text-2xl font-bold text-ink">{model.rating.toFixed(1)}<span className="text-sm text-ink-3">/5</span></p>
             </div>

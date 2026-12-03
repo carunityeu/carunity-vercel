@@ -83,7 +83,8 @@ export default function Home() {
           </div>
         )}
         <div className="mt-8 flex justify-center">
-          <Button asChild variant="secondary" size="lg">
+          {/* On the page grey: a white button with a hairline, like the other "see all" links */}
+          <Button asChild variant="outline" size="lg" className="bg-surface hover:bg-raised">
             <Link to={createPageUrl('Catalog')}>{t('home.see_all_ads', 'Смотреть все объявления')}</Link>
           </Button>
         </div>

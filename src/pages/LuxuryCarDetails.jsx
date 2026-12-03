@@ -193,7 +193,7 @@ export default function LuxuryCarDetails() {
                   {t('car.write_seller', 'Связаться с продавцом')}
                 </button>
               </Link>
-              <button className="w-full bg-slate-700 hover:bg-slate-600 text-ink-2 text-xs font-semibold py-2 rounded-xl transition-colors">
+              <button className="w-full bg-raised hover:bg-line text-ink text-xs font-semibold py-2 rounded-xl transition-colors">
                 {t('luxury_details.test_drive', 'Запросить тест-драйв')}
               </button>
             </div>
