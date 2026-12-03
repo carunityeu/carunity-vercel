@@ -62,10 +62,11 @@ export function feeAgeFactor(years) {
 
 /**
  * car: { firstRegistration: 'YYYY-MM-DD', fuel, hybrid, co2Wltp, co2Nedc, fullMassKg, emptyMassKg, powerKw }
- * opts: { taxYear (default current), feeDate (default today) }
+ * opts: { taxYear (default current), feeDate (default 1 January of taxYear, like the Transpordiamet calculator
+ *         for a chosen year; checked 04.12.2026: 2007 diesel, no CO2, 110 kW, 1660/2105 kg → fee 340,75 €) }
  * Returns { annualTax, registrationFee, details }.
  */
-export function estonianCarTax(car, { taxYear = new Date().getFullYear(), feeDate = new Date() } = {}) {
+export function estonianCarTax(car, { taxYear = new Date().getFullYear(), feeDate = `${taxYear}-01-01` } = {}) {
   const electric = car.fuel === 'electric';
   const plugIn = car.hybrid === 'OVC-HEV';
 
