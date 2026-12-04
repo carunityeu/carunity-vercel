@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { switchLanguage } from '@/lib/langRoute';
 
 export const LANGUAGES = [
   { code: 'ru', label: 'RU: Русский', flag: '🇷🇺' },
@@ -37,7 +38,7 @@ export function LanguageSwitcherDropdown({ buttonClassName, placement = 'top' })
               <button
                 key={lang.code}
                 type="button"
-                onClick={() => { i18n.changeLanguage(lang.code); setOpen(false); }}
+                onClick={() => { switchLanguage(lang.code); setOpen(false); }}
                 className={cn(
                   'w-full flex items-center justify-between gap-2 px-3.5 py-2 text-sm transition-colors hover:bg-raised',
                   currentLang === lang.code
@@ -64,7 +65,7 @@ export default function LanguagePills({ className }) {
         <button
           key={l.code}
           type="button"
-          onClick={() => i18n.changeLanguage(l.code)}
+          onClick={() => switchLanguage(l.code)}
           className={cn(
             'flex h-8 items-center gap-1 px-2.5 rounded-lg text-xs font-semibold transition-colors',
             current === l.code

@@ -18,6 +18,7 @@ import { CONSENT_PENDING_KEY } from "@/components/auth/ConsentGate";
 import { COUNTRIES } from "@/lib/countries";
 import { translateCountry } from "@/utils/locationUtils";
 import { LANGUAGES } from "@/components/ui/LanguageSwitcherMenu";
+import { switchLanguage } from '@/lib/langRoute';
 
 export default function Register() {
   const { t, i18n } = useTranslation();
@@ -230,7 +231,7 @@ export default function Register() {
             value={preferredLanguage}
             onValueChange={(value) => {
               setPreferredLanguage(value);
-              i18n.changeLanguage(value);
+              switchLanguage(value);
             }}
           >
             <SelectTrigger id="language" className="h-10">

@@ -12,6 +12,7 @@ import { readViewAs } from '@/lib/adminViewAs';
 import { LANGUAGES } from '@/components/ui/LanguageSwitcherMenu';
 import AdminViewAsDialog from '@/components/account/AdminViewAsDialog';
 import ThemeSwitch from '@/components/ThemeSwitch';
+import { switchLanguage } from '@/lib/langRoute';
 
 /*
  * Phone & tablet menu (below lg), opened from the account icon in the header.
@@ -198,7 +199,7 @@ export default function MobileMenu({ user, unreadMessages = 0, unreadNotificatio
                 <GroupTitle>{t('nav.language', 'Язык')}</GroupTitle>
                 <div role="radiogroup" aria-label={t('nav.language', 'Язык')} className="grid grid-cols-5 gap-1 rounded-2xl border border-line bg-surface p-1">
                   {LANGUAGES.map((l) => (
-                    <button key={l.code} type="button" role="radio" aria-checked={lang === l.code} onClick={() => i18n.changeLanguage(l.code)}
+                    <button key={l.code} type="button" role="radio" aria-checked={lang === l.code} onClick={() => switchLanguage(l.code)}
                       className={cn('flex h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold',
                         lang === l.code ? 'bg-brand text-white' : 'text-ink-2')}>
                       {l.code.toUpperCase()}

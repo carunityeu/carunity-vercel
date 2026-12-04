@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
+import { switchLanguage } from '@/lib/langRoute';
 
 const languages = [
   { code: 'ru', label: 'RU', flag: '🇷🇺' },
@@ -16,7 +17,7 @@ export default function LanguageSwitcher() {
   const [open, setOpen] = React.useState(false);
 
   const changeLanguage = (code) => {
-    i18n.changeLanguage(code);
+    switchLanguage(code);
     setOpen(false);
   };
 

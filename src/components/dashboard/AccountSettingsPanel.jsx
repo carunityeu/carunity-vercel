@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { translateCountry } from '@/utils/locationUtils';
 import { COUNTRIES } from '@/lib/countries';
 import { LANGUAGES } from '@/components/ui/LanguageSwitcherMenu';
+import { switchLanguage } from '@/lib/langRoute';
 
 const CARD = 'bg-surface border border-line';
 const OUTLINE_BTN = 'w-full sm:w-auto h-8 flex-shrink-0 bg-transparent border-line text-ink-2 hover:bg-raised';
@@ -38,8 +39,7 @@ function LanguageSetting({ user, onUserUpdate }) {
     if (code === value) return;
     const prev = value;
     setValue(code);
-    i18n.changeLanguage(code);
-    try { await auth.updateMe({ preferred_language: code }); onUserUpdate?.({ preferred_language: code }); toast.success(t('dashboard.profile_saved')); }
+    try { await auth.updateMe({ preferred_language: code }); onUserUpdate?.({ preferred_language: code }); toast.success(t('dashboard.profile_saved')); switchLanguage(code); }
     catch (e) { setValue(prev); toast.error(e.message); }
   };
   return (

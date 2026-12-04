@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/((?!api/|assets/|.*\\.[a-z0-9]+$).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/(et|ru|en|lv|lt)", "destination": "/$1.html" },
+    { "source": "/(et|ru|en|lv|lt)/((?!.*\\.[a-z0-9]+$).*)", "destination": "/$1.html" },
+    { "source": "/((?!api/|assets/|.*\\.[a-z0-9]+$).*)", "destination": "/index.html" }
+  ]
 }

@@ -1,3 +1,4 @@
+import React from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { Toaster as SonnerToaster } from "@/components/ui/sonner"
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -37,6 +38,8 @@ import ResetPassword from '@/pages/ResetPassword';
 import Caro from '@/pages/Caro';
 import PrivatePricing from '@/pages/PrivatePricing';
 import DealershipPricing from '@/pages/DealershipPricing';
+import { ensureLangInUrl } from '@/lib/langRoute';
+import LangLinks from '@/components/LangLinks';
 
 const accountPages = new Set(['Dashboard', 'DealerDashboard', 'CreateListing', 'EditListing', 'Messages', 'DealerRegister']);
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -113,12 +116,20 @@ const AuthenticatedApp = () => {
 
 
 function App() {
+  // Language prefix of the URL (/et, /ru …) is the router basename; switching language remounts the router
+  const [lang, setLang] = React.useState(() => ensureLangInUrl());
+  React.useEffect(() => {
+    const onLang = (e) => setLang(e.detail);
+    window.addEventListener('cu:lang', onLang);
+    return () => window.removeEventListener('cu:lang', onLang);
+  }, []);
 
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
-        <Router>
+        <Router basename={`/${lang}`} key={lang}>
           <NavigationTracker />
+          <LangLinks lang={lang} />
           <AuthenticatedApp />
         </Router>
         <Toaster />
